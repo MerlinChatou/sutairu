@@ -1,5 +1,4 @@
-[data-theme="sutairu"],
-:root {
+[data-theme="academics"] {
 
   /* Base */
   --su-input-bg: color-mix(var(--su-container), #fff 5%);
@@ -38,8 +37,7 @@
   --su-input-ol-invalid-focus-visible: oklch(from var(--su-input-border-invalid) l c h / 30%);
 }
 
-[data-theme="amelie"][data-color-scheme="dark"],
-[data-color-scheme="dark"] {
+[data-theme="academics"][data-color-scheme="dark"] {
   /* Focus-visible */
   --su-input-ol-focus-visible: oklch(from var(--su-accent) l c h / 50%);
 

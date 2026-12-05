@@ -1,60 +1,60 @@
 /* Import Inter & Indie Flower for default theme */
-@import url("https://fonts.googleapis.com/css2?family=Indie+Flower&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playpen+Sans:wght@100..800&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap');
 
-[data-theme="sutairu"],
-:root {
+
+[data-theme="academics"] {
 
   /* Base Palette Colors */
-  --su-yellow: oklch(86% 0.17 92);
-  --su-orange: oklch(70% 0.19 48);
-  --su-red: oklch(64% 0.21 25);
-  --su-pink: oklch(66% 0.21 354);
-  --su-purple: oklch(63% 0.23 303);
-  --su-blue: oklch(62% 0.19 259);
-  --su-cyan: oklch(71% 0.13 214);
-  --su-green: oklch(70% 0.15 162);
-  --su-white: oklch(98% 0 264);
-  --su-gray: oklch(55% 0.02 264);
-  --su-black: oklch(21% 0.04 265);
+  --su-yellow: oklch(75.05% 0.1466 84.45);
+  --su-orange: oklch(66.01% 0.1549 53.65);
+  --su-red: oklch(50.27% 0.1768 24.81);
+  --su-pink: oklch(61.93% 0.1499 355.27);
+  --su-purple: oklch(51.12% 0.1359 306.07);
+  --su-blue: oklch(47.95% 0.1167 257.41);
+  --su-cyan: oklch(60.06% 0.1005 215.37);
+  --su-green: oklch(57.93% 0.1119 153.39);
+  --su-white: oklch(100% 0 0);
+  --su-gray: oklch(57.77% 0.009 106.68);
+  --su-black: oklch(17.76% 0 0);
 
   /* Semantic text colors */
-  --su-body: oklch(from var(--su-accent) 48% 0.01 h);
-  --su-title: oklch(from var(--su-accent) 16% 0.01 h);
+  --su-body: oklch(34.17% 0.0059 78.25);
+  --su-title: oklch(18.71% 0.0043 84.59);
 
   /* Semantic text background */
-  --su-page: oklch(from var(--su-accent) 97% 0 h);
-  --su-container: oklch(from var(--su-accent) 100% 0 h);
-  --su-subtle: oklch(from var(--su-accent) 95% 0.01 h);
+  --su-page: oklch(97.93% 0.007 88.64);
+  --su-container: oklch(100% 0 0);
+  --su-subtle: oklch(94.62% 0.0111 89.72);
 
   /* Accent color, here blue reported from the palette */
-  --su-accent: var(--su-blue);
-  --su-highlight: oklch(from var(--su-yellow)  98% c h);
+  --su-accent: oklch(47.76% 0.1571 23.83);
+  --su-highlight: oklch(91.6% 0.0863 93.95);
 
   /* Scroll bar */
   --su-sb-track-color: var(--su-container);
   --su-sb-thumb-color: oklch(from var(--su-accent) l 0.05 h);
 
   /* Typography */
-  --su-ff-base: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --su-ff-base: "PT Sans", sans-serif;
   --su-fs-adjust-base: none;
 
-  --su-ff-title: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --su-ff-title: "EB Garamond", serif;
   --su-fs-adjust-title: none;
 
-  --su-ff-mono: monospace;
+  --su-ff-mono: "Spline Sans Mono", monospace;
   --su-fs-adjust-mono: 0.56;
 
-  --su-ff-handwritten: "Indie Flower";
+  --su-ff-handwritten: "Playpen Sans", cursive;
   --su-fs-adjust-handwritten: 0.44;
 
   /* Line Heights - Titles usually need less leading than body text */
   --su-lh-title: 1.2;
   --su-lh-base: 1.5;
 
-  --su-link-color: var(--su-blue);
-  --su-link-color-hover: color-mix(var(--su-blue), #000 20%);
-  --su-link-color-active: color-mix(var(--su-blue), #000 30%);
-  --su-link-color-disabled: color-mix(var(--su-blue), #fff 40%);
+  --su-link-color: oklch(47.76% 0.1571 23.83);
+  --su-link-color-hover: color-mix(var(--su-link-color), #000 20%);
+  --su-link-color-active: color-mix(var(--su-link-color), #000 30%);
+  --su-link-color-disabled: color-mix(var(--su-link-color), #fff 40%);
 
   /* Headings */
   --su-fs-h1: clamp(2.25rem, 1.6rem + 2.8vw, 3rem);
@@ -79,25 +79,38 @@
   --su-ls-h6: -0.01em;
 
   /* Default border colors*/
-  --su-border: oklch(from var(--su-accent) 92% 0.01 h);
+  --su-border: oklch(86.75% 0.0172 88.01)
 
 }
 
-[data-theme="amelie"][data-color-scheme="dark"],
-[data-color-scheme="dark"] {
+[data-theme="academics"][data-color-scheme="dark"] {
   --su-border: oklch(from var(--su-accent) 33% 0.03 h);
 
   /* Semantic text colors */
-  --su-body: oklch(from var(--su-accent) 77% 0.01 h);
-  --su-title: oklch(from var(--su-accent) 96% 0.01 h);
+  --su-body: oklch(82.38% 0.0145 88.7);
+  --su-title: oklch(95.53% 0.0111 89.72);
 
   /* Semantic text background */
-  --su-page: oklch(from var(--su-accent) 20% 0.03 h);
-  --su-container: oklch(from var(--su-accent) 23% 0.03 h);
-  --su-subtle: oklch(from var(--su-accent) 30% 0.02 h);
+  --su-page: oklch(17.84% 0.0026 67.66);
+  --su-container: oklch(21.81% 0.0041 84.59);
+  --su-subtle: oklch(25.34% 0.0048 67.61);
+
+  /* Accent color, here blue reported from the palette */
+  --su-accent: oklch(68.67% 0.1424 23.56);
+  --su-highlight: oklch(36.44% 0.0622 92.02);
+
+
   --su-kbd-text: var(--su-black);
 
-  --su-link-color-hover: color-mix(var(--su-blue), #fff 20%);
-  --su-link-color-active: color-mix(var(--su-blue), #fff 30%);
-  --su-link-color-disabled: color-mix(var(--su-blue), #000 35%);
+
+
+  --su-link-color: oklch(68.67% 0.1424 23.56);
+  --su-link-color-hover: color-mix(var(--su-link-color), #000 20%);
+  --su-link-color-active: color-mix(var(--su-link-color), #000 30%);
+  --su-link-color-disabled: color-mix(var(--su-link-color), #fff 40%);
+  
+  /* Default border colors*/
+  --su-border: oklch(31.12% 0.0068 67.57)
+
+  
 }
