@@ -3,6 +3,7 @@
 // ./bin/cli.js
 import { watch } from "chokidar";
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import { getResolvedConfig } from "../src/config.js";
 import { writeThemesJson } from "../src/utils/writeThemesJson.js";
 import { logger } from "../src/utils/logger.js";
@@ -20,7 +21,8 @@ const safeList = processSafelist(config);
 // Initialize Logger
 logger.init(config.verbose, config.label);
 logger.verbose(`Sutairu is running in: ${process.cwd()}`);
-logger.info(`Sutairu v1.0.1 CSS active!\n`);
+const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf-8"));
+logger.info(`Sutairu v${version} CSS active!\n`);
 
 // Write themes in json if requested
 await writeThemesJson(config);
