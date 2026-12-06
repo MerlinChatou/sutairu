@@ -15,6 +15,7 @@ node --test --test-name-pattern="compiler: bg-green" test/compiler.test.js   # o
 npm run test:update                        # regenerate test/compiler.test.js.snapshot
 node bin/cli.js -w ./some/dir -o ./dist/out.css -v   # run the compiler locally (watch mode, never exits; -v is --verbose)
 node bin/cli.js -V                         # print the version (read from package.json) and exit
+cd playground && node ../bin/cli.js        # rebuild playground/style.css + style.min.css (playground/sutairu.config.js, --once)
 node bin/playground.js                     # local playground on http://localhost:3000
 ```
 

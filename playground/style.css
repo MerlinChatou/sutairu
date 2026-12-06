@@ -16,6 +16,7 @@
     /* thumb color | track color */
     scrollbar-color: var(--su-sb-thumb-color) var(--su-sb-track-color);
   }
+  [data-theme],
   body {
     margin: 0;
     line-height: 1;
@@ -25,6 +26,10 @@
     font-size-adjust: var(--su-fs-adjust-base);
     background-color: var(--su-page);
     color: var(--su-body);
+  }
+  ::selection{
+    background-color: var(--su-selection-bg-color, revert);
+    color: var(--su-selection-text-color, revert);
   }
   img,
   picture,
@@ -48,6 +53,7 @@
   h6 {
     margin: 0;
     font-family: var(--su-ff-title);
+    font-size-adjust: var(--su-fs-adjust-title);
   }
   hr {
     border-style: inset;
@@ -93,11 +99,120 @@
   a {
     color: var(--su-link-color);
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: color 0.1s ease;
   }
   a:hover {
     color: var(--su-link-color-hover);
     text-decoration: underline;
+  }
+  a:active {
+    color: var(--su-link-color-active);
+    text-decoration: underline;
+  }
+
+  abbr {
+    border-bottom: 1px dotted;
+    text-decoration: none;
+    cursor: help;
+  }
+
+  blockquote {
+    letter-spacing: 0.02ch;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0.25rem;
+    padding-left: 0.5rem;
+    border-left: 4px solid var(--su-border);
+    margin-block: 1.5rem;
+  }
+  h1 {
+    margin-block: 0 1.5rem;
+  }
+
+  h2 {
+    margin-block: 2.5rem 1rem;
+  }
+
+  h3 {
+    margin-block: 2rem 0.75rem;
+  }
+
+  h4 {
+    margin-block: 1.5rem 0.5rem;
+  }
+
+  h5 {
+    margin-block: 1.25rem 0.5rem;
+  }
+
+  h6 {
+    margin-block: 1rem 0.25rem;
+  }
+  blockquote footer {
+    padding-top: 1rem;
+    font-weight: bold;
+    font-size: 0.98rem;
+    font-style: normal;
+  }
+  blockquote > p {
+    margin: 0;
+  }
+
+  table {
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    border-collapse: collapse;
+    overflow-x: auto;
+    background-color: inherit;
+  }
+
+  table * {
+    margin: 0;
+  }
+
+  td {
+    background-color: inherit;
+  }
+
+  table thead tr th,
+  table tbody tr td,
+  table tbody tr th,
+  table tr th,
+  table tr td {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--su-border);
+    text-align: inherit;
+    background-color: inherit;
+  }
+
+  th {
+    color: var(--title);
+  }
+
+  kbd {
+    font-family: var(--su-ff-mono);
+    font-size-adjust: var(--su-fs-adjust-mono);
+    padding: 1px 6px;
+    background-color: var(--su-kbd-bg);
+    color: var(--su-kbd-text);
+    display: inline;
+    border-radius: 4px;
+    border-color: var(--su-kbd-border);
+    box-shadow: var(--su-kbd-shadow);
+  }
+
+  del {
+    color: var(--su-red);
+    text-decoration: line-through;
+  }
+
+  ins {
+    color: var(--su-green);
+    text-decoration: none;
+  }
+
+  mark {
+    background-color: var(--su-highlight);
   }
 
   :not(pre) > code {
@@ -106,21 +221,21 @@
     padding: 1px 4px;
     background-color: var(--su-code-bg);
     display: inline;
-    border-radius: 4px;
+    border: var(--su-code-b-width) solid var(--su-code-b-color);  
     border-radius: var(--su-code-radius);
   }
 
   pre > code {
     display: block;
+    font-family: var(--su-ff-mono);
+    font-size-adjust: var(--su-fs-adjust-mono);
     padding: 1rem;
     line-height: 1.5rem;
     width: fit-content;
     background-color: var(--su-code-block-bg);
     border-radius: var(--su-code-block-radius);
     margin-block: 0.5rem 1rem;
-    border-width: 1px;
-    border-style: solid;
-    border-color: var(--su-code-block-bg);
+    border: var(--su-code-block-b-width) solid var(--su-code-block-b-color);
     max-width: 100%;
     overflow-x: auto;
   }
@@ -133,9 +248,7 @@
     display: block;
     overflow-x: auto;
     width: fit-content;
-    border-radius: 0.5rem;
   }
-
 
   :where(
     [class*="blur-"],
@@ -163,10 +276,98 @@
   }
 }
 
+/*
+ * Shared theme defaults
+ *
+ * Values every theme gets unless it overrides them. Most are derived from
+ * the palette and semantic variables (--su-accent, --su-body, ...), so they
+ * adapt to each theme automatically.
+ *
+ * - Declared on :root AND every [data-theme] element, so the var() formulas
+ *   are recomputed with the palette of the nearest theme (a nested
+ *   <section data-theme="swiss"> does not inherit values computed from the
+ *   root theme's colours).
+ * - Inside @layer base: theme files are unlayered, so any value a theme sets
+ *   wins over these defaults, whatever the order of the -t option.
+ *   A value a theme sets for light mode also applies in dark mode unless the
+ *   theme overrides it in its dark block too.
+ */
+@layer base {
+  :root,
+  [data-theme] {
+    /* ::::::::::::::::::::::::::::: INPUT ::::::::::::::::::::::::::::: */
+
+    /* Base */
+    --su-input-bg: color-mix(var(--su-container), #fff 5%);
+    --su-input-text: var(--su-body);
+    --su-input-border-color: var(--su-border);
+    --su-input-border-width: 1px;
+    --su-input-border-radius: 0.375rem;
+    --su-input-placeholder-color: oklch(from var(--su-body) l c h / 45%);
+
+    /* Focus-visible */
+    --su-input-border-focus-visible: var(--su-input-border-color);
+    --su-input-ol-focus-visible: oklch(from var(--su-accent) l c h / 30%);
+    --su-input-ol-width-focus-visible: 3px;
+
+    /* Disabled */
+    --su-input-bg-disabled: color-mix(var(--su-input-bg), #000 10%);
+    --su-input-text-disabled: oklch(from var(--su-input-text) l c h / 40%);
+
+    /* Drop-down list */
+    --su-input-select-bg-hover: var(--su-input-bg);
+    --su-input-select-image: url("data:image/svg+xml,%3csvg aria-hidden='true' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 10 6'%3e %3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 1 4 4 4-4'/%3e %3c/svg%3e");
+
+    /* File selector */
+    --su-input-file-bg: var(--su-input-bg);
+    --su-input-file-bg-hover: color-mix(var(--su-input-bg), #000 7%);
+    --su-input-file-text: var(--su-body);
+
+    /* Valid */
+    --su-input-border-valid: var(--su-green);
+    --su-input-border-valid-focus-visible: var(--su-input-border-valid);
+    --su-input-ol-valid-focus-visible: oklch(from var(--su-input-border-valid) l c h / 30%);
+
+    /* Invalid */
+    --su-input-border-invalid: var(--su-red);
+    --su-input-border-invalid-focus-visible: var(--su-input-border-invalid);
+    --su-input-ol-invalid-focus-visible: oklch(from var(--su-input-border-invalid) l c h / 30%);
+
+    /* :::::::::::::::::::::::::::: TOOLTIP :::::::::::::::::::::::::::: */
+
+    --su-tip-bg-color: oklch(from var(--su-accent) 23% 0.03 h);
+    --su-tip-text-color: oklch(from var(--su-accent) 77% 0.01 h);
+    --su-tip-border-radius: 0.5rem;
+    --su-tip-padding: 0.5rem 0.75rem;
+    --su-tip-margin: 0.25rem;
+    --su-tip-border-color: transparent;
+    --su-tip-border-width: 0;
+    --su-tip-border-style: solid;
+    --su-tip-shadow: none;
+    --su-tip-opacity: 1;
+  }
+
+  :root[data-color-scheme="dark"],
+  [data-theme][data-color-scheme="dark"] {
+    /* ::::::::::::::::::::::::::::: INPUT ::::::::::::::::::::::::::::: */
+    --su-input-ol-focus-visible: oklch(from var(--su-accent) l c h / 50%);
+    --su-input-select-bg-hover: color-mix(var(--su-input-bg), #fff 10%);
+    --su-input-file-bg-hover: color-mix(var(--su-input-bg), #fff 10%);
+    --su-input-ol-valid-focus-visible: oklch(from var(--su-input-border-valid) l c h / 50%);
+    --su-input-ol-invalid-focus-visible: oklch(from var(--su-input-border-invalid) l c h / 50%);
+
+    /* :::::::::::::::::::::::::::: TOOLTIP :::::::::::::::::::::::::::: */
+    --su-tip-bg-color: oklch(from var(--su-accent) 100% 0 h);
+    --su-tip-text-color: oklch(from var(--su-accent) 48% 0.01 h);
+  }
+}
+
 /* Import Inter & Indie Flower for default theme */
 
 
-:root {
+[data-theme="sutairu"],
+:root:not([data-theme]) {
+
   /* Base Palette Colors */
   --su-yellow: oklch(86% 0.17 92);
   --su-orange: oklch(70% 0.19 48);
@@ -189,8 +390,25 @@
   --su-container: oklch(from var(--su-accent) 100% 0 h);
   --su-subtle: oklch(from var(--su-accent) 95% 0.01 h);
 
-  /* Accent color, here blue reported from the palette */
+  /* Accent, highlight and text selection colors */
   --su-accent: var(--su-blue);
+  --su-highlight: oklch(from var(--su-yellow)  98% c h);
+
+
+  /* Code block background and border colors */
+  --su-code-bg: oklch(from var(--su-accent) 94% 0.01 h);
+  --su-code-block-bg: oklch(from var(--su-accent) 90% 0.01 h);
+  
+  --su-code-radius: 0.25rem;
+  --su-code-block-radius: 0.5rem;
+
+  --su-code-b-width: 0px;
+  --su-code-block-b-width: 0px;
+  
+  --su-code-b-color: var(--su-border);  
+  --su-code-block-b-color: var(--su-border);
+
+
 
   /* Scroll bar */
   --su-sb-track-color: var(--su-container);
@@ -215,6 +433,8 @@
 
   --su-link-color: var(--su-blue);
   --su-link-color-hover: color-mix(var(--su-blue), #000 20%);
+  --su-link-color-active: color-mix(var(--su-blue), #000 30%);
+  --su-link-color-disabled: color-mix(var(--su-blue), #fff 40%);
 
   /* Headings */
   --su-fs-h1: clamp(2.25rem, 1.6rem + 2.8vw, 3rem);
@@ -239,13 +459,13 @@
   --su-ls-h6: -0.01em;
 
   /* Default border colors*/
-  --su-border: oklch(from var(--su-accent) 94% 0.01 h);
+  --su-border: oklch(from var(--su-accent) 92% 0.01 h);
 
 }
 
-
-[data-color-scheme="dark"] {
-  --su-border: oklch(from var(--su-accent) 29% 0.03 h);
+[data-theme="sutairu"][data-color-scheme="dark"],
+:root:not([data-theme])[data-color-scheme="dark"] {
+  --su-border: oklch(from var(--su-accent) 33% 0.03 h);
 
   /* Semantic text colors */
   --su-body: oklch(from var(--su-accent) 77% 0.01 h);
@@ -255,9 +475,18 @@
   --su-page: oklch(from var(--su-accent) 20% 0.03 h);
   --su-container: oklch(from var(--su-accent) 23% 0.03 h);
   --su-subtle: oklch(from var(--su-accent) 30% 0.02 h);
+  --su-kbd-text: var(--su-black);
+
+  --su-link-color-hover: color-mix(var(--su-blue), #fff 20%);
+  --su-link-color-active: color-mix(var(--su-blue), #fff 30%);
+  --su-link-color-disabled: color-mix(var(--su-blue), #000 35%);
+
+  --su-code-bg: oklch(from var(--su-accent) 35% 0.02 h);
+  --su-code-block-bg: oklch(from var(--su-accent) 35% 0.02 h);
 }
 
-:root {
+[data-theme="sutairu"],
+:root:not([data-theme]) {
   --su-btn-x-padding: 0.5em;
   --su-btn-y-padding: 1em;
   --su-btn-border-width: 1px;
@@ -298,7 +527,7 @@
   --su-btn-primary-border-disabled: var(--su-btn-primary-bg-disabled);
   --su-btn-primary-outline-disabled: 0;
 
-  --su-btn-secondary-bg: var(--su-white);
+  --su-btn-secondary-bg: var(--su-subtle);
   --su-btn-secondary-text: var(--su-black);
   --su-btn-secondary-border: color-mix(var(--su-white), #000 15%);
   --su-btn-secondary-outline: 0;
@@ -544,8 +773,9 @@
   --su-btn-dark-outline-disabled: 0;
 }
 
-[data-color-scheme="dark"] {
-  --su-btn-secondary-bg: var(--su-black);
+[data-theme="sutairu"][data-color-scheme="dark"],
+:root:not([data-theme])[data-color-scheme="dark"] {
+  --su-btn-secondary-bg: var(--su-subtle);
   --su-btn-secondary-text: var(--su-white);
   --su-btn-secondary-border: color-mix(var(--su-black), #fff 20%);
   --su-btn-secondary-outline: 0;
@@ -581,7 +811,20 @@
   --su-btn-secondary-outline-disabled: 0;
 }
 
-:root {
+/*
+ * Sutairu uses the shared input defaults from src/base/theme-defaults.css.
+ * Override --su-input-* variables here to customise inputs for this theme:
+ *
+ * [data-theme="sutairu"],
+ * :root:not([data-theme]) { ... }
+ *
+ * [data-theme="sutairu"][data-color-scheme="dark"],
+ * :root:not([data-theme])[data-color-scheme="dark"] { ... }
+ */
+
+[data-theme="sutairu"],
+:root:not([data-theme]) {
+
   --su-modal-opening-duration: 300ms;
   --su-modal-closing-duration: 200ms;
   --su-modal-animation: su-modal-animation-default;
@@ -595,7 +838,8 @@
   --su-modal-backdrop-color: #0000008f;
 }
 
-[data-color-scheme="dark"] {
+[data-theme="sutairu"][data-color-scheme="dark"],
+:root:not([data-theme])[data-color-scheme="dark"] {
   --su-modal-backdrop-color: #000000af;
 }
 
@@ -621,7 +865,9 @@
   }
 }
 
-:root {
+[data-theme="sutairu"],
+:root:not([data-theme]) {
+
   --su-card-border-radius: 0.75rem;
   --su-card-shadow: 0px 0px 1px #00000040;
   --su-card-header-bg-color: var(--su-container);
@@ -630,6 +876,7 @@
   --su-card-footer-bg-color: var(--su-container);
   --su-card-footer-padding: 1rem;
   --su-card-border-color: var(--su-border);
+  --su-card-border-color-width: 1px;
   --su-card-header-border-bottom-color: var(--su-border);
   --su-card-header-border-bottom-style: solid;
   --su-card-body-border-bottom-color: var(--su-border);
@@ -637,15 +884,15 @@
   --su-card-body-padding: 1rem;
 }
 
-:root {
-  --su-code-bg: oklch(from var(--su-accent) 94% 0.01 h);
-  --su-code-radius: 0.25rem;
-
-  --su-code-block-bg: oklch(from var(--su-accent) 90% 0.01 h);
-  --su-code-block-radius: 0.5rem;
+[data-theme="sutairu"],
+:root:not([data-theme]) {
 
   --hljs-text: var(--su-body);
-  --hljs-bg: var(--su-subtle);
+  --hljs-bg: var(--su-code-block-bg);
+  --hljs-b-color: var(--su-border);
+  --hljs-b-width: var(--su-code-b-width);
+
+
   --hljs-selection: color-mix(in oklch, var(--su-blue), white 30%);
   --hljs-comment: color-mix(in oklch, var(--su-green), black 30%);
   --hljs-variable: color-mix(in oklch, var(--su-yellow), black 25%);
@@ -675,9 +922,8 @@
 }
 
 /* Dark */
-[data-color-scheme="dark"] {
-  --su-code-bg: oklch(from var(--su-accent) 35% 0.02 h);
-  --su-code-block-bg: oklch(from var(--su-accent) 35% 0.02 h);
+[data-theme="sutairu"][data-color-scheme="dark"],
+:root:not([data-theme])[data-color-scheme="dark"] {
 
   --hljs-selection: color-mix(in oklch, var(--su-blue), black 35%);
   --hljs-comment: color-mix(in oklch, var(--su-green), white 10%);
@@ -707,11 +953,34 @@
   --hljs-emphasis: color-mix(in oklch, var(--su-blue), white 10%);
 }
 
+/*
+ * Sutairu uses the shared tooltip defaults from src/base/theme-defaults.css.
+ * Override --su-tip-* variables here to customise tooltips for this theme:
+ *
+ * [data-theme="sutairu"],
+ * :root:not([data-theme]) { ... }
+ *
+ * [data-theme="sutairu"][data-color-scheme="dark"],
+ * :root:not([data-theme])[data-color-scheme="dark"] { ... }
+ */
+
+[data-theme="sutairu"],
+:root:not([data-theme]) {
+
+  --su-kbd-bg: oklch(from var(--su-accent) 90% 0.1 h);
+  --su-kbd-border: var(--su-border);
+  --su-kbd-shadow-offset-x: 2px;
+  --su-kbd-shadow-offset-y: 2px;
+  --su-kbd-shadow-blur: 0px;
+  --su-kbd-shadow-color: oklch(from var(--su-accent) 70% 0.1 h);
+  --su-box-shadow: 0 var(--su-kbd-shadow-offset-x, 0) var(--su-kbd-shadow-offset-y, 0) var(--su-kbd-shadow-blur) var(--su-kbd-shadow-color);
+}
+
 
 @layer components {
  .hljs {
   color: var(--hljs-text);
-  border: 3px solid var(--hljs-bg);
+  border: var(--hljs-b-width) solid var(--hljs-b-color);
   background-color: var(--hljs-bg);
 }
 
@@ -968,14 +1237,6 @@
 
 .\!pt-8 {
   padding-top: 2rem !important;
-}
-
-.bg-red-500 {
-  background-color: var(--su-red);
-}
-
-.d-flex {
-  display: flex;
 }
 
 }
