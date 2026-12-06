@@ -1,6 +1,6 @@
-<!-- 
- CSS generator
-sutairu -w "./playground/" -e "html" -o "./playground/style.css" -s "bg-red-500,d-flex" -v 
+<!--
+ CSS generator: style.css and style.min.css are built from sutairu.config.js
+ cd playground && node ../bin/cli.js
 -->
 <!doctype html>
 <html>
@@ -27,7 +27,7 @@ sutairu -w "./playground/" -e "html" -o "./playground/style.css" -s "bg-red-500,
     <script type="module">
       // Points to your actual source logic!
       import { compileCSS } from "../src/compiler.js";
-
+      
       import hljs from "./playground/highlight/es/highlight.min.js";
       //  and it's easy to individually load additional languages
       import css from "./playground/highlight/es/languages/css.min.js";

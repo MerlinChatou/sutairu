@@ -1,0 +1,72 @@
+[data-theme="academics"] {
+  --hljs-text: var(--su-body);
+  --hljs-bg: var(--su-code-block-bg);
+  --hljs-b-color: var(--su-border);
+  --hljs-b-width: var(--su-code-b-width);
+
+  /* Gray, cyan, orange, green and pink are darkened (same hue) to reach a
+     4.5:1 contrast on the light code background (#f0ede5). Orange and cyan
+     also get a slightly lower chroma to stay inside the sRGB gamut. */
+  --hljs-selection: var(--su-selection-bg-color);
+  --hljs-comment: oklch(from var(--su-gray) 52% c h);
+  --hljs-keyword: var(--su-purple);
+  --hljs-title: var(--su-blue);
+  --hljs-params: var(--su-title);
+  --hljs-variable: oklch(from var(--su-cyan) 51% 0.089 h);
+  --hljs-number: oklch(from var(--su-orange) 53% 0.133 h);
+  --hljs-selector-tag: var(--su-red);
+  --hljs-attribute: oklch(from var(--su-green) 51% c h);
+  --hljs-name: var(--su-red);
+  --hljs-attr: oklch(from var(--su-orange) 53% 0.133 h);
+  --hljs-string: oklch(from var(--su-green) 51% c h);
+  --hljs-built_in: oklch(from var(--su-cyan) 51% 0.089 h);
+
+  --hljs-formula: oklch(from var(--su-cyan) 51% 0.089 h);
+  --hljs-bullet: oklch(from var(--su-pink) 54% c h);
+  --hljs-template-variable: oklch(from var(--su-cyan) 51% 0.089 h);
+  --hljs-deletion: var(--su-red);
+  --hljs-symbol: oklch(from var(--su-pink) 54% c h);
+  --hljs-link: var(--su-accent);
+  --hljs-literal: oklch(from var(--su-orange) 53% 0.133 h);
+  --hljs-tag: oklch(from var(--su-gray) 52% c h);
+  /* --hljs-operator: var(--su-body); */
+  --hljs-subst: var(--su-body);
+  --hljs-punctuation: var(--su-body);
+  --hljs-strong: var(--su-title);
+  --hljs-emphasis: var(--su-body);
+}
+
+
+/* Dark: same hue and chroma as the palette, only lighter, to reach a 4.5:1
+   contrast on the dark code background (#242220). The accent and the text
+   colours already pass and are inherited from the light block. */
+[data-theme="academics"][data-color-scheme="dark"] {
+  --hljs-selection: var(--su-selection-bg-color);
+
+  --hljs-comment: oklch(from var(--su-gray) 64% c h);
+  --hljs-tag: oklch(from var(--su-gray) 64% c h);
+
+  --hljs-keyword: oklch(from var(--su-purple) 65% c h);
+  --hljs-title: oklch(from var(--su-blue) 64% c h);
+
+  --hljs-variable: oklch(from var(--su-cyan) 63% c h);
+  --hljs-built_in: oklch(from var(--su-cyan) 63% c h);
+  --hljs-formula: oklch(from var(--su-cyan) 63% c h);
+  --hljs-template-variable: oklch(from var(--su-cyan) 63% c h);
+
+  --hljs-selector-tag: oklch(from var(--su-red) 66% c h);
+  --hljs-name: oklch(from var(--su-red) 66% c h);
+  --hljs-deletion: oklch(from var(--su-red) 66% c h);
+
+  --hljs-attribute: oklch(from var(--su-green) 63% c h);
+  --hljs-string: oklch(from var(--su-green) 63% c h);
+
+  --hljs-bullet: oklch(from var(--su-pink) 66% c h);
+  --hljs-symbol: oklch(from var(--su-pink) 66% c h);
+
+  /* The palette orange passes as is (the light block darkens it) */
+  --hljs-number: var(--su-orange);
+  --hljs-attr: var(--su-orange);
+  --hljs-literal: var(--su-orange);
+}
+

@@ -1,0 +1,7 @@
+/*
+ * Academics uses the shared input defaults from src/base/theme-defaults.css.
+ * Override --su-input-* variables here to customise inputs for this theme:
+ *
+ * [data-theme="academics"] { ... }
+ * [data-theme="academics"][data-color-scheme="dark"] { ... }
+ */

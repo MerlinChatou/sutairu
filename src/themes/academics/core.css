@@ -1,0 +1,133 @@
+/* Import Inter & Indie Flower for default theme */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playpen+Sans:wght@100..800&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap');
+
+
+[data-theme="academics"] {
+
+  /* Base Palette Colors */
+  --su-yellow: #d9a520;
+  --su-orange: #d9731f;
+  --su-red: #b3262b;
+  --su-pink: #c85a8a;
+  --su-purple: #7a4ea3;
+  --su-blue: #2f5d9e;
+  --su-cyan: #1b8fa6;
+  --su-green: #3c8d5a;
+  --su-white: #ffffff;
+  --su-gray: #7a7a74;
+  --su-black: #111111;
+
+  /* Semantic text colors */
+  --su-body: #3A3835;
+  --su-title: #141311;
+
+  /* Semantic text background */
+  --su-page: #FAF8F3;
+  --su-container: #fff;
+  --su-subtle: #F0EDE5;
+
+    /* Default border colors*/
+  --su-border: #d8d3c7;
+
+  /* Accent, highlight and text selection colors */
+  --su-accent: #a32a2e;
+  --su-highlight: #f6e3a1;
+  --su-selection-bg-color: color-mix(in oklch, var(--su-blue) 22%, transparent);
+  --su-selection-text-color: inherit;
+
+
+  /* Code block background and border colors */
+  --su-code-bg: #f0ede5;
+  --su-code-block-bg: var(--su-code-bg);
+  
+  --su-code-radius: 0.2rem;
+  --su-code-block-radius: 0.3rem;
+
+  --su-code-b-width: 1px;
+  --su-code-block-b-width: 1px;
+  
+  --su-code-b-color: var(--su-border);  
+  --su-code-block-b-color: var(--su-border);
+  
+  
+
+  /* Scroll bar */
+  --su-sb-track-color: var(--su-container);
+  --su-sb-thumb-color: oklch(from var(--su-accent) l 0.05 h);
+
+  /* Typography */
+  --su-ff-base: "PT Sans", sans-serif;
+  --su-fs-adjust-base: 0.55;
+
+  --su-ff-title: "EB Garamond", serif;
+  --su-fs-adjust-title: 0.47;
+
+  --su-ff-mono: "Spline Sans Mono", monospace;
+  --su-fs-adjust-mono: 0.53;
+
+  --su-ff-handwritten: "Playpen Sans", cursive;
+  --su-fs-adjust-handwritten: 0.52;
+
+  /* Line Heights - Titles usually need less leading than body text */
+  --su-lh-title: 1.2;
+  --su-lh-base: 1.5;
+
+  --su-link-color: #a32a2e;
+  --su-link-color-hover: #7d1e22;
+  --su-link-color-active: color-mix(var(--su-link-color), #000 30%);
+  --su-link-color-disabled: color-mix(var(--su-link-color), #fff 40%);
+
+  /* Headings */
+  --su-fs-h1: clamp(2.25rem, 1.6rem + 2.8vw, 3rem);
+  --su-fs-h2: calc(1rem + (var(--su-fs-h1) - 1rem) * 0.6);
+  --su-fs-h3: calc(1rem + (var(--su-fs-h1) - 1rem) * 0.35);
+  --su-fs-h4: calc(1rem + (var(--su-fs-h1) - 1rem) * 0.19);
+  --su-fs-h5: calc(1rem + (var(--su-fs-h1) - 1rem) * 0.1);
+  --su-fs-h6: calc(1rem + (var(--su-fs-h1) - 1rem) * 0.04);
+
+  --su-fw-h1: 800;
+  --su-fw-h2: 800;
+  --su-fw-h3: 700;
+  --su-fw-h4: 700;
+  --su-fw-h5: 700;
+  --su-fw-h6: 700;
+
+  --su-ls-h1: -0.06em;
+  --su-ls-h2: -0.05em;
+  --su-ls-h3: -0.04em;
+  --su-ls-h4: -0.03em;
+  --su-ls-h5: -0.02em;
+  --su-ls-h6: -0.01em;
+}
+
+[data-theme="academics"][data-color-scheme="dark"] {
+
+  /* Semantic text colors */
+  --su-body: #c9c5bb;
+  --su-title: #f3f0e8;
+
+  /* Semantic text background */
+  --su-page: #121110;
+  --su-container: #1b1a18;
+  --su-subtle: #242220;
+
+  /* Accent and highlight colors */
+  --su-accent: #e5736f;
+  --su-highlight: #6B5A1A;
+
+
+  --su-kbd-text: var(--su-black);
+
+
+
+  --su-link-color: #d5736f;
+  --su-link-color-hover: #f29b98;
+  --su-link-color-active: color-mix(var(--su-link-color), #000 30%);
+  --su-link-color-disabled: color-mix(var(--su-link-color), #fff 40%);
+  
+  /* Default border colors*/
+  --su-border: #33302d;
+
+  --su-code-bg: #242220;
+ 
+}

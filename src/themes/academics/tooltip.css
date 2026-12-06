@@ -1,0 +1,7 @@
+/*
+ * Academics uses the shared tooltip defaults from src/base/theme-defaults.css.
+ * Override --su-tip-* variables here to customise tooltips for this theme:
+ *
+ * [data-theme="academics"] { ... }
+ * [data-theme="academics"][data-color-scheme="dark"] { ... }
+ */

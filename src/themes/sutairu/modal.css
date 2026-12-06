@@ -1,5 +1,5 @@
 [data-theme="sutairu"],
-:root {
+:root:not([data-theme]) {
 
   --su-modal-opening-duration: 300ms;
   --su-modal-closing-duration: 200ms;
@@ -14,8 +14,8 @@
   --su-modal-backdrop-color: #0000008f;
 }
 
-[data-theme="amelie"][data-color-scheme="dark"],
-[data-color-scheme="dark"] {
+[data-theme="sutairu"][data-color-scheme="dark"],
+:root:not([data-theme])[data-color-scheme="dark"] {
   --su-modal-backdrop-color: #000000af;
 }
 

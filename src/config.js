@@ -1,6 +1,10 @@
 // ./src/config.js
 import { Command } from 'commander';
+import { readFileSync } from 'node:fs';
 import { loadUserConfig } from './loader.js';
+
+// Sutairu's own version (read relative to this file, not the user's cwd)
+export const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf-8'));
 
 
 // Create a placeholder object
@@ -18,7 +22,10 @@ export async function getResolvedConfig() {
   // Parse option CLI prioritary, then config file, then defaults
   const program = new Command();
   program
+    .name('sutairu')
+    .version(version, '-V, --version', 'output the current version')
     .option('-w, --watch <dirs>', 'folders to monitor', userConfig.watch || './src')
+    .option('--once', 'scan the folders, build the CSS once and exit (no watch)', userConfig.once || false)
     .option('-o, --output <file>', 'output CSS path', userConfig.output || './dist/sutairu.css')
     .option('-j, --themes-json <file>', 'destination path for the generated themes JSON file', userConfig.themesJson || '')    
     .option('-e, --ext <exts>', 'extensions', userConfig.ext || 'html,js,jsx,ts,tsx,vue,svelte,astro,php,md,mdx')
@@ -36,6 +43,7 @@ export async function getResolvedConfig() {
   config.output = options.output;
   config.themesJson = options.themesJson;
   config.watchDirs = options.watch.split(',').map(d => d.trim());
+  config.once = options.once;
   config.extensions = options.ext.split(',').map(e => e.trim());
   config.themes = options.themes.split(',').map(t => t.trim());
   config.verbose = options.verbose;

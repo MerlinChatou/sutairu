@@ -16,10 +16,6 @@
   --su-gray: oklch(55% 0.02 264);
   --su-black: oklch(21% 0.04 265);
 
-  /* Accent color, here blue reported from the palette */
-  --su-accent: var(--su-pink);
-  --su-highlight: oklch(from var(--su-yellow) 98% c h);
-
   /* Semantic text */
   --su-body: oklch(from var(--su-accent) 45% 0.01 h);
   --su-title: #000;
@@ -29,25 +25,45 @@
   --su-container: oklch(from var(--su-purple) 100% 0 h);
   --su-subtle: oklch(from var(--su-purple) 95% 0.02 h);
 
+  /* Accent, highlight and text selection colors */
+  --su-accent: var(--su-pink);
+  --su-highlight: oklch(from var(--su-yellow) 98% c h);
+  --su-selection-bg-color: color-mix(in oklch, var(--su-purple), white 35%);
+  --su-selection-text-color: inherit; 
+
+  
+
+
+  /* Code block background and border colors */
+  --su-code-bg: oklch(from var(--su-accent) 94% 0.02 h);
+  --su-code-block-bg: oklch(from var(--su-accent) 90% 0.02 h);
+  
+  --su-code-radius: 0.25rem;
+  --su-code-block-radius: 0.5rem;
+
+  --su-code-b-width: 0px;
+  --su-code-block-b-width: 0px;
+  
+  --su-code-b-color: var(--su-border);  
+  --su-code-block-b-color: var(--su-border);
+
+
   /* Scroll bar */
   --su-sb-track-color: var(--su-container);
   --su-sb-thumb-color: oklch(from var(--su-accent) l 0.1 h);
-
-  /* Selection */
-  --su-selection-bg-color: color-mix(in oklch, var(--su-purple), white 35%);
 
   /* Typography */
   --su-ff-base: "Agrave Pro", cursive;
   --su-fs-adjust-base: 0.55;
 
   --su-ff-title: "Agrave Pro", cursive;
-  --su-fs-adjust-title: 0.55;
+  --su-fs-adjust-title: 0.53;
 
   --su-ff-mono: "Google Sans Code", monospace;
-  --su-fs-adjust-mono: 0.5;
+  --su-fs-adjust-mono: 0.515;
 
   --su-ff-handwritten: "Playwrite FR Moderne", cursive;
-  --su-fs-adjust-handwritten: 0.44;
+  --su-fs-adjust-handwritten: 0.49;
 
   --su-lh-title: 1.2;
   --su-lh-base: 1.5;
@@ -104,5 +120,9 @@
 
   /* Selection */
   --su-selection-bg-color: color-mix(in oklch, var(--su-purple), black 35%);
+
+  /* Code block background and border colors */
+  --su-code-bg: oklch(from var(--su-accent) 35% 0.02 h);
+  --su-code-block-bg: oklch(from var(--su-accent) 35% 0.02 h);
   
 }

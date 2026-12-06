@@ -3,7 +3,7 @@
 // ./bin/cli.js
 import { watch } from "chokidar";
 import path from "node:path";
-import { getResolvedConfig } from "../src/config.js";
+import { getResolvedConfig, version } from "../src/config.js";
 import { writeThemesJson } from "../src/utils/writeThemesJson.js";
 import { logger } from "../src/utils/logger.js";
 import { scanFile, fileClassMap, generateCSS } from "../src/processor.js";
@@ -20,7 +20,7 @@ const safeList = processSafelist(config);
 // Initialize Logger
 logger.init(config.verbose, config.label);
 logger.verbose(`Sutairu is running in: ${process.cwd()}`);
-logger.info(`Sutairu v1.0.1 CSS active!\n`);
+logger.info(`Sutairu v${version} CSS active!\n`);
 
 // Write themes in json if requested
 await writeThemesJson(config);
@@ -76,7 +76,8 @@ async function startWatcher() {
     ],
     persistent: true,
     ignoreInitial: false,
-    awaitWriteFinish: {
+    // Delayed "add" events could arrive after "ready", so --once reads files as found
+    awaitWriteFinish: config.once ? false : {
       stabilityThreshold: 200,
       pollInterval: 100,
     },
@@ -90,8 +91,17 @@ async function startWatcher() {
         // If verbose is required display parsed file
         logger.verbose(`[NEW] Monitoring: ${filePath}`);
         scanFile(filePath);
-        triggerCompilation(updateStart, "file added");
+        // In --once mode, a single build runs on "ready" after the initial scan
+        if (!config.once) triggerCompilation(updateStart, "file added");
       }
+    })
+    .on("ready", async () => {
+      if (!config.once) return;
+      // Initial scan done: build once, report and stop watching so the process exits
+      await watcher.close();
+      const stats = await generateCSS(config, safeList);
+      stats.duration = (performance.now() - startTime).toFixed(1);
+      report(stats);
     })
     .on("change", async (filePath) => {
       const updateStart = performance.now();

@@ -1,9 +1,9 @@
 [data-theme="amelie"] {
-  --su-code-bg: oklch(from var(--su-accent) 94% 0.01 h);
-  --su-code-radius: 0.25rem;
 
-  --su-code-block-bg: oklch(from var(--su-accent) 90% 0.01 h);
-  --su-code-block-radius: 0.5rem;
+  --hljs-text: var(--su-body);
+  --hljs-bg: var(--su-code-block-bg);
+  --hljs-b-color: var(--su-border);
+  --hljs-b-width: var(--su-code-b-width);
 
   --hljs-selection: color-mix(in oklch, var(--su-purple), white 35%);
   --hljs-comment: color-mix(in oklch, var(--su-gray), black 10%);
@@ -25,7 +25,7 @@
   --hljs-link: color-mix(in oklch, var(--su-blue), white 10%);
   --hljs-literal: color-mix(in oklch, var(--su-blue), white 10%);
   --hljs-tag: color-mix(in oklch, var(--su-gray), black 20%);
-  --hljs-operators: color-mix(in oklch, var(--su-black), black 10%);
+  /* --hljs-operators: color-mix(in oklch, var(--su-black), black 10%); */
   --hljs-subst: color-mix(in oklch, var(--su-black), black 10%);
   --hljs-punctuation: color-mix(in oklch, var(--su-black), black 10%);
   --hljs-params: color-mix(in oklch, var(--su-cyan), black 10%);
@@ -34,8 +34,6 @@
 }
 
 [data-theme="amelie"][data-color-scheme="dark"] {
-  --su-code-bg: oklch(from var(--su-accent) 35% 0.02 h);
-  --su-code-block-bg: oklch(from var(--su-accent) 35% 0.02 h);
 
   --hljs-selection: color-mix(in oklch, var(--su-purple), black 35%);
   --hljs-comment: color-mix(in oklch, var(--su-gray), black 10%);
@@ -57,7 +55,7 @@
   --hljs-link: color-mix(in oklch, var(--su-blue), white 20);
   --hljs-literal: color-mix(in oklch, var(--su-blue), white 20%);
   --hljs-tag: color-mix(in oklch, var(--su-gray), white 20%);
-  --hljs-operators: color-mix(in oklch, var(--su-white), white 10%);
+  /* --hljs-operators: color-mix(in oklch, var(--su-white), white 10%); */
   --hljs-subst: color-mix(in oklch, var(--su-black), black 10%);
   --hljs-punctuation: color-mix(in oklch, var(--su-black), black 10%);
   --hljs-params: color-mix(in oklch, var(--su-cyan), black 10%);

@@ -27,6 +27,7 @@
   }
   ::selection{
     background-color: var(--su-selection-bg-color, revert);
+    color: var(--su-selection-text-color, revert);
   }
   img,
   picture,
@@ -50,6 +51,7 @@
   h6 {
     margin: 0;
     font-family: var(--su-ff-title);
+    font-size-adjust: var(--su-fs-adjust-title);
   }
   hr {
     border-style: inset;

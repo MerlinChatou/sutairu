@@ -82,6 +82,7 @@ export async function generateCSS(config, safeList) {
   const staticFiles = [
     "base/reset.css",
     "base/base.css",
+    "base/theme-defaults.css",
     ...config.themes.map((t) => `themes/${t}/core.css`),
     ...config.themes.map((t) => `themes/${t}/button.css`),
     ...config.themes.map((t) => `themes/${t}/input.css`),
