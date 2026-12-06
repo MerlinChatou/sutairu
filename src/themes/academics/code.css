@@ -1,12 +1,10 @@
 [data-theme="academics"] {
-
- 
   --hljs-text: var(--su-body);
   --hljs-bg: var(--su-code-block-bg);
   --hljs-b-color: var(--su-border);
   --hljs-b-width: var(--su-code-b-width);
 
-  --hljs-selection: color-mix(in oklch, var(--su-blue), white 30%);
+  --hljs-selection: var(--su-selection-bg-color);
   --hljs-comment: var(--su-gray);
   --hljs-keyword: var(--su-purple);
   --hljs-title: var(--su-blue);
@@ -33,5 +31,10 @@
   --hljs-punctuation: var(--su-body);
   --hljs-strong: var(--su-title);
   --hljs-emphasis: var(--su-body);
+}
+
+
+[data-theme="academics"][data-color-scheme="dark"] {
+    --hljs-selection: var(--su-selection-bg-color);
 }
 

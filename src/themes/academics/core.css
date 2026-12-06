@@ -29,9 +29,12 @@
     /* Default border colors*/
   --su-border: #d8d3c7;
 
-  /* Accent and highlight colors */
+  /* Accent, highlight and text selection colors */
   --su-accent: #a32a2e;
   --su-highlight: #f6e3a1;
+  --su-selection-bg-color: color-mix(in oklch, var(--su-blue) 22%, transparent);
+  --su-selection-text-color: inherit;
+
 
   /* Code block background and border colors */
   --su-code-bg: #f0ede5;
@@ -110,7 +113,7 @@
 
   /* Accent and highlight colors */
   --su-accent: #e5736f;
-  --su-highlight: #242220;
+  --su-highlight: #6B5A1A;
 
 
   --su-kbd-text: var(--su-black);

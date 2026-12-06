@@ -25,9 +25,11 @@
   --su-container: oklch(from var(--su-purple) 100% 0 h);
   --su-subtle: oklch(from var(--su-purple) 95% 0.02 h);
 
-  /* Accent color and highlight color */
+  /* Accent, highlight and text selection colors */
   --su-accent: var(--su-pink);
   --su-highlight: oklch(from var(--su-yellow) 98% c h);
+  --su-selection-bg-color: color-mix(in oklch, var(--su-purple), white 35%);
+  --su-selection-text-color: inherit; 
 
   
 
@@ -49,9 +51,6 @@
   /* Scroll bar */
   --su-sb-track-color: var(--su-container);
   --su-sb-thumb-color: oklch(from var(--su-accent) l 0.1 h);
-
-  /* Selection */
-  --su-selection-bg-color: color-mix(in oklch, var(--su-purple), white 35%);
 
   /* Typography */
   --su-ff-base: "Agrave Pro", cursive;
