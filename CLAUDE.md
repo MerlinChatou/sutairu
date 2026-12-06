@@ -60,7 +60,9 @@ Each variant is one file that exports a factory returning `{ wrapper, selector }
 ## Static CSS and themes
 
 - `src/base/` contains `reset.css` and `base.css`, which are always included, plus `tooltip.css` and `loaders/*.css`. The tooltip and loader files are added only when a scanned class matches. The matching rules are hard-coded in `processor.js#generateCSS`, so a new loader animation needs an entry there.
-- `src/themes/<name>/` needs all of these files: `core.css`, `button.css`, `input.css`, `modal.css`, `card.css`, `code.css`, `tooltip.css`, `typography.css`. The list is hard-coded in `processor.js`. Themes are scoped with `[data-theme="<name>"]` (the default theme also targets `:root`) and define the `--su-*` custom properties.
+- `src/themes/<name>/` needs all of these files: `core.css`, `button.css`, `input.css`, `modal.css`, `card.css`, `code.css`, `tooltip.css`, `typography.css`. The list is hard-coded in `processor.js`. Every selector in a theme must start with `[data-theme="<name>"]` (dark mode: `[data-theme="<name>"][data-color-scheme="dark"]`). The default theme `sutairu` also uses `:root:not([data-theme])`, so it never leaks into a page that picks another theme. Theme files are not in any `@layer`.
+- `src/base/theme-defaults.css` holds shared defaults (the input and tooltip variables, mostly formulas built from the palette). It sits in `@layer base` on `:root, [data-theme]`, so any value a theme sets wins, and the formulas are recomputed with each nested theme's palette. Put a new variable here when every theme can derive it, and in each theme only when it is a real design choice.
+- `test/themes.test.js` enforces this: required files, selectors scoped to the theme's own name, and every `--su-*` variable read without a fallback by `src/base` or `src/rules` being defined by the theme or the shared CSS. `KNOWN_UNDEFINED` lists variables no theme defines yet.
 
 ## Icons
 
