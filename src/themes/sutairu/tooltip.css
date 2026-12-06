@@ -1,5 +1,5 @@
 [data-theme="sutairu"],
-:root {
+:root:not([data-theme]) {
 
   --su-tip-bg-color: oklch(from var(--su-accent) 23% 0.03 h);;
   --su-tip-text-color: oklch(from var(--su-accent) 77% 0.01 h);
@@ -14,8 +14,8 @@
   --su-tip-opacity: 1;
 }
 
-[data-theme="amelie"][data-color-scheme="dark"],
-[data-color-scheme="dark"] {
+[data-theme="sutairu"][data-color-scheme="dark"],
+:root:not([data-theme])[data-color-scheme="dark"] {
   --su-tip-bg-color: oklch(from var(--su-accent) 100% 0 h);
   --su-tip-text-color: oklch(from var(--su-accent) 48% 0.01 h);
 }

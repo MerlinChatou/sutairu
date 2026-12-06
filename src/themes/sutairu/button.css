@@ -1,5 +1,5 @@
 [data-theme="sutairu"],
-:root {
+:root:not([data-theme]) {
   --su-btn-x-padding: 0.5em;
   --su-btn-y-padding: 1em;
   --su-btn-border-width: 1px;
@@ -286,8 +286,8 @@
   --su-btn-dark-outline-disabled: 0;
 }
 
-[data-theme="amelie"][data-color-scheme="dark"],
-[data-color-scheme="dark"] {
+[data-theme="sutairu"][data-color-scheme="dark"],
+:root:not([data-theme])[data-color-scheme="dark"] {
   --su-btn-secondary-bg: var(--su-subtle);
   --su-btn-secondary-text: var(--su-white);
   --su-btn-secondary-border: color-mix(var(--su-black), #fff 20%);

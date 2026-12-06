@@ -14,7 +14,10 @@ export const patterns = [
         rules: [
           {
             selector: `hljs`,
-            declarations: [{ color: "var(--hljs-text-l)" }, { border: "3px solid var(--hljs-bg)" }, { "background-color": "var(--hljs-bg)" }],
+            declarations: [
+              { color: "var(--hljs-text)" }, 
+              { border: "var(--hljs-b-width) solid var(--hljs-b-color)" }, 
+              { "background-color": "var(--hljs-bg)" }],
           },
           {
             selector: `hljs`,
@@ -135,55 +138,3 @@ export const patterns = [
     },
   },
 ];
-/*
-
-  
-
-  // base0D - Functions, Methods, Attribute IDs, Headings 
-    .hljs-attribute,
-  .ruby .hljs-property,
-    .hljs-section {
-    color: var(--hljs-function);
-  }
-
-  // Strings, Inherited Class, Markup Code, Diff Inserted 
-  .hljs-code,
-  .hljs-addition,
-  .hljs-title.class_.inherited__,
-  .hljs-string {
-    color: var(--hljs-string);
-  }
-
-  // Keywords, Storage, Selector, Markup Italic, Diff Changed 
-  .hljs-selector-id,
-  .hljs-selector-class,
-  .hljs-selector-attr,
-  .hljs-selector-pseudo,
-  .hljs-type,
-  .hljs-template-tag,
-  .diff .hljs-meta,
-  .hljs-keyword {
-    color: var(--hljs-keyword);
-  }
-
-  // Support, Regular Expressions, Escape Characters, Markup Quotes 
-  // guessing 
-  .hljs-doctag,
-  .hljs-quote,
-  .hljs-keyword.hljs-atrule,
-  .hljs-regexp {
-    color: var(--hljs-built-in);
-  }
-
-
-
-  .hljs-strong {
-    font-weight: bold;
-    color: var(--hljs-strong);
-  }
-
-  .hljs-emphasis {
-    font-style: italic;
-    color: var(--hljs-emphasis);
-  }
-*/

@@ -666,7 +666,7 @@
   --hljs-link: color-mix(in oklch, var(--su-blue), white 10%);
   --hljs-literal: color-mix(in oklch, var(--su-blue), white 10%);
   --hljs-tag: color-mix(in oklch, var(--su-gray), black 20%);
-  --hljs-operators: color-mix(in oklch, var(--su-black), black 10%);
+  /* --hljs-operators: color-mix(in oklch, var(--su-black), black 10%); */
   --hljs-subst: color-mix(in oklch, var(--su-black), black 10%);
   --hljs-punctuation: color-mix(in oklch, var(--su-black), black 10%);
   --hljs-params: color-mix(in oklch, var(--su-cyan), black 10%);
@@ -699,7 +699,7 @@
   --hljs-link: color-mix(in oklch, var(--su-blue), white 20);
   --hljs-literal: color-mix(in oklch, var(--su-blue), white 20%);
   --hljs-tag: color-mix(in oklch, var(--su-gray), white 20%);
-  --hljs-operators: color-mix(in oklch, var(--white), white 10%);
+  /* --hljs-operators: color-mix(in oklch, var(--white), white 10%); */
   --hljs-subst: color-mix(in oklch, var(--su-black), black 10%);
   --hljs-punctuation: color-mix(in oklch, var(--su-black), black 10%);
   --hljs-params: color-mix(in oklch, var(--su-cyan), black 10%);
@@ -710,7 +710,7 @@
 
 @layer components {
  .hljs {
-  color: var(--hljs-text-l);
+  color: var(--hljs-text);
   border: 3px solid var(--hljs-bg);
   background-color: var(--hljs-bg);
 }

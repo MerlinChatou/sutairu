@@ -287,7 +287,7 @@
 
 
 
-[data-color-scheme="dark"] {
+[data-theme="adjuvio"][data-color-scheme="dark"] {
   --su-btn-secondary-bg: var(--su-subtle);
   --su-btn-secondary-text: var(--su-white);
   --su-btn-secondary-border: color-mix(var(--su-black), #fff 20%);

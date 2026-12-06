@@ -2,7 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Indie+Flower&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
 [data-theme="sutairu"],
-:root {
+:root:not([data-theme]) {
 
   /* Base Palette Colors */
   --su-yellow: oklch(86% 0.17 92);
@@ -26,9 +26,25 @@
   --su-container: oklch(from var(--su-accent) 100% 0 h);
   --su-subtle: oklch(from var(--su-accent) 95% 0.01 h);
 
-  /* Accent color, here blue reported from the palette */
+  /* Accent color and highlight color */
   --su-accent: var(--su-blue);
   --su-highlight: oklch(from var(--su-yellow)  98% c h);
+
+
+  /* Code block background and border colors */
+  --su-code-bg: oklch(from var(--su-accent) 94% 0.01 h);
+  --su-code-block-bg: oklch(from var(--su-accent) 90% 0.01 h);
+  
+  --su-code-radius: 0.25rem;
+  --su-code-block-radius: 0.5rem;
+
+  --su-code-b-width: 0px;
+  --su-code-block-b-width: 0px;
+  
+  --su-code-b-color: var(--su-border);  
+  --su-code-block-b-color: var(--su-border);
+
+
 
   /* Scroll bar */
   --su-sb-track-color: var(--su-container);
@@ -83,8 +99,8 @@
 
 }
 
-[data-theme="amelie"][data-color-scheme="dark"],
-[data-color-scheme="dark"] {
+[data-theme="sutairu"][data-color-scheme="dark"],
+:root:not([data-theme])[data-color-scheme="dark"] {
   --su-border: oklch(from var(--su-accent) 33% 0.03 h);
 
   /* Semantic text colors */
@@ -100,4 +116,7 @@
   --su-link-color-hover: color-mix(var(--su-blue), #fff 20%);
   --su-link-color-active: color-mix(var(--su-blue), #fff 30%);
   --su-link-color-disabled: color-mix(var(--su-blue), #000 35%);
+
+  --su-code-bg: oklch(from var(--su-accent) 35% 0.02 h);
+  --su-code-block-bg: oklch(from var(--su-accent) 35% 0.02 h);
 }

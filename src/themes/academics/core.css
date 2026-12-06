@@ -5,30 +5,48 @@
 [data-theme="academics"] {
 
   /* Base Palette Colors */
-  --su-yellow: oklch(75.05% 0.1466 84.45);
-  --su-orange: oklch(66.01% 0.1549 53.65);
-  --su-red: oklch(50.27% 0.1768 24.81);
-  --su-pink: oklch(61.93% 0.1499 355.27);
-  --su-purple: oklch(51.12% 0.1359 306.07);
-  --su-blue: oklch(47.95% 0.1167 257.41);
-  --su-cyan: oklch(60.06% 0.1005 215.37);
-  --su-green: oklch(57.93% 0.1119 153.39);
-  --su-white: oklch(100% 0 0);
-  --su-gray: oklch(57.77% 0.009 106.68);
-  --su-black: oklch(17.76% 0 0);
+  --su-yellow: #d9a520;
+  --su-orange: #d9731f;
+  --su-red: #b3262b;
+  --su-pink: #c85a8a;
+  --su-purple: #7a4ea3;
+  --su-blue: #2f5d9e;
+  --su-cyan: #1b8fa6;
+  --su-green: #3c8d5a;
+  --su-white: #ffffff;
+  --su-gray: #7a7a74;
+  --su-black: #111111;
 
   /* Semantic text colors */
-  --su-body: oklch(34.17% 0.0059 78.25);
-  --su-title: oklch(18.71% 0.0043 84.59);
+  --su-body: #3A3835;
+  --su-title: #141311;
 
   /* Semantic text background */
-  --su-page: oklch(97.93% 0.007 88.64);
-  --su-container: oklch(100% 0 0);
-  --su-subtle: oklch(94.62% 0.0111 89.72);
+  --su-page: #FAF8F3;
+  --su-container: #fff;
+  --su-subtle: #F0EDE5;
 
-  /* Accent color, here blue reported from the palette */
-  --su-accent: oklch(47.76% 0.1571 23.83);
-  --su-highlight: oklch(91.6% 0.0863 93.95);
+    /* Default border colors*/
+  --su-border: #d8d3c7;
+
+  /* Accent and highlight colors */
+  --su-accent: #a32a2e;
+  --su-highlight: #f6e3a1;
+
+  /* Code block background and border colors */
+  --su-code-bg: #f0ede5;
+  --su-code-block-bg: var(--su-code-bg);
+  
+  --su-code-radius: 0.2rem;
+  --su-code-block-radius: 0.3rem;
+
+  --su-code-b-width: 1px;
+  --su-code-block-b-width: 1px;
+  
+  --su-code-b-color: var(--su-border);  
+  --su-code-block-b-color: var(--su-border);
+  
+  
 
   /* Scroll bar */
   --su-sb-track-color: var(--su-container);
@@ -36,23 +54,23 @@
 
   /* Typography */
   --su-ff-base: "PT Sans", sans-serif;
-  --su-fs-adjust-base: none;
+  --su-fs-adjust-base: 0.55;
 
   --su-ff-title: "EB Garamond", serif;
-  --su-fs-adjust-title: none;
+  --su-fs-adjust-title: 0.47;
 
   --su-ff-mono: "Spline Sans Mono", monospace;
-  --su-fs-adjust-mono: 0.56;
+  --su-fs-adjust-mono: 0.53;
 
   --su-ff-handwritten: "Playpen Sans", cursive;
-  --su-fs-adjust-handwritten: 0.44;
+  --su-fs-adjust-handwritten: 0.52;
 
   /* Line Heights - Titles usually need less leading than body text */
   --su-lh-title: 1.2;
   --su-lh-base: 1.5;
 
-  --su-link-color: oklch(47.76% 0.1571 23.83);
-  --su-link-color-hover: color-mix(var(--su-link-color), #000 20%);
+  --su-link-color: #a32a2e;
+  --su-link-color-hover: #7d1e22;
   --su-link-color-active: color-mix(var(--su-link-color), #000 30%);
   --su-link-color-disabled: color-mix(var(--su-link-color), #fff 40%);
 
@@ -77,40 +95,36 @@
   --su-ls-h4: -0.03em;
   --su-ls-h5: -0.02em;
   --su-ls-h6: -0.01em;
-
-  /* Default border colors*/
-  --su-border: oklch(86.75% 0.0172 88.01)
-
 }
 
 [data-theme="academics"][data-color-scheme="dark"] {
-  --su-border: oklch(from var(--su-accent) 33% 0.03 h);
 
   /* Semantic text colors */
-  --su-body: oklch(82.38% 0.0145 88.7);
-  --su-title: oklch(95.53% 0.0111 89.72);
+  --su-body: #c9c5bb;
+  --su-title: #f3f0e8;
 
   /* Semantic text background */
-  --su-page: oklch(17.84% 0.0026 67.66);
-  --su-container: oklch(21.81% 0.0041 84.59);
-  --su-subtle: oklch(25.34% 0.0048 67.61);
+  --su-page: #121110;
+  --su-container: #1b1a18;
+  --su-subtle: #242220;
 
-  /* Accent color, here blue reported from the palette */
-  --su-accent: oklch(68.67% 0.1424 23.56);
-  --su-highlight: oklch(36.44% 0.0622 92.02);
+  /* Accent and highlight colors */
+  --su-accent: #e5736f;
+  --su-highlight: #242220;
 
 
   --su-kbd-text: var(--su-black);
 
 
 
-  --su-link-color: oklch(68.67% 0.1424 23.56);
-  --su-link-color-hover: color-mix(var(--su-link-color), #000 20%);
+  --su-link-color: #d5736f;
+  --su-link-color-hover: #f29b98;
   --su-link-color-active: color-mix(var(--su-link-color), #000 30%);
   --su-link-color-disabled: color-mix(var(--su-link-color), #fff 40%);
   
   /* Default border colors*/
-  --su-border: oklch(31.12% 0.0068 67.57)
+  --su-border: #33302d;
 
-  
+  --su-code-bg: #242220;
+ 
 }

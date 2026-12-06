@@ -1,5 +1,5 @@
 [data-theme="sutairu"],
-:root {
+:root:not([data-theme]) {
 
   --su-kbd-bg: oklch(from var(--su-accent) 90% 0.1 h);
   --su-kbd-border: var(--su-border);
