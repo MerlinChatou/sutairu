@@ -13,7 +13,8 @@ npm test                                   # node --test (runs test/*.test.js)
 node --test test/grouper.test.js           # one test file
 node --test --test-name-pattern="compiler: bg-green" test/compiler.test.js   # one test case
 npm run test:update                        # regenerate test/compiler.test.js.snapshot
-node bin/cli.js -w ./some/dir -o ./dist/out.css -v   # run the compiler locally (watch mode, never exits)
+node bin/cli.js -w ./some/dir -o ./dist/out.css -v   # run the compiler locally (watch mode, never exits; -v is --verbose)
+node bin/cli.js -V                         # print the version (read from package.json) and exit
 node bin/playground.js                     # local playground on http://localhost:3000
 ```
 

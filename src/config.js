@@ -1,6 +1,10 @@
 // ./src/config.js
 import { Command } from 'commander';
+import { readFileSync } from 'node:fs';
 import { loadUserConfig } from './loader.js';
+
+// Sutairu's own version (read relative to this file, not the user's cwd)
+export const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf-8'));
 
 
 // Create a placeholder object
@@ -18,6 +22,8 @@ export async function getResolvedConfig() {
   // Parse option CLI prioritary, then config file, then defaults
   const program = new Command();
   program
+    .name('sutairu')
+    .version(version, '-V, --version', 'output the current version')
     .option('-w, --watch <dirs>', 'folders to monitor', userConfig.watch || './src')
     .option('-o, --output <file>', 'output CSS path', userConfig.output || './dist/sutairu.css')
     .option('-j, --themes-json <file>', 'destination path for the generated themes JSON file', userConfig.themesJson || '')    

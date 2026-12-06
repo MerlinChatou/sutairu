@@ -62,6 +62,7 @@ Any options passed via the command line will automatically override your `sutair
 | `--safelist` | `-s` | Comma-separated list of classes to always include | `''` |
 | `--verbose` | `-v` | Show detailed logs and build performance metrics | `false` |
 | `--label` | `-l` | Custom prefix for the console logger | `SUTAIRU` |
+| `--version` | `-V` | Print the installed Sutairu version and exit | |
 
 ### Examples
 
