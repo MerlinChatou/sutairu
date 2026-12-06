@@ -1,4 +1,7 @@
-[data-theme="adjuvio"] {
-  --su-input-border-width: 1px;
-  --su-input-border-radius: 0.375rem;
-}
+/*
+ * Adjuvio uses the shared input defaults from src/base/theme-defaults.css.
+ * Override --su-input-* variables here to customise inputs for this theme:
+ *
+ * [data-theme="adjuvio"] { ... }
+ * [data-theme="adjuvio"][data-color-scheme="dark"] { ... }
+ */
