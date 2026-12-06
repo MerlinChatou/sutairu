@@ -76,7 +76,8 @@ async function startWatcher() {
     ],
     persistent: true,
     ignoreInitial: false,
-    awaitWriteFinish: {
+    // Delayed "add" events could arrive after "ready", so --once reads files as found
+    awaitWriteFinish: config.once ? false : {
       stabilityThreshold: 200,
       pollInterval: 100,
     },
@@ -90,8 +91,17 @@ async function startWatcher() {
         // If verbose is required display parsed file
         logger.verbose(`[NEW] Monitoring: ${filePath}`);
         scanFile(filePath);
-        triggerCompilation(updateStart, "file added");
+        // In --once mode, a single build runs on "ready" after the initial scan
+        if (!config.once) triggerCompilation(updateStart, "file added");
       }
+    })
+    .on("ready", async () => {
+      if (!config.once) return;
+      // Initial scan done: build once, report and stop watching so the process exits
+      await watcher.close();
+      const stats = await generateCSS(config, safeList);
+      stats.duration = (performance.now() - startTime).toFixed(1);
+      report(stats);
     })
     .on("change", async (filePath) => {
       const updateStart = performance.now();

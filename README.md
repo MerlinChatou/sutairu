@@ -33,6 +33,7 @@ export default {
   ext: "html,svelte",
   verbose: false,
   label: 'SUTAIRU',
+  once: false,
   safelist: ['bg-red-500', 'flex', 'hidden'],
 };
 ```
@@ -62,6 +63,7 @@ Any options passed via the command line will automatically override your `sutair
 | `--safelist` | `-s` | Comma-separated list of classes to always include | `''` |
 | `--verbose` | `-v` | Show detailed logs and build performance metrics | `false` |
 | `--label` | `-l` | Custom prefix for the console logger | `SUTAIRU` |
+| `--once` | | Scan the folders, build the CSS once and exit instead of watching | `false` |
 | `--version` | `-V` | Print the installed Sutairu version and exit | |
 
 ### Examples

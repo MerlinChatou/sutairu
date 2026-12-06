@@ -25,6 +25,7 @@ export async function getResolvedConfig() {
     .name('sutairu')
     .version(version, '-V, --version', 'output the current version')
     .option('-w, --watch <dirs>', 'folders to monitor', userConfig.watch || './src')
+    .option('--once', 'scan the folders, build the CSS once and exit (no watch)', userConfig.once || false)
     .option('-o, --output <file>', 'output CSS path', userConfig.output || './dist/sutairu.css')
     .option('-j, --themes-json <file>', 'destination path for the generated themes JSON file', userConfig.themesJson || '')    
     .option('-e, --ext <exts>', 'extensions', userConfig.ext || 'html,js,jsx,ts,tsx,vue,svelte,astro,php,md,mdx')
@@ -42,6 +43,7 @@ export async function getResolvedConfig() {
   config.output = options.output;
   config.themesJson = options.themesJson;
   config.watchDirs = options.watch.split(',').map(d => d.trim());
+  config.once = options.once;
   config.extensions = options.ext.split(',').map(e => e.trim());
   config.themes = options.themes.split(',').map(t => t.trim());
   config.verbose = options.verbose;
