@@ -120,10 +120,17 @@ export const sampleClasses = [
   "btn-close-red-800",
   "btn-close-red-800/50",
 
+  // /components/btn-outline.js
+  "btn-primary-outline",
+  "btn-secondary-outline",
+  "btn-dark-outline",
+  "hover:btn-danger-outline",
+  "md:btn-success-outline",
+
   // /components/button.js
   "btn-link",
   "btn-danger",
-  "btn-dark ",
+  "btn-dark",
 
   // /components/card.js
   "card",
