@@ -67,6 +67,19 @@
     --su-tip-border-style: solid;
     --su-tip-shadow: none;
     --su-tip-opacity: 1;
+
+    /* ::::::::::::::::::::::::: OUTLINE BUTTON :::::::::::::::::::::::: */
+    /* Text and border colour of btn-<color>-outline: the solid button colour,
+       darkened when needed (lightness capped at 52%) to keep a 4.5:1 contrast
+       on the container background. */
+    --su-btn-primary-outlined: oklch(from var(--su-btn-primary-bg) min(l, 0.52) c h);
+    --su-btn-secondary-outlined: var(--su-btn-secondary-text);
+    --su-btn-success-outlined: oklch(from var(--su-btn-success-bg) min(l, 0.52) c h);
+    --su-btn-danger-outlined: oklch(from var(--su-btn-danger-bg) min(l, 0.52) c h);
+    --su-btn-warning-outlined: oklch(from var(--su-btn-warning-bg) min(l, 0.52) c h);
+    --su-btn-info-outlined: oklch(from var(--su-btn-info-bg) min(l, 0.52) c h);
+    --su-btn-neutral-outlined: oklch(from var(--su-btn-neutral-bg) min(l, 0.52) c h);
+    --su-btn-dark-outlined: var(--su-btn-dark-bg);
   }
 
   :root[data-color-scheme="dark"],
@@ -81,5 +94,15 @@
     /* :::::::::::::::::::::::::::: TOOLTIP :::::::::::::::::::::::::::: */
     --su-tip-bg-color: oklch(from var(--su-accent) 100% 0 h);
     --su-tip-text-color: oklch(from var(--su-accent) 48% 0.01 h);
+
+    /* ::::::::::::::::::::::::: OUTLINE BUTTON :::::::::::::::::::::::: */
+    /* Lightened instead (lightness at least 72%); dark uses its white text */
+    --su-btn-primary-outlined: oklch(from var(--su-btn-primary-bg) max(l, 0.72) c h);
+    --su-btn-success-outlined: oklch(from var(--su-btn-success-bg) max(l, 0.72) c h);
+    --su-btn-danger-outlined: oklch(from var(--su-btn-danger-bg) max(l, 0.72) c h);
+    --su-btn-warning-outlined: oklch(from var(--su-btn-warning-bg) max(l, 0.72) c h);
+    --su-btn-info-outlined: oklch(from var(--su-btn-info-bg) max(l, 0.72) c h);
+    --su-btn-neutral-outlined: oklch(from var(--su-btn-neutral-bg) max(l, 0.72) c h);
+    --su-btn-dark-outlined: var(--su-btn-dark-text);
   }
 }

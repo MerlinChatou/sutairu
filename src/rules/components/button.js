@@ -1,6 +1,6 @@
-const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'neutral', 'dark'];
+export const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'neutral', 'dark'];
 
-const getBtnDeclarations = (key, state = '') => [
+export const getBtnDeclarations = (key, state = '') => [
   { 'background-color': `var(--su-btn-${key}-bg${state})` },
   { 'border-color': `var(--su-btn-${key}-border${state})` },
   { 'color': `var(--su-btn-${key}-text${state})` },

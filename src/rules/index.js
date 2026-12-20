@@ -19,6 +19,7 @@ import * as border_width_unit from "./border/border-width-unit.js";
 import * as badge from "./components/badge.js";
 import * as btn_close from "./components/btn-close.js";
 import * as btn_link from "./components/btn-link.js";
+import * as btn_outline from "./components/btn-outline.js";
 import * as button from "./components/button.js";
 import * as button_base from "./components/button-base.js";
 import * as card from "./components/card.js";
@@ -242,6 +243,7 @@ const components = [
   badge,
   btn_close,
   btn_link,
+  btn_outline,
   button,
   button_base,
   card,
