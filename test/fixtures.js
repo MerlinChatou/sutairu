@@ -145,6 +145,13 @@ export const sampleClasses = [
   "masonry",
   "!masonry",
 
+  // /components/prose.js
+  "prose",
+  "prose-sm",
+  "prose-lg",
+  "prose-xl",
+  "md:prose-lg",
+
   // /components/modal.js
   "modal",
   "modal-content",

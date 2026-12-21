@@ -1166,6 +1166,10 @@ exports[`compiler: md:ow-break 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:ow-break {\\n    overflow-wrap: break-word;\\n  }\\n}\\n\\n}"
 `;
 
+exports[`compiler: md:prose-lg 1`] = `
+"@layer components {\\n @media (width >= 48rem) {\\n  .md\\\\:prose-lg {\\n    --su-prose-fs: 1.125rem;\\n  }\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
+`;
+
 exports[`compiler: min-w-3 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.min-w-3 {\\n  min-width: 0.75rem;\\n}\\n\\n}"
 `;
@@ -1340,6 +1344,22 @@ exports[`compiler: pos-static 1`] = `
 
 exports[`compiler: pp-5 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.pp-5 {\\n  --su-pattern-p: 5px;\\n}\\n\\n}"
+`;
+
+exports[`compiler: prose 1`] = `
+"@layer components {\\n .prose {\\n  font-size: var(--su-prose-fs);\\n  line-height: var(--su-prose-lh);\\n  overflow-wrap: break-word;\\n}\\n\\n.prose :where(p, ul, ol, dl, pre, blockquote, table, figure):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: 0 var(--su-prose-gap);\\n}\\n\\n.prose :where(hr):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: var(--su-prose-hr-gap);\\n}\\n\\n.prose :where(ul):not(:where(.not-prose, .not-prose *)) {\\n  list-style: disc;\\n}\\n\\n.prose :where(ol):not(:where(.not-prose, .not-prose *)) {\\n  list-style: decimal;\\n}\\n\\n.prose :where(ul, ol):not(:where(.not-prose, .not-prose *)) {\\n  padding-inline-start: var(--su-prose-list-indent);\\n}\\n\\n.prose :where(li):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: var(--su-prose-list-gap);\\n}\\n\\n.prose :where(li > ul, li > ol):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: var(--su-prose-list-gap) 0;\\n}\\n\\n.prose :where(li > p):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: var(--su-prose-list-gap);\\n}\\n\\n.prose :where(dt):not(:where(.not-prose, .not-prose *)) {\\n  font-weight: 600;\\n}\\n\\n.prose :where(dd):not(:where(.not-prose, .not-prose *)) {\\n  margin-inline-start: var(--su-prose-list-indent);\\n}\\n\\n.prose :where(img, video):not(:where(.not-prose, .not-prose *)) {\\n  max-width: 100%;\\n  height: auto;\\n  border-radius: var(--su-prose-img-radius);\\n}\\n\\n.prose :where(figcaption):not(:where(.not-prose, .not-prose *)) {\\n  margin-top: 0.5em;\\n  font-size: 0.875em;\\n  color: var(--su-prose-caption-color);\\n}\\n\\n.prose :where(pre):not(:where(.not-prose, .not-prose *)) {\\n  overflow-x: auto;\\n}\\n\\n.prose :where(pre > code):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: 0;\\n}\\n\\n.prose :where(blockquote > :last-child):not(:where(.not-prose, .not-prose *)) {\\n  margin-bottom: 0;\\n}\\n\\n.prose :where(table):not(:where(.not-prose, .not-prose *)) {\\n  width: 100%;\\n}\\n\\n.prose :where(th):not(:where(.not-prose, .not-prose *)) {\\n  text-align: start;\\n  font-weight: 600;\\n}\\n\\n.prose > :first-child {\\n  margin-top: 0;\\n}\\n\\n.prose > :last-child {\\n  margin-bottom: 0;\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
+`;
+
+exports[`compiler: prose-lg 1`] = `
+"@layer components {\\n .prose-lg {\\n  --su-prose-fs: 1.125rem;\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
+`;
+
+exports[`compiler: prose-sm 1`] = `
+"@layer components {\\n .prose-sm {\\n  --su-prose-fs: 0.875rem;\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
+`;
+
+exports[`compiler: prose-xl 1`] = `
+"@layer components {\\n .prose-xl {\\n  --su-prose-fs: 1.25rem;\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
 `;
 
 exports[`compiler: ps-0 1`] = `
