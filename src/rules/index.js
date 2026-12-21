@@ -83,6 +83,7 @@ import * as grid_span from "./layout/grid-span.js";
 import * as justify_content from "./layout/justify-content.js";
 import * as justify_self from "./layout/justify-self.js";
 import * as object_fit from "./layout/object-fit.js";
+import * as order from "./layout/order.js";
 import * as overflow from "./layout/overflow.js";
 import * as place_items from "./layout/place-items.js";
 import * as position from "./layout/position.js";
@@ -198,6 +199,7 @@ const utilities = [
   justify_content,
   justify_self,
   object_fit,
+  order,
   overflow,
   place_items,
   position,

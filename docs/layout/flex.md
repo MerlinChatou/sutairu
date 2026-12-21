@@ -311,6 +311,38 @@ Example:
 
 
 
+## Order
+
+Order (`order-`) controls the visual order of flex and grid items.
+
+| Class         | CSS            |
+| ------------- | -------------- |
+| `order-1`     | `order: 1`     |
+| `-order-1`    | `order: -1`    |
+| `order-first` | `order: -9999` |
+| `order-last`  | `order: 9999`  |
+| `order-none`  | `order: 0`     |
+
+Example:
+
+<div class="card p-3 ff-mono w-fit text-center">
+  <div class="d-flex w-md hatching-gray/20 b-1 b-gray/20 gap-2 r-2">
+    <div class="order-last bg-accent text-white r-2 p-2">01</div>
+    <div class="bg-accent text-white r-2 p-2">02</div>
+    <div class="order-first bg-accent text-white r-2 p-2">03</div>
+  </div>
+</div>
+
+```html
+<div class="d-flex">
+  <div class="order-last">01</div>
+  <div>02</div>
+  <div class="order-first">03</div>
+</div>
+```
+
+
+
 ## Flex shorthand
 Flex basis utilities control the initial main size of a flex item before any available space is distributed according to `flex-grow` and `flex-shrink`.
 

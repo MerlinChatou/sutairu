@@ -222,6 +222,10 @@ exports[`compiler: !opacity-1/2 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!opacity-1\\\\/2 {\\n  opacity: 0.5 !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !order-2 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!order-2 {\\n  order: 2 !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !ov-x-clip 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ov-x-clip {\\n  overflow-x: clip !important;\\n}\\n\\n}"
 `;
@@ -332,6 +336,10 @@ exports[`compiler: -ls-xl 1`] = `
 
 exports[`compiler: -mv-x-10% 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-mv-x-10\\\\% {\\n  --su-tr-x: -10%;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1)));\\n}\\n\\n}"
+`;
+
+exports[`compiler: -order-1 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-order-1 {\\n  order: -1;\\n}\\n\\n}"
 `;
 
 exports[`compiler: -rot-180/3deg 1`] = `
@@ -862,6 +870,10 @@ exports[`compiler: hover:!js-center 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:\\\\!js-center:hover {\\n    justify-self: center !important;\\n  }\\n\\n}"
 `;
 
+exports[`compiler: hover:!order-last 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:\\\\!order-last:hover {\\n    order: 9999 !important;\\n  }\\n\\n}"
+`;
+
 exports[`compiler: hover:bg-yellow-200/50 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:bg-yellow-200\\\\/50:hover {\\n    background-color: oklch(from color-mix(in oklch, var(--su-yellow), #fff 60%) l c h / 0.5);\\n  }\\n\\n}"
 `;
@@ -1070,6 +1082,10 @@ exports[`compiler: md:m-auto 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:m-auto {\\n    margin: auto;\\n  }\\n}\\n\\n}"
 `;
 
+exports[`compiler: md:order-first 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:order-first {\\n    order: -9999;\\n  }\\n}\\n\\n}"
+`;
+
 exports[`compiler: min-w-3 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.min-w-3 {\\n  min-width: 0.75rem;\\n}\\n\\n}"
 `;
@@ -1152,6 +1168,30 @@ exports[`compiler: opacity-0.5 1`] = `
 
 exports[`compiler: opacity-50 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.opacity-50 {\\n  opacity: 0.5;\\n}\\n\\n}"
+`;
+
+exports[`compiler: order-1 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.order-1 {\\n  order: 1;\\n}\\n\\n}"
+`;
+
+exports[`compiler: order-12 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.order-12 {\\n  order: 12;\\n}\\n\\n}"
+`;
+
+exports[`compiler: order-first 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.order-first {\\n  order: -9999;\\n}\\n\\n}"
+`;
+
+exports[`compiler: order-initial 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.order-initial {\\n  order: initial;\\n}\\n\\n}"
+`;
+
+exports[`compiler: order-last 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.order-last {\\n  order: 9999;\\n}\\n\\n}"
+`;
+
+exports[`compiler: order-none 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.order-none {\\n  order: 0;\\n}\\n\\n}"
 `;
 
 exports[`compiler: ov-hidden 1`] = `

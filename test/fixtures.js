@@ -363,6 +363,18 @@ export const sampleClasses = [
   "!object-none",
   "object-cover",
 
+  // /layout/order.js
+  "order-1",
+  "order-12",
+  "-order-1",
+  "order-first",
+  "order-last",
+  "order-none",
+  "order-initial",
+  "!order-2",
+  "md:order-first",
+  "hover:!order-last",
+
   // /layout/overflow.js
   "ov-hidden",
   "!ov-x-clip",
