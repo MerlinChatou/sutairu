@@ -5,6 +5,10 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 ## Unreleased
 
 - Academics theme: softer text on danger buttons (cream in light mode, the body color in dark mode), the body color on dark buttons in dark mode, and dark text on warning buttons, whose white text had too little contrast.
+- The scanner now extracts classes from every token of a file instead of only `class="…"` attributes, so it finds classes in JSX expressions, Svelte class lists, Vue `:class` bindings, `clsx()`/`cn()` calls and plain strings in `.js`/`.ts` files. Unknown tokens generate no CSS.
+- New `*:` variant to style the direct children of an element (`*:mb-4`), with zero specificity so a class on the child wins.
+- New `prose` component (`prose`, `prose-sm`, `prose-lg`, `prose-xl`) to style generated HTML such as Markdown output. Add `not-prose` to opt a block out.
+- New utilities: flex shorthand (`flex-1`, `flex-auto`, `flex-initial`, `flex-none`), auto-fit and auto-fill grids (`grid-fit-16rem`, `grid-fill-240`), `list-*` for list style and position, and `ow-*` for `overflow-wrap`.
 
 ## 1.5.0
 
