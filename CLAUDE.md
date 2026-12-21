@@ -78,6 +78,14 @@ Each variant is one file that exports a factory returning `{ wrapper, selector }
 - `test/compiler.test.js` creates one snapshot test per class listed in `test/fixtures.js`, grouped by rule file.
 - When you add or change a rule, add example classes to `fixtures.js`, including the `!` form and a variant or two. Then run `npm run test:update` and review the snapshot diff.
 
+## Documentation (`docs/`)
+
+- One Markdown page per rule family or component, in `docs/<category>/<page>.md`. The folder ships in the npm package (`files` in `package.json`), and sutairu-website builds its pages from `node_modules/@merlin-chatou/sutairu/docs`, adding the `/docs/v1/` level from the package's major version. The page path is the id the website opens (`layout/flex`), so renaming or moving a page breaks the website's `data-documentation` links.
+- Every page starts with a `# Title` line (the website uses it as the modal title). The folder holds no frontmatter and no files other than `.md`. Live demos are raw HTML using Sutairu classes only. Demo images use root paths (`/images/…`) served by the website.
+- `test/docs.test.js` compiles every class in `class="…"` attributes and in inline code like `` `.td-none` ``, and fails on any that gives no CSS. Classes styled only through a parent (`header`, `tip-body`, `selected`, …) go in its `HOOKS` list, which is checked against `src/`.
+- When a rule changes, update its page in the same commit.
+- The website cannot show links between pages yet, and its build rejects relative links.
+
 ## Other entry points
 
 - `index.js` and `lib/` hold small browser-side runtime helpers (`Modal`, `Masonry`, `Utils`). They are separate from the compiler.
