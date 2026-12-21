@@ -94,3 +94,4 @@ Each variant is one file that exports a factory returning `{ wrapper, selector }
 
 - Commit messages use Conventional Commits with a scope, e.g. `feat(icons): …`, `fix(themes): …`, `chore(release): x.y.z`.
 - Releases use git-flow style `release/x.y.z` branches merged into `main`. Pushing a `v*` tag triggers the npm publish workflow (`.github/workflows/publish.yml`). CI runs `npm test` on pushes and PRs to `main`.
+- `CHANGELOG.md` ships in the package. Add a line under "Unreleased" with each notable change, and rename that heading to the version in the `chore(release): x.y.z` commit on the release branch.

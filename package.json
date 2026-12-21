@@ -17,7 +17,8 @@
     "src",
     "playground",
     "index.js",
-    "docs"
+    "docs",
+    "CHANGELOG.md"
   ],
   "homepage": "https://github.com/MerlinChatou/sutairu#readme",
   "bugs": {
