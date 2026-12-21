@@ -21,8 +21,14 @@ export function groupClassesByVariant(allUniqueClasses) {
 
     // Traverse (or create) the path for each variant
     for (const variant of variants) {
-      if (!currentNode[variant]) {
-        currentNode[variant] = { _utilities: [] };
+      // Own keys only, and defineProperty so "constructor" or "__proto__" become plain nodes
+      if (!Object.hasOwn(currentNode, variant)) {
+        Object.defineProperty(currentNode, variant, {
+          value: { _utilities: [] },
+          enumerable: true,
+          writable: true,
+          configurable: true,
+        });
       }
       currentNode = currentNode[variant];
     }
