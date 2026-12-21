@@ -2,7 +2,7 @@
 //
 // Checks that the documentation in docs/ only uses classes Sutairu generates.
 // Classes are taken from class="…" attributes (live HTML demos and code blocks
-// alike, with the same scanner the compiler uses) and from inline code naming
+// alike) and from inline code naming
 // a single class, such as `.td-none` in a reference table. Each class is
 // compiled on its own; one that gives no CSS is a typo, a renamed or removed
 // utility, or a class with an unknown variant.
@@ -26,6 +26,7 @@ const HOOKS = new Set([
   "valid", "invalid", // input, input-group
   "group", // group-hover:, group-selected:
   "selected", // selected:, group-selected:, button variants
+  "not-prose", // prose opt-out
 ]);
 
 const walk = (dir) =>

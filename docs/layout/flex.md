@@ -344,6 +344,40 @@ Example:
 
 
 ## Flex shorthand
+
+Flex shorthand (`flex-`) sets how an item grows and shrinks in one class.
+
+| Class          | CSS              |
+| -------------- | ---------------- |
+| `flex-1`       | `flex: 1 1 0%`   |
+| `flex-2`       | `flex: 2 1 0%`   |
+| `flex-auto`    | `flex: 1 1 auto` |
+| `flex-initial` | `flex: 0 1 auto` |
+| `flex-none`    | `flex: none`     |
+
+`flex-<n>` items share the space in proportion to `<n>`, whatever their content. `flex-auto` items grow from their content size.
+
+Example:
+
+<div class="card p-3 ff-mono w-fit text-center">
+  <div class="d-flex w-md hatching-gray/20 b-1 b-gray/20 gap-2 r-2">
+    <div class="flex-none bg-accent text-white r-2 p-2">none</div>
+    <div class="flex-1 bg-accent text-white r-2 p-2">1</div>
+    <div class="flex-2 bg-accent text-white r-2 p-2">2</div>
+  </div>
+</div>
+
+```html
+<div class="d-flex">
+  <div class="flex-none">none</div>
+  <div class="flex-1">1</div>
+  <div class="flex-2">2</div>
+</div>
+```
+
+
+
+## Flex basis
 Flex basis utilities control the initial main size of a flex item before any available space is distributed according to `flex-grow` and `flex-shrink`.
 
 

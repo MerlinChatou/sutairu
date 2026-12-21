@@ -86,6 +86,33 @@ Define explicit track sizing for columns and rows.
 </div>
 ```
 
+### Responsive columns
+
+`grid-fit-<size>` and `grid-fill-<size>` create as many columns as fit, each at least `<size>` wide, with no breakpoint. A number without a unit is in pixels, and a column never gets wider than the grid.
+
+| Utility | Generated CSS |
+| --- | --- |
+| `grid-fit-16rem` | `grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));` |
+| `grid-fill-240` | `grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));` |
+
+With `grid-fit-`, items stretch to fill the row. With `grid-fill-`, items keep their size and the row may end with empty space.
+
+<div class="card p-2 w-md">
+  <div class="grid-y grid-fit-8rem gap-2 text-white text-center">
+    <div class="bg-accent p-2 r-2">Item 1</div>
+    <div class="bg-accent p-2 r-2">Item 2</div>
+    <div class="bg-accent p-2 r-2">Item 3</div>
+  </div>
+</div>
+
+```html
+<div class="grid-y grid-fit-8rem">
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+</div>
+```
+
 ### Rows
 
 * **Numeric:** `grid-rows-{number}` creates equal-height rows.

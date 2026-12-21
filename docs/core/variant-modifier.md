@@ -197,6 +197,36 @@ By declaring the child-targeting variants on the container element, the layout i
 
 
 
+### All children
+
+The `*:` prefix applies a utility to every direct child of the container.
+
+| Prefix | CSS Combined Target | Description |
+| --- | --- | --- |
+| `*:` | `:where(.parent) > *` | Styles every direct child of this container. |
+
+The rule has zero specificity, so a class on a child always wins: `<li class="mb-0">` keeps its own margin. Put `dark:` after the prefix (`*:dark:text-white`) for the same behavior in dark mode.
+
+#### Example
+
+<div class="card p-2 w-fit">
+  <ul class="list-none p-0 *:p-2 *:r-2 *:bg-accent *:text-white *:mb-1">
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li class="bg-green">Item 3</li>
+  </ul>
+</div>
+
+```html
+<ul class="*:p-2 *:bg-accent *:text-white *:mb-1">
+  <li>Item 1</li>
+  <li>Item 2</li>
+  <li class="bg-green">Item 3</li>
+</ul>
+```
+
+
+
 
 
 
