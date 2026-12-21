@@ -93,5 +93,6 @@ Each variant is one file that exports a factory returning `{ wrapper, selector }
 ## Conventions
 
 - Commit messages use Conventional Commits with a scope, e.g. `feat(icons): …`, `fix(themes): …`, `chore(release): x.y.z`.
+- The owner's own changes skip pull requests: they go on a local `feat/…` or `fix/…` branch that is merged straight into `main`. When working for the owner, do not offer or open a pull request; once work is committed, the follow-up to offer is the merge into `main`. Contributions from other people still come in as pull requests against `main` (CI runs on them), and reviewing or checking those out is normal work.
 - Releases use git-flow style `release/x.y.z` branches merged into `main`. Pushing a `v*` tag triggers the npm publish workflow (`.github/workflows/publish.yml`). CI runs `npm test` on pushes and PRs to `main`.
 - `CHANGELOG.md` ships in the package. Add a line under "Unreleased" with each notable change, and rename that heading to the version in the `chore(release): x.y.z` commit on the release branch.
