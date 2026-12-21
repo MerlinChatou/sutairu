@@ -40,7 +40,7 @@
   --su-btn-primary-outline-disabled: 0;
 
   --su-btn-secondary-bg: var(--su-subtle);
-  --su-btn-secondary-text: var(--su-black);
+  --su-btn-secondary-text: var(--su-body);
   --su-btn-secondary-border: color-mix(var(--su-white), #000 15%);
   --su-btn-secondary-outline: 0;
 
@@ -287,12 +287,11 @@
 
 [data-theme="academics"][data-color-scheme="dark"] {
   --su-btn-secondary-bg: var(--su-subtle);
-  --su-btn-secondary-text: var(--su-white);
   --su-btn-secondary-border: color-mix(var(--su-black), #fff 20%);
   --su-btn-secondary-outline: 0;
 
   --su-btn-secondary-bg-hover: color-mix(var(--su-btn-secondary-bg), #fff 12%);
-  --su-btn-secondary-text-hover: var(--su-btn-secondary-text);
+  --su-btn-secondary-text-hover: var(--su-title);
   --su-btn-secondary-border-hover: var(--su-btn-secondary-bg-hover);
   --su-btn-secondary-outline-hover: 0;
 
@@ -317,7 +316,7 @@
   --su-btn-secondary-outline-selected: inherit;
 
   --su-btn-secondary-bg-disabled: color-mix(var(--su-btn-secondary-bg), #fff 55%);
-  --su-btn-secondary-text-disabled: var(--su-btn-secondary-text);
+  --su-btn-secondary-text-disabled: var(--su-white);
   --su-btn-secondary-border-disabled: var(--su-btn-secondary-bg-disabled);
   --su-btn-secondary-outline-disabled: 0;
 }
