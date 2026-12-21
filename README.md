@@ -101,6 +101,38 @@ npx sutairu -t "sutairu,swiss,adjuvio"
 ```
 
 
+## How Classes Are Detected
+
+Sutairu does not look for `class="…"` attributes. It reads every token of each scanned file that could be a class name, whatever surrounds it (quotes, backticks, brackets, whitespace), and the compiler keeps only the classes it knows. So classes are found wherever you write them:
+
+```svelte
+<div class="d-flex p-2">                                   <!-- HTML -->
+<div class={['d-flex p-2', dragging && 'bg-accent/8']}>    <!-- Svelte 5 list -->
+<div class={{ 'b-accent': dragging }}>                     <!-- Svelte 5 object -->
+<div class:bg-accent/8={dragging}>                         <!-- Svelte directive -->
+<div class={open ? 'd-block' : 'd-none'}>                  <!-- ternary -->
+<button class={clsx('btn', primary && 'btn-primary')}>     <!-- helpers -->
+```
+
+```js
+// Plain strings in .js / .ts files
+const DEFAULT_CLASSES = { p: 'mt-0 mb-4', img: 'h-auto' };
+```
+
+React `className={…}` and Vue `:class="{ … }"` work the same way.
+
+A token is kept when it:
+
+- starts with a lowercase letter, optionally preceded by `!` (important) and `-` (negative);
+- contains no uppercase letter (so `isActive` or `DEFAULT_CLASSES` are skipped);
+- uses only letters, digits and `- _ : ! . / % ( ) [ ] , #`, with balanced brackets (`lh-1.6`, `top-100%`, `bg-accent/8`, `grid-cols-[200px_minmax(0,1fr)]`);
+- has only known variants before its last `:` (`md:dark:hover:p-2`). Tokens such as `node:fs` or `https://…` are dropped, and so is a mistyped variant like `drak:p-2`. Run with `--verbose` to list the candidates found in each file.
+
+Punctuation picked up from the surrounding code is stripped (`p:` → `p`, `.d-flex` → `d-flex`, `clsx(` → `clsx`).
+
+A common word that happens to be a class (`card`, `modal`, `tip`) adds its rule to the output even if it only appears in a comment or a sentence. This costs a few bytes and never breaks the page. Class names built at runtime (`` `bg-${color}-500` ``) cannot be detected: add them to the [safelist](#safelist-dynamic-classes).
+
+
 ## Playgrounds
 
 Experiment with Sutairu classes and preview components directly in your browser using the **[Interactive StackBlitz Playground](https://stackblitz.com/edit/sutairu?file=index.html)**.
