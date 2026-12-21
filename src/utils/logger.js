@@ -1,6 +1,7 @@
 // src/logger.js
 let isVerbose = false;
-let formattedPrefix;
+// Empty until init() runs: compileCSS can be used without the CLI (tests, playground)
+let formattedPrefix = "";
 
 // Logger for logging messages
 export const logger = {
@@ -17,7 +18,7 @@ export const logger = {
   },
 
   // Display info messages
-  log: (msg) => info(msg),
+  log: (msg) => logger.info(msg),
   info: (msg) => console.log(`${formattedPrefix}${msg}`),
 
   // Display message, only when verbose = true

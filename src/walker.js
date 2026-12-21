@@ -9,9 +9,11 @@ import { logger } from "./utils/logger.js";
  * @param {Object} tree - The tree to process.
  * @param {Object} [options={}] - Configuration options.
  * @param {boolean} [options.isComponents=false] - Flag indicating whether to resolve component styles instead of utilities.
+ * @param {Set<string>} [options.warnedVariants] - Unknown variants already reported. Share one Set across
+ *   the components and utilities passes so each unknown variant is reported once per compile.
  * @returns {string} The generated CSS output.
  */
-export function buildCSS(tree, { isComponents = false } = {}) {
+export function buildCSS(tree, { isComponents = false, warnedVariants = new Set() } = {}) {
   let cssOutput = "";
 
   /**
@@ -23,24 +25,20 @@ export function buildCSS(tree, { isComponents = false } = {}) {
     // 1. Process Utilities at this level if they exist
     if (node._utilities && node._utilities.length > 0) {
       // Initialize the variant "tools" for this specific branch
-      const tools = path
-        .map((key) => {
-          // Get the variant functions
-          const handler = variantHandlers[key];
-          // Check if the variant exists,
-          if (!handler) {
-            // Log a warning
-            logger.warn(`Unknown variant "${key}" detected in class chain "${path.join(":")}". ` + `This variant will be ignored.`);
-            return null;
-          }
-          return handler();
-        })
-        .filter((tool) => tool !== null);
+      const tools = path.map((key) => {
+        // Own keys only: a class like "constructor:p-2" must not find Object.prototype.constructor
+        if (Object.hasOwn(variantHandlers, key)) return variantHandlers[key]();
+        // Log a warning (once per unknown variant)
+        if (!warnedVariants.has(key)) {
+          warnedVariants.add(key);
+          logger.warn(`Unknown variant "${key}" detected in class chain "${path.join(":")}". ` + `Classes using this variant are skipped.`);
+        }
+        return null;
+      });
 
-      // If the tools array contains any nulls, the whole chain is invalid.
-      if (tools.includes(null)) {
-        return null; // Exit early, do not generate CSS for this class
-      }
+      // One unknown variant invalidates the whole chain: generate no CSS for these classes,
+      // nor for deeper chains, which all contain the same unknown variant.
+      if (tools.includes(null)) return;
 
       const rules = node._utilities
         .map((util) => {
