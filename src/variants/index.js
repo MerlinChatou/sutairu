@@ -33,6 +33,8 @@ import is_even from './is-even.js';
 import group_hover from './group-hover.js';
 import group_selected from './group-selected.js';
 
+import children from './children.js';
+
 // We map the string keys from your tree to the actual logic
 export const variantHandlers = {
   'dark': dark,
@@ -70,6 +72,8 @@ export const variantHandlers = {
 
   'group-hover': group_hover,
   'group-selected': group_selected,
+
+  '*': children,
 };
 
 /*

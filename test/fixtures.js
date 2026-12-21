@@ -145,6 +145,13 @@ export const sampleClasses = [
   "masonry",
   "!masonry",
 
+  // /components/prose.js
+  "prose",
+  "prose-sm",
+  "prose-lg",
+  "prose-xl",
+  "md:prose-lg",
+
   // /components/modal.js
   "modal",
   "modal-content",
@@ -319,6 +326,14 @@ export const sampleClasses = [
   "!flex-row",
   "fw-wrap",
   "active:fw-nowrap",
+  "flex-1",
+  "!flex-1",
+  "flex-3",
+  "flex-auto",
+  "flex-initial",
+  "!flex-none",
+  "md:flex-1",
+  "hover:!flex-auto",
 
   // /layout/flex-shrink.js
   "shrink-0",
@@ -336,6 +351,13 @@ export const sampleClasses = [
   "!grid-cols-2",
   "grid-cols-subgrid",
   "!grid-cols-none",
+  "grid-fit-16rem",
+  "!grid-fit-16rem",
+  "grid-fill-240",
+  "grid-fit-12.5ch",
+  "grid-fit-50%",
+  "md:grid-fill-20rem",
+  "dark:lg:!grid-fit-18rem",
 
   // /layout/grid-rows.js
   "grid-rows-3",
@@ -597,4 +619,30 @@ export const sampleClasses = [
   "wb-all",
   "wb-keep",
   "wb-word",
+
+  // /typography/overflow-wrap.js
+  "ow-normal",
+  "ow-break",
+  "ow-anywhere",
+  "!ow-anywhere",
+  "md:ow-break",
+
+  // /typography/list-style.js
+  "list-none",
+  "!list-none",
+  "list-disc",
+  "list-decimal",
+  "list-inside",
+  "!list-outside",
+  "md:list-disc",
+
+  // :::::::::::::: VARIANTS ::::::::::::::
+
+  // /variants/children.js
+  "*:mb-4",
+  "*:!mb-4",
+  "md:*:mb-4",
+  "*:hover:mb-4",
+  "hover:*:mb-4",
+  "*:dark:mb-4",
 ];

@@ -5,7 +5,7 @@ import { staticUtilitiesMap, dynamicUtilitiesPatterns,  staticComponentsMap, dyn
 export function resolveCoreUtilitiesStyle(cls) {
 
   // 1. Check static maps first (Performance)
-  if (staticUtilitiesMap[cls]) return staticUtilitiesMap[cls];
+  if (Object.hasOwn(staticUtilitiesMap, cls)) return staticUtilitiesMap[cls];
 
   // 2. Check dynamic regex patterns
   for (const pattern of dynamicUtilitiesPatterns) {
@@ -24,7 +24,7 @@ export function resolveCoreUtilitiesStyle(cls) {
 export function resolveCoreComponentsStyle(cls) {
 
   // 1. Check static maps first (Performance)
-  if (staticComponentsMap[cls]) return staticComponentsMap[cls];
+  if (Object.hasOwn(staticComponentsMap, cls)) return staticComponentsMap[cls];
 
   // 2. Check dynamic regex patterns
   for (const pattern of dynamicComponentsPatterns) {

@@ -12,7 +12,6 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { compileCSS } from "../src/compiler.js";
-import { classRegex, getClassNameFromMatch } from "../src/patterns.js";
 
 const ROOT = process.cwd();
 const DOCS_DIR = path.join(ROOT, "docs");
@@ -37,6 +36,9 @@ const walk = (dir) =>
 const inlineClass = /`\.([^`\s]+)`/g;
 const isPlaceholder = (cls) => /[{}[\]*<>]/.test(cls);
 
+/** The class="…" attributes of live demos. */
+const classAttr = /\bclass="([^"]*)"/g;
+
 /** class → ["file.md:line", …] for every class used in docs/. */
 function collectDocsClasses() {
   const usage = new Map();
@@ -50,8 +52,8 @@ function collectDocsClasses() {
       .split("\n")
       .forEach((line, i) => {
         const where = `${rel}:${i + 1}`;
-        for (const m of line.matchAll(classRegex)) {
-          for (const cls of getClassNameFromMatch(m).split(/\s+/).filter(Boolean)) add(cls, where);
+        for (const m of line.matchAll(classAttr)) {
+          for (const cls of m[1].split(/\s+/).filter(Boolean)) add(cls, where);
         }
         for (const m of line.matchAll(inlineClass)) if (!isPlaceholder(m[1])) add(m[1], where);
       });

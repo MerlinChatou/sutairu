@@ -17,6 +17,17 @@
 @layer base {
   :root,
   [data-theme] {
+    /* ::::::::::::::::::::::::::::: PROSE ::::::::::::::::::::::::::::: */
+    /* Spacing is in em so prose-sm / prose-lg scale it with --su-prose-fs */
+    --su-prose-fs: 1rem;
+    --su-prose-lh: var(--su-lh-base);
+    --su-prose-gap: 1em;
+    --su-prose-hr-gap: 2em;
+    --su-prose-list-indent: 1.5em;
+    --su-prose-list-gap: 0.25em;
+    --su-prose-img-radius: 0;
+    --su-prose-caption-color: oklch(from var(--su-body) l c h / 75%);
+
     /* ::::::::::::::::::::::::::::: INPUT ::::::::::::::::::::::::::::: */
 
     /* Base */

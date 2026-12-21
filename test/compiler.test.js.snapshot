@@ -98,6 +98,14 @@ exports[`compiler: !ff-handwritten 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ff-handwritten {\\n  font-family: var(--su-ff-handwritten) !important;\\n  font-size-adjust: var(--su-fs-adjust-handwritten) !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !flex-1 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!flex-1 {\\n  flex: 1 1 0% !important;\\n}\\n\\n}"
+`;
+
+exports[`compiler: !flex-none 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!flex-none {\\n  flex: none !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !flex-row 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!flex-row {\\n  display: flex !important;\\n  flex-direction: row !important;\\n}\\n\\n}"
 `;
@@ -138,6 +146,10 @@ exports[`compiler: !grid-cols-subgrid 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!grid-cols-subgrid {\\n  grid-template-columns: subgrid !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !grid-fit-16rem 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!grid-fit-16rem {\\n  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)) !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !grow-1 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!grow-1 {\\n  flex-grow: 1 !important;\\n}\\n\\n}"
 `;
@@ -168,6 +180,14 @@ exports[`compiler: !jc-flex-start 1`] = `
 
 exports[`compiler: !lh-xs 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!lh-xs {\\n  line-height: 1.25 !important;\\n}\\n\\n}"
+`;
+
+exports[`compiler: !list-none 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!list-none {\\n  list-style-type: none !important;\\n}\\n\\n}"
+`;
+
+exports[`compiler: !list-outside 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!list-outside {\\n  list-style-position: outside !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !ls-5.2px 1`] = `
@@ -228,6 +248,10 @@ exports[`compiler: !order-2 1`] = `
 
 exports[`compiler: !ov-x-clip 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ov-x-clip {\\n  overflow-x: clip !important;\\n}\\n\\n}"
+`;
+
+exports[`compiler: !ow-anywhere 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ow-anywhere {\\n  overflow-wrap: anywhere !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !p-0 1`] = `
@@ -328,6 +352,22 @@ exports[`compiler: !w-screen-h 1`] = `
 
 exports[`compiler: !ws-pre 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ws-pre {\\n  white-space: pre !important;\\n}\\n\\n}"
+`;
+
+exports[`compiler: *:!mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n  :where(.\\\\*\\\\:\\\\!mb-4) > * {\\n    margin-bottom: 1rem !important;\\n  }\\n\\n}"
+`;
+
+exports[`compiler: *:dark:mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n  :is([data-color-scheme=\\"dark\\"] *) {\\n    :where(&.\\\\*\\\\:dark\\\\:mb-4) > * {\\n      margin-bottom: 1rem;\\n    }\\n  }\\n\\n}"
+`;
+
+exports[`compiler: *:hover:mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n    :where(.\\\\*\\\\:hover\\\\:mb-4:hover) > * {\\n      margin-bottom: 1rem;\\n    }\\n\\n}"
+`;
+
+exports[`compiler: *:mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n  :where(.\\\\*\\\\:mb-4) > * {\\n    margin-bottom: 1rem;\\n  }\\n\\n}"
 `;
 
 exports[`compiler: -ls-xl 1`] = `
@@ -598,6 +638,10 @@ exports[`compiler: dark:landscape:bg-purple-800/80 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n:is([data-color-scheme=\\"dark\\"] *) {\\n  @media (orientation: landscape) {\\n    &.dark\\\\:landscape\\\\:bg-purple-800\\\\/80 {\\n      background-color: oklch(from color-mix(in oklch, var(--su-purple), #000 60%) l c h / 0.8);\\n    }\\n  }\\n}\\n\\n}"
 `;
 
+exports[`compiler: dark:lg:!grid-fit-18rem 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n:is([data-color-scheme=\\"dark\\"] *) {\\n  @media (width >= 64rem) {\\n    &.dark\\\\:lg\\\\:\\\\!grid-fit-18rem {\\n      grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)) !important;\\n    }\\n  }\\n}\\n\\n}"
+`;
+
 exports[`compiler: dark:md:hover:!m-8 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n:is([data-color-scheme=\\"dark\\"] *) {\\n  @media (width >= 48rem) {\\n      &.dark\\\\:md\\\\:hover\\\\:\\\\!m-8:hover {\\n        margin: 2rem !important;\\n      }\\n  }\\n}\\n\\n}"
 `;
@@ -700,6 +744,22 @@ exports[`compiler: fd-row 1`] = `
 
 exports[`compiler: ff-mono 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.ff-mono {\\n  font-family: var(--su-ff-mono);\\n  font-size-adjust: var(--su-fs-adjust-mono);\\n}\\n\\n}"
+`;
+
+exports[`compiler: flex-1 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.flex-1 {\\n  flex: 1 1 0%;\\n}\\n\\n}"
+`;
+
+exports[`compiler: flex-3 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.flex-3 {\\n  flex: 3 1 0%;\\n}\\n\\n}"
+`;
+
+exports[`compiler: flex-auto 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.flex-auto {\\n  flex: 1 1 auto;\\n}\\n\\n}"
+`;
+
+exports[`compiler: flex-initial 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.flex-initial {\\n  flex: 0 1 auto;\\n}\\n\\n}"
 `;
 
 exports[`compiler: flex-y 1`] = `
@@ -806,6 +866,22 @@ exports[`compiler: grid-cols-subgrid 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.grid-cols-subgrid {\\n  grid-template-columns: subgrid;\\n}\\n\\n}"
 `;
 
+exports[`compiler: grid-fill-240 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.grid-fill-240 {\\n  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));\\n}\\n\\n}"
+`;
+
+exports[`compiler: grid-fit-12.5ch 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.grid-fit-12\\\\.5ch {\\n  grid-template-columns: repeat(auto-fit, minmax(min(12.5ch, 100%), 1fr));\\n}\\n\\n}"
+`;
+
+exports[`compiler: grid-fit-16rem 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.grid-fit-16rem {\\n  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));\\n}\\n\\n}"
+`;
+
+exports[`compiler: grid-fit-50% 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.grid-fit-50\\\\% {\\n  grid-template-columns: repeat(auto-fit, minmax(min(50%, 100%), 1fr));\\n}\\n\\n}"
+`;
+
 exports[`compiler: grid-rows-3 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.grid-rows-3 {\\n  grid-template-rows: repeat(3, minmax(0, 1fr));\\n}\\n\\n}"
 `;
@@ -866,12 +942,20 @@ exports[`compiler: hatching-white-200 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.hatching-white-200 {\\n  background-position: 0 0;\\n  background-size: var(--su-pattern-p, 10px) var(--su-pattern-p, 10px);\\n  background-image: repeating-linear-gradient(\\n        var(--su-pattern-angle, 135deg),\\n          color-mix(in oklch, var(--su-white), #fff 60%) 0,\\n          color-mix(in oklch, var(--su-white), #fff 60%) var(--su-pattern-w, 1px),\\n          transparent 0,\\n          transparent 50%\\n        );\\n}\\n\\n}"
 `;
 
+exports[`compiler: hover:!flex-auto 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:\\\\!flex-auto:hover {\\n    flex: 1 1 auto !important;\\n  }\\n\\n}"
+`;
+
 exports[`compiler: hover:!js-center 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:\\\\!js-center:hover {\\n    justify-self: center !important;\\n  }\\n\\n}"
 `;
 
 exports[`compiler: hover:!order-last 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:\\\\!order-last:hover {\\n    order: 9999 !important;\\n  }\\n\\n}"
+`;
+
+exports[`compiler: hover:*:mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n    :where(.hover\\\\:\\\\*\\\\:mb-4) > *:hover {\\n      margin-bottom: 1rem;\\n    }\\n\\n}"
 `;
 
 exports[`compiler: hover:bg-yellow-200/50 1`] = `
@@ -998,6 +1082,22 @@ exports[`compiler: lh-none 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.lh-none {\\n  line-height: 1;\\n}\\n\\n}"
 `;
 
+exports[`compiler: list-decimal 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.list-decimal {\\n  list-style-type: decimal;\\n}\\n\\n}"
+`;
+
+exports[`compiler: list-disc 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.list-disc {\\n  list-style-type: disc;\\n}\\n\\n}"
+`;
+
+exports[`compiler: list-inside 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.list-inside {\\n  list-style-position: inside;\\n}\\n\\n}"
+`;
+
+exports[`compiler: list-none 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.list-none {\\n  list-style-type: none;\\n}\\n\\n}"
+`;
+
 exports[`compiler: ls-0.5 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.ls-0\\\\.5 {\\n  letter-spacing: 0.005em;\\n}\\n\\n}"
 `;
@@ -1066,6 +1166,10 @@ exports[`compiler: md:!pos-sticky 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:\\\\!pos-sticky {\\n    position: sticky !important;\\n  }\\n}\\n\\n}"
 `;
 
+exports[`compiler: md:*:mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n    :where(.md\\\\:\\\\*\\\\:mb-4) > * {\\n      margin-bottom: 1rem;\\n    }\\n}\\n\\n}"
+`;
+
 exports[`compiler: md:ai-center 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:ai-center {\\n    align-items: center;\\n  }\\n}\\n\\n}"
 `;
@@ -1074,8 +1178,20 @@ exports[`compiler: md:btn-success-outline 1`] = `
 "@layer components {\\n @media (width >= 48rem) {\\n  .md\\\\:btn-success-outline {\\n    background-color: transparent;\\n    border-color: var(--su-btn-success-outlined, var(--su-btn-success-bg));\\n    color: var(--su-btn-success-outlined, var(--su-btn-success-bg));\\n    outline: var(--su-btn-success-outline);\\n  }\\n  \\n  .md\\\\:btn-success-outline:hover {\\n    background-color: var(--su-btn-success-bg-hover);\\n    border-color: var(--su-btn-success-border-hover);\\n    color: var(--su-btn-success-text-hover);\\n    outline: var(--su-btn-success-outline-hover);\\n    cursor: pointer;\\n  }\\n  \\n  .md\\\\:btn-success-outline:focus {\\n    background-color: transparent;\\n    border-color: var(--su-btn-success-outlined, var(--su-btn-success-bg));\\n    color: var(--su-btn-success-outlined, var(--su-btn-success-bg));\\n    outline: var(--su-btn-success-outline-focus);\\n  }\\n  \\n  .md\\\\:btn-success-outline:focus-visible {\\n    background-color: transparent;\\n    border-color: var(--su-btn-success-outlined, var(--su-btn-success-bg));\\n    color: var(--su-btn-success-outlined, var(--su-btn-success-bg));\\n    outline: var(--su-btn-success-outline-focus-visible);\\n  }\\n  \\n  .md\\\\:btn-success-outline:active {\\n    background-color: var(--su-btn-success-bg-active);\\n    border-color: var(--su-btn-success-border-active);\\n    color: var(--su-btn-success-text-active);\\n    outline: var(--su-btn-success-outline-active);\\n  }\\n  \\n  .md\\\\:btn-success-outline.selected {\\n    background-color: var(--su-btn-success-bg-selected);\\n    border-color: var(--su-btn-success-border-selected);\\n    color: var(--su-btn-success-text-selected);\\n    outline: var(--su-btn-success-outline-selected);\\n  }\\n  \\n  .md\\\\:btn-success-outline:is(:disabled, [aria-disabled=\\"true\\"]) {\\n    background-color: transparent;\\n    border-color: color-mix(in oklab, var(--su-btn-success-outlined, var(--su-btn-success-bg)), transparent 50%);\\n    color: color-mix(in oklab, var(--su-btn-success-outlined, var(--su-btn-success-bg)), transparent 50%);\\n    outline: var(--su-btn-success-outline-disabled);\\n    cursor: not-allowed;\\n  }\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
 `;
 
+exports[`compiler: md:flex-1 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:flex-1 {\\n    flex: 1 1 0%;\\n  }\\n}\\n\\n}"
+`;
+
+exports[`compiler: md:grid-fill-20rem 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:grid-fill-20rem {\\n    grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));\\n  }\\n}\\n\\n}"
+`;
+
 exports[`compiler: md:lh-12px 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:lh-12px {\\n    line-height: 12px;\\n  }\\n}\\n\\n}"
+`;
+
+exports[`compiler: md:list-disc 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:list-disc {\\n    list-style-type: disc;\\n  }\\n}\\n\\n}"
 `;
 
 exports[`compiler: md:m-auto 1`] = `
@@ -1084,6 +1200,14 @@ exports[`compiler: md:m-auto 1`] = `
 
 exports[`compiler: md:order-first 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:order-first {\\n    order: -9999;\\n  }\\n}\\n\\n}"
+`;
+
+exports[`compiler: md:ow-break 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:ow-break {\\n    overflow-wrap: break-word;\\n  }\\n}\\n\\n}"
+`;
+
+exports[`compiler: md:prose-lg 1`] = `
+"@layer components {\\n @media (width >= 48rem) {\\n  .md\\\\:prose-lg {\\n    --su-prose-fs: 1.125rem;\\n  }\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
 `;
 
 exports[`compiler: min-w-3 1`] = `
@@ -1198,6 +1322,18 @@ exports[`compiler: ov-hidden 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.ov-hidden {\\n  overflow: hidden;\\n}\\n\\n}"
 `;
 
+exports[`compiler: ow-anywhere 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.ow-anywhere {\\n  overflow-wrap: anywhere;\\n}\\n\\n}"
+`;
+
+exports[`compiler: ow-break 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.ow-break {\\n  overflow-wrap: break-word;\\n}\\n\\n}"
+`;
+
+exports[`compiler: ow-normal 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.ow-normal {\\n  overflow-wrap: normal;\\n}\\n\\n}"
+`;
+
 exports[`compiler: p-0 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.p-0 {\\n  padding: 0;\\n}\\n\\n}"
 `;
@@ -1272,6 +1408,22 @@ exports[`compiler: pos-static 1`] = `
 
 exports[`compiler: pp-5 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.pp-5 {\\n  --su-pattern-p: 5px;\\n}\\n\\n}"
+`;
+
+exports[`compiler: prose 1`] = `
+"@layer components {\\n .prose {\\n  font-size: var(--su-prose-fs);\\n  line-height: var(--su-prose-lh);\\n  overflow-wrap: break-word;\\n}\\n\\n.prose :where(p, ul, ol, dl, pre, blockquote, table, figure):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: 0 var(--su-prose-gap);\\n}\\n\\n.prose :where(hr):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: var(--su-prose-hr-gap);\\n}\\n\\n.prose :where(ul):not(:where(.not-prose, .not-prose *)) {\\n  list-style: disc;\\n}\\n\\n.prose :where(ol):not(:where(.not-prose, .not-prose *)) {\\n  list-style: decimal;\\n}\\n\\n.prose :where(ul, ol):not(:where(.not-prose, .not-prose *)) {\\n  padding-inline-start: var(--su-prose-list-indent);\\n}\\n\\n.prose :where(li):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: var(--su-prose-list-gap);\\n}\\n\\n.prose :where(li > ul, li > ol):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: var(--su-prose-list-gap) 0;\\n}\\n\\n.prose :where(li > p):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: var(--su-prose-list-gap);\\n}\\n\\n.prose :where(dt):not(:where(.not-prose, .not-prose *)) {\\n  font-weight: 600;\\n}\\n\\n.prose :where(dd):not(:where(.not-prose, .not-prose *)) {\\n  margin-inline-start: var(--su-prose-list-indent);\\n}\\n\\n.prose :where(img, video):not(:where(.not-prose, .not-prose *)) {\\n  max-width: 100%;\\n  height: auto;\\n  border-radius: var(--su-prose-img-radius);\\n}\\n\\n.prose :where(figcaption):not(:where(.not-prose, .not-prose *)) {\\n  margin-top: 0.5em;\\n  font-size: 0.875em;\\n  color: var(--su-prose-caption-color);\\n}\\n\\n.prose :where(pre):not(:where(.not-prose, .not-prose *)) {\\n  overflow-x: auto;\\n}\\n\\n.prose :where(pre > code):not(:where(.not-prose, .not-prose *)) {\\n  margin-block: 0;\\n}\\n\\n.prose :where(blockquote > :last-child):not(:where(.not-prose, .not-prose *)) {\\n  margin-bottom: 0;\\n}\\n\\n.prose :where(table):not(:where(.not-prose, .not-prose *)) {\\n  width: 100%;\\n}\\n\\n.prose :where(th):not(:where(.not-prose, .not-prose *)) {\\n  text-align: start;\\n  font-weight: 600;\\n}\\n\\n.prose > :first-child {\\n  margin-top: 0;\\n}\\n\\n.prose > :last-child {\\n  margin-bottom: 0;\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
+`;
+
+exports[`compiler: prose-lg 1`] = `
+"@layer components {\\n .prose-lg {\\n  --su-prose-fs: 1.125rem;\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
+`;
+
+exports[`compiler: prose-sm 1`] = `
+"@layer components {\\n .prose-sm {\\n  --su-prose-fs: 0.875rem;\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
+`;
+
+exports[`compiler: prose-xl 1`] = `
+"@layer components {\\n .prose-xl {\\n  --su-prose-fs: 1.25rem;\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
 `;
 
 exports[`compiler: ps-0 1`] = `

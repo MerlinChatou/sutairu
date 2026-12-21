@@ -14,18 +14,18 @@ function captureWarnings(fn) {
   }
 }
 
-const unknownStar = 'Unknown variant "*" detected in class chain "*". Classes using this variant are skipped.';
+const unknownHovr = 'Unknown variant "hovr" detected in class chain "hovr". Classes using this variant are skipped.';
 
 // Must run first: node --test gives each file its own process, so the logger is not initialized yet.
 test("logger: unknown variant warning before init() has no prefix and is printed once", () => {
-  const warnings = captureWarnings(() => compileCSS(["*:mb-4"]));
-  assert.deepEqual(warnings, [[`\x1b[33m[WARN] ${unknownStar}\x1b[0m`]]);
+  const warnings = captureWarnings(() => compileCSS(["hovr:mb-4"]));
+  assert.deepEqual(warnings, [[`\x1b[33m[WARN] ${unknownHovr}\x1b[0m`]]);
 });
 
 test("logger: each unknown variant is reported once per compile", () => {
-  const warnings = captureWarnings(() => compileCSS(["*:mb-4", "*:p-2", "*:hover:m-1", "foo:bg-red-500"]));
+  const warnings = captureWarnings(() => compileCSS(["hovr:mb-4", "hovr:p-2", "hovr:hover:m-1", "foo:bg-red-500"]));
   assert.deepEqual(warnings, [
-    [`\x1b[33m[WARN] ${unknownStar}\x1b[0m`],
+    [`\x1b[33m[WARN] ${unknownHovr}\x1b[0m`],
     ['\x1b[33m[WARN] Unknown variant "foo" detected in class chain "foo". Classes using this variant are skipped.\x1b[0m'],
   ]);
 });
@@ -33,8 +33,8 @@ test("logger: each unknown variant is reported once per compile", () => {
 test("logger: warning uses the label set by init()", () => {
   logger.init(false, "SUTAIRU");
   try {
-    const warnings = captureWarnings(() => compileCSS(["*:mb-4"]));
-    assert.deepEqual(warnings, [[`\x1b[33m[SUTAIRU] [WARN] ${unknownStar}\x1b[0m`]]);
+    const warnings = captureWarnings(() => compileCSS(["hovr:mb-4"]));
+    assert.deepEqual(warnings, [[`\x1b[33m[SUTAIRU] [WARN] ${unknownHovr}\x1b[0m`]]);
   } finally {
     logger.init(false, "");
   }
@@ -60,15 +60,15 @@ const compileQuietly = (classes) => {
 };
 
 test("walker: a class with an unknown variant produces no CSS", () => {
-  const css = compileQuietly(["*:mb-4", "*:hover:p-2", "dark:*:m-1", "foo:bg-red-500"]);
+  const css = compileQuietly(["hovr:mb-4", "hovr:hover:p-2", "dark:hovr:m-1", "foo:bg-red-500"]);
   assert.equal(css, compileCSS([]));
 });
 
 test("walker: known classes next to an unknown variant are still generated", () => {
-  const css = compileQuietly(["mb-4", "*:mb-4", "hover:p-2"]);
+  const css = compileQuietly(["mb-4", "hovr:mb-4", "hover:p-2"]);
   assert.match(css, /\.mb-4 \{/);
   assert.match(css, /\.hover\\:p-2:hover/);
-  assert.doesNotMatch(css, /\\\*/);
+  assert.doesNotMatch(css, /hovr/);
 });
 
 test("walker: Object prototype names are not variants", () => {

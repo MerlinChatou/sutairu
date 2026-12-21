@@ -2,7 +2,7 @@
 import { logger } from "./utils/logger.js";
 import { getStaticStyles } from "./utils/css-loader.js";
 import { hoistImports } from "./utils/css-hoist.js";
-import { classRegex, getClassNameFromMatch } from "./patterns.js";
+import { extractClasses } from "./patterns.js";
 import fs from "fs-extra";
 import { transform } from "lightningcss";
 import { compileCSS } from "./compiler.js";
@@ -21,32 +21,8 @@ export function resetFileClassMap() {
 export function scanFile(filePath) {
   try {
     const content = fs.readFileSync(filePath, "utf-8");
-    const classes = new Set();
-
-    let match;
-    // Reset regex index for safety if using 'g' flag across multiple files
-    classRegex.lastIndex = 0;
-
-    // Exec Regex
-    while ((match = classRegex.exec(content)) !== null) {
-      const rawValue = getClassNameFromMatch(match);
-
-      if (rawValue) {
-        // Split ONLY by whitespace (\s+)
-        // This keeps "dark:fg-400" as one single string
-        const individualClasses = rawValue.split(/\s+/);
-
-        individualClasses.forEach((cls) => {
-          const cleanCls = cls.trim();
-          // Ignore single chars like ":" or " "
-          if (cleanCls && cleanCls.length > 1) {
-            classes.add(cleanCls);
-            logger.verbose(`Captured class: ${cleanCls}`);
-          }
-        });
-      }
-    }
-
+    const classes = extractClasses(content);
+    logger.verbose(`${classes.size} candidate classes in ${filePath}`);
     fileClassMap.set(filePath, classes);
   } catch (err) {
     console.error(`Error: ${filePath}`, err.message);
@@ -106,36 +82,29 @@ export async function generateCSS(config, safeList) {
   const loaderFilesToLoad = new Set();
 
   // 4. Check for loader classes and add required loader files
+  // Match on the utility itself (after variants and "!"), never on a substring:
+  // token-based scanning sees words like "multiple" or "tooltip" in prose and code.
+  const loaderFiles = {
+    "loader": ["rotation"],
+    "loader-clip": ["rotation", "clip"],
+    "loader-skeleton": ["skeleton"],
+    "loader-grow": ["grow"],
+    "loader-dots-fade": ["dots-fade"],
+    "loader-dots-spin": ["dots-spin"],
+    "loader-comet": ["comet", "rotation"],
+  };
+  const tooltipClasses = new Set(["tip", "tip-top", "tip-bottom", "tip-left", "tip-right", "tip-start", "tip-end"]);
+
   for (const cls of allUniqueClasses) {
-    // Check using .includes() to support variants like "dark:loader-skeleton"
-    if (cls === "loader" || cls.endsWith(":loader")) {
-      loaderFilesToLoad.add("base/loaders/rotation.css");
+    const utility = cls.slice(cls.lastIndexOf(":") + 1).replace(/^!/, "");
+    for (const name of Object.hasOwn(loaderFiles, utility) ? loaderFiles[utility] : []) {
+      loaderFilesToLoad.add(`base/loaders/${name}.css`);
     }
-    if (cls.includes("loader-clip")) {
-      loaderFilesToLoad.add("base/loaders/rotation.css");
-      loaderFilesToLoad.add("base/loaders/clip.css");
-    }
-    if (cls.includes("loader-skeleton")) {
-      loaderFilesToLoad.add("base/loaders/skeleton.css");
-    }
-    if (cls.includes("loader-grow")) {
-      loaderFilesToLoad.add("base/loaders/grow.css");
-    }
-    if (cls.includes("loader-dots-fade")) {
-      loaderFilesToLoad.add("base/loaders/dots-fade.css");
-    }
-    if (cls.includes("loader-dots-spin")) {
-      loaderFilesToLoad.add("base/loaders/dots-spin.css");
-    }
-    if (cls.includes("loader-comet")) {
-      loaderFilesToLoad.add("base/loaders/comet.css");
-      loaderFilesToLoad.add("base/loaders/rotation.css");
-    }
-    if (cls.includes("tip")) {
+    if (tooltipClasses.has(utility)) {
       loaderFilesToLoad.add("base/tooltip.css");
     }
   }
-  
+
   // 5. Append only the required loader files
   if (loaderFilesToLoad.size > 0) {
     logger.verbose(`Including ${loaderFilesToLoad.size} loader animation file(s).`);

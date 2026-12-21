@@ -1,3 +1,5 @@
+import { spacingUnitPattern } from "../utils.js";
+
 export const patterns = [
   {
     /**
@@ -39,5 +41,43 @@ export const patterns = [
         ]
       };
     }
-  }
+  },
+  {
+    /**
+     * Auto-fitting / auto-filling responsive grid.
+     * As many columns of at least <size> as fit, sharing the leftover space.
+     * The min(<size>, 100%) keeps a single column from overflowing a
+     * container narrower than <size>.
+     *
+     * Matches:
+     *   grid-fit-16rem   -> repeat(auto-fit, minmax(min(16rem, 100%), 1fr))
+     *   !grid-fill-240   -> repeat(auto-fill, minmax(min(240px, 100%), 1fr))
+     *   grid-fit-12.5ch  -> repeat(auto-fit, minmax(min(12.5ch, 100%), 1fr))
+     *
+     * auto-fit collapses empty tracks (items stretch to fill the row);
+     * auto-fill keeps them (items keep their size, the row may end in a gap).
+     *
+     * Group 1: (!?)            -> Important flag
+     * Group 2: (fit|fill)      -> repeat() keyword
+     * Group 3: number          -> Size (unitless means px)
+     * Group 4: unit (optional) -> Any spacing unit
+     */
+    test: new RegExp(`^(!?)grid-(fit|fill)-(\\d+(?:\\.\\d+)?)(?:${spacingUnitPattern})?$`),
+    parse: (match) => {
+      const [util, important, mode, num, unit] = match;
+      const size = `${num}${unit || (num === "0" ? "" : "px")}`;
+
+      return {
+        isImportant: important === "!",
+        rules: [
+          {
+            selector: util,
+            declarations: [
+              { "grid-template-columns": `repeat(auto-${mode}, minmax(min(${size}, 100%), 1fr))` },
+            ],
+          },
+        ],
+      };
+    },
+  },
 ];

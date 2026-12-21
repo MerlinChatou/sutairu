@@ -35,6 +35,7 @@ import * as loader_grow from "./components/loader-grow.js";
 import * as loader_skeleton from "./components/loader-skeleton.js";
 import * as masonry from "./components/masonry.js";
 import * as modal from "./components/modal.js";
+import * as prose from "./components/prose.js";
 import * as tooltip from "./components/tooltip.js";
 
 // Effects
@@ -115,6 +116,8 @@ import * as font_weight from "./typography/font-weight.js";
 import * as heading from "./typography/heading.js";
 import * as letter_spacing from "./typography/letter-spacing.js";
 import * as line_height from "./typography/line-height.js";
+import * as list_style from "./typography/list-style.js";
+import * as overflow_wrap from "./typography/overflow-wrap.js";
 import * as text_alignement from "./typography/text-alignment.js";
 import * as text_color from "./typography/text-color.js";
 import * as text_decoration from "./typography/text-decoration.js";
@@ -231,6 +234,8 @@ const utilities = [
   heading,
   letter_spacing,
   line_height,
+  list_style,
+  overflow_wrap,
   text_alignement,
   text_color,
   text_decoration,
@@ -262,6 +267,7 @@ const components = [
   loader_skeleton,
   masonry,
   modal,
+  prose,
   tooltip,
 ];
 
