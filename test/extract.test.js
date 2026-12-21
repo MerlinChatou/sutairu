@@ -148,3 +148,23 @@ test("compiler: Object prototype names are not rules", () => {
   assert.doesNotThrow(() => compileCSS(["constructor", "tostring", "hasownproperty", "__proto__"]));
   assert.doesNotMatch(compileCSS(["constructor"]), /\.constructor/);
 });
+
+// --- Children variant ------------------------------------------------------
+
+test("extract: * children variant", () => {
+  const found = assertExtracts(`<ul class="*:mb-4 md:*:p-2 *:hover:fw-bold *:!mb-0"></ul>`, [
+    "*:mb-4",
+    "md:*:p-2",
+    "*:hover:fw-bold",
+    "*:!mb-0",
+  ]);
+  const css = compileCSS([...found]);
+  assert.match(css, /:where\(\.\\\*\\:mb-4\) > \* \{/);
+  assert.match(css, /:where\(\.md\\:\\\*\\:p-2\) > \* \{/);
+});
+
+test("extract: any other * still separates tokens", () => {
+  const found = extractClasses(`**mb-4** count*2 a**b /* flex */ **:p-2 *:drak:p-2 *`);
+  for (const cls of found) assert.ok(!cls.includes("*"), `unexpected "${cls}"`);
+  for (const cls of ["mb-4", "count", "flex", "p-2"]) assert.ok(found.has(cls), `expected "${cls}"`);
+});

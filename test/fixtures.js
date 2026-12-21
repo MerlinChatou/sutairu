@@ -623,4 +623,14 @@ export const sampleClasses = [
   "list-inside",
   "!list-outside",
   "md:list-disc",
+
+  // :::::::::::::: VARIANTS ::::::::::::::
+
+  // /variants/children.js
+  "*:mb-4",
+  "*:!mb-4",
+  "md:*:mb-4",
+  "*:hover:mb-4",
+  "hover:*:mb-4",
+  "*:dark:mb-4",
 ];

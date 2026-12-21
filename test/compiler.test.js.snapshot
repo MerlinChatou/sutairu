@@ -350,6 +350,22 @@ exports[`compiler: !ws-pre 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ws-pre {\\n  white-space: pre !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: *:!mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n  :where(.\\\\*\\\\:\\\\!mb-4) > * {\\n    margin-bottom: 1rem !important;\\n  }\\n\\n}"
+`;
+
+exports[`compiler: *:dark:mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n  :is([data-color-scheme=\\"dark\\"] *) {\\n    :where(&.\\\\*\\\\:dark\\\\:mb-4) > * {\\n      margin-bottom: 1rem;\\n    }\\n  }\\n\\n}"
+`;
+
+exports[`compiler: *:hover:mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n    :where(.\\\\*\\\\:hover\\\\:mb-4:hover) > * {\\n      margin-bottom: 1rem;\\n    }\\n\\n}"
+`;
+
+exports[`compiler: *:mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n  :where(.\\\\*\\\\:mb-4) > * {\\n    margin-bottom: 1rem;\\n  }\\n\\n}"
+`;
+
 exports[`compiler: -ls-xl 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-ls-xl {\\n  letter-spacing: -0.25em;\\n}\\n\\n}"
 `;
@@ -926,6 +942,10 @@ exports[`compiler: hover:!js-center 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:\\\\!js-center:hover {\\n    justify-self: center !important;\\n  }\\n\\n}"
 `;
 
+exports[`compiler: hover:*:mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n    :where(.hover\\\\:\\\\*\\\\:mb-4) > *:hover {\\n      margin-bottom: 1rem;\\n    }\\n\\n}"
+`;
+
 exports[`compiler: hover:bg-yellow-200/50 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:bg-yellow-200\\\\/50:hover {\\n    background-color: oklch(from color-mix(in oklch, var(--su-yellow), #fff 60%) l c h / 0.5);\\n  }\\n\\n}"
 `;
@@ -1132,6 +1152,10 @@ exports[`compiler: md:!fs-5xl 1`] = `
 
 exports[`compiler: md:!pos-sticky 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:\\\\!pos-sticky {\\n    position: sticky !important;\\n  }\\n}\\n\\n}"
+`;
+
+exports[`compiler: md:*:mb-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n    :where(.md\\\\:\\\\*\\\\:mb-4) > * {\\n      margin-bottom: 1rem;\\n    }\\n}\\n\\n}"
 `;
 
 exports[`compiler: md:ai-center 1`] = `

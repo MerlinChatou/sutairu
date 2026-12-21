@@ -14,8 +14,9 @@
 import { variantHandlers } from "./variants/index.js";
 
 // A run of characters that can appear in a class name. Anything else
-// (whitespace, quotes, backticks, braces, = < > ; ? & | + * $ @ \ ^ ~) separates tokens.
-const RUN = /[A-Za-z0-9_\-:!.\/%()\[\],#]+/g;
+// (whitespace, quotes, backticks, braces, = < > ; ? & | + $ @ \ ^ ~) separates tokens.
+// "*" is kept only for the children variant ("*:mb-4"); any other "*" still splits (see splitStars).
+const RUN = /[A-Za-z0-9_\-:!.\/%()\[\],#*]+/g;
 
 // What a kept class must look like: optional "!" and "-", then a lowercase letter,
 // and no uppercase anywhere (this drops camelCase / CONSTANT identifiers).
@@ -24,7 +25,10 @@ const SHAPE = /^!?-?[a-z][a-z0-9_\-:!.\/%()\[\],#]*$/;
 const MAX_LENGTH = 256;
 
 // A run that needs no trimming, splitting or variant check.
-const CLEAN = /^!?-?[a-z][^:,]*[a-z0-9%]$/;
+const CLEAN = /^!?-?[a-z][^:,*]*[a-z0-9%]$/;
+
+// A "*" variant segment: "*" alone between the start or ":" and a following ":".
+const STAR_VARIANT = /(^|:)\*(?=:)/g;
 const UPPER = /[A-Z]/;
 
 /** True when ( ) and [ ] are balanced and properly nested. */
@@ -75,6 +79,18 @@ function trimToken(token) {
   return token;
 }
 
+/**
+ * Keep "*" only where it is a whole variant segment ("*:mb-4", "md:*:p-2").
+ * Any other "*" (markdown **bold**, count*2, "**:x") separates tokens as before.
+ * @param {string} token - A trimmed token.
+ * @returns {string[]} The token itself, or the trimmed pieces between its "*".
+ */
+function splitStars(token) {
+  if (!token.includes("*")) return [token];
+  if (!token.replace(STAR_VARIANT, "$1").includes("*")) return [token];
+  return token.split("*").map(trimToken);
+}
+
 /** Every segment before the last ":" must be a known variant. */
 function hasKnownVariants(token) {
   if (!token.includes(":")) return true;
@@ -98,15 +114,17 @@ export function extractClasses(content) {
       continue;
     }
     for (const part of splitTopLevelCommas(run)) {
-      const token = trimToken(part);
-      if (
-        token.length > 1 &&
-        token.length <= MAX_LENGTH &&
-        SHAPE.test(token) &&
-        isBalanced(token) &&
-        hasKnownVariants(token)
-      ) {
-        classes.add(token);
+      for (const token of splitStars(trimToken(part))) {
+        if (
+          token.length > 1 &&
+          token.length <= MAX_LENGTH &&
+          // "*" variant segments stand in for a letter so SHAPE stays strict
+          SHAPE.test(token.replace(STAR_VARIANT, "$1x")) &&
+          isBalanced(token) &&
+          hasKnownVariants(token)
+        ) {
+          classes.add(token);
+        }
       }
     }
   }
