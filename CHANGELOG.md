@@ -2,6 +2,10 @@
 
 Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Academics theme: softer text on danger buttons (cream in light mode, the body color in dark mode), the body color on dark buttons in dark mode, and dark text on warning buttons, whose white text had too little contrast.
+
 ## 1.5.0
 
 - New `order-*` utility for flex and grid items: `order-<n>`, `-order-<n>`, `order-first`, `order-last`, `order-none` and the CSS-wide keywords.

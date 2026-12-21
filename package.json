@@ -40,8 +40,8 @@
     "./compiler": "./src/compiler.js"
   },
   "bin": {
-    "sutairu": "./bin/cli.js",
-    "sutairu-play": "./bin/playground.js"
+    "sutairu": "bin/cli.js",
+    "sutairu-play": "bin/playground.js"
   },
   "scripts": {
     "test": "node --test",

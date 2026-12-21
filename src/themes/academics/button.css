@@ -110,7 +110,7 @@
   --su-btn-success-outline-disabled: 0;
 
   --su-btn-danger-bg: var(--su-red);
-  --su-btn-danger-text: var(--su-white);
+  --su-btn-danger-text: var(--su-subtle);
   --su-btn-danger-border: var(--su-red);
   --su-btn-danger-outline: 0;
 
@@ -145,7 +145,7 @@
   --su-btn-danger-outline-disabled: 0;
 
   --su-btn-warning-bg: color-mix(var(--su-orange), #fff 10%);
-  --su-btn-warning-text: var(--su-white);
+  --su-btn-warning-text: var(--su-black);
   --su-btn-warning-border: var(--su-btn-warning-bg);
   --su-btn-warning-outline: 0;
 
@@ -286,6 +286,9 @@
 }
 
 [data-theme="academics"][data-color-scheme="dark"] {
+  --su-btn-danger-text: var(--su-body);
+  --su-btn-dark-text: var(--su-body);
+
   --su-btn-secondary-bg: var(--su-subtle);
   --su-btn-secondary-border: color-mix(var(--su-black), #fff 20%);
   --su-btn-secondary-outline: 0;
