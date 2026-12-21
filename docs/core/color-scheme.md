@@ -43,7 +43,7 @@ Many classes support the `dark:` prefix to apply a style **only in dark mode**.
 Sutairu is built on a **deterministic, light-first architecture**.
 
 * **The Norm:** Light mode serves as the baseline for all component structures and color scales.
-* **The Exception:** Dark mode is treated as an adaptive layer. When the `.dark` context is active, the framework dynamically remaps the underlying color variables to their dark-variant counterparts.
+* **The Exception:** Dark mode is treated as an adaptive layer. When `[data-color-scheme="dark"]` is set on an ancestor, the framework dynamically remaps the underlying color variables to their dark-variant counterparts.
 
 | Value | Mode | Description |
 | --- | --- | --- |

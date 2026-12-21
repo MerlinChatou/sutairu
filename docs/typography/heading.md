@@ -5,7 +5,7 @@ Sutairu provides `.h1` through `.h6` utility classes that allow you to decouple 
 
 ## Usage
 
-Apply a `.hx` class to any element (including `<p>`, `<span>`, or `<div>`) to give it the font size, line height, and weight of the corresponding heading level.
+Apply one of the `.h1`–`.h6` classes to any element (including `<p>`, `<span>`, or `<div>`) to give it the font size, line height, and weight of the corresponding heading level.
 
 <div class="card p-3 w-fit">
 <h1 class="h1">Main Heading</h1>

@@ -49,7 +49,7 @@ You can use full descriptive names or high-speed aliases to control layout posit
 
 ### Usage with Stack or Flex
 
-These utilities are extremely powerful when combined with the `.stack` component or `.flex` layouts to position overlays or badges.
+These utilities are extremely powerful when combined with the `.stack` component or `.d-flex` layouts to position overlays or badges.
 
 ### Examples
 

@@ -35,7 +35,7 @@ These semantic keywords allow you to build fluid layouts, constrain readable lin
 </article>
 
 <!-- Full-screen splash section -->
-<section class="w-screen h-screen bg-neutral">
+<section class="w-screen h-screen bg-subtle">
   <div>Splash Content</div>
 </section>
 ```

@@ -71,7 +71,7 @@ Need to intentionally overlap elements or map offsets to fractional grids? prepe
 
 ```html
 <!-- Pull a hero image up into a header header block -->
-<img class="-mt-12 src="..." />
+<img class="-mt-12" src="..." />
 ```
 
 ## Arbitrary Units (Literal Sizing)

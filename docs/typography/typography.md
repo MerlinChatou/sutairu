@@ -10,7 +10,7 @@
 | **Strikethrough** | <s>Strikethrough</s>                                                | `<s>`     | `.td-l`           |
 | **Underline**     | <u>Underline</u>                                                    | `<u>`     | `.td-u`           |
 | **Overline**      | <span class="td-o">Overline</span>                                  | -         | `.td-o`           |
-| **No decoration** | <a class="no-decoration" href="#typography">Not underlined link</a> | -         | `.td-none`        |
+| **No decoration** | <a class="td-none" href="#typography">Not underlined link</a> | -         | `.td-none`        |
 | **Small**         | <small>Small</small>                                                | `<small>` | -                 |
 | **Monospace**     | <span class="ff-mono">Monospace</span>                              | -         | `.ff-mono`        |
 | **Handwritten**   | <span class="ff-handwritten">Handwritten</span>                     | -         | `.ff-handwritten` |

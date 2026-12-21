@@ -46,7 +46,7 @@ Sutairu uses a **light-first** approach. Base utilities target light mode by def
 * `dark:` — apply styles only in dark mode
 
 ```html
-<div class="outline-1 ol-solid ol-gray dark:ol-black">
+<div class="ol-1 ol-solid ol-gray dark:ol-black">
   Adaptive outline color
 </div>
 ```

@@ -54,5 +54,5 @@ Here is how you can use these classes in your markup:
 
 ## Performance & Optimization Tips
 
-* **Hardware Acceleration:** Browser-level CSS filters run on the GPU. However, animating filters like `.blur` can sometimes be resource-intensive. For smooth animations, pair them with `will-change: filter`.
+* **Hardware Acceleration:** Browser-level CSS filters run on the GPU. However, animating filters like `.blur-*` can sometimes be resource-intensive. For smooth animations, pair them with `will-change: filter`.
 * **Combining Filters:** You can safely combine these utility classes on a single element (e.g., `class="grayscale-90 opacity-10"`), but keep in mind that the browser processes them in a specific order which can slightly affect the final look compared to a single custom class.

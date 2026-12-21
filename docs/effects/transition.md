@@ -119,10 +119,10 @@ Pass explicit geometric arguments or stepping functions wrapped inside standard 
 
 <div class="card flex-y p-3 w-375px gap-2 group text-center">
 <div class="bg-blue text-white group-hover:mv-x-200px p-2 r-2 w-150px tr-transform-750-cubic(0.25,1,0.5,1)">cubic()</div>
-<div class="bg-blue text-white group-hover:mv-x-200px p-2 r-2 w-150px tr-transform-750-step(4, end)">step()</div>
+<div class="bg-blue text-white group-hover:mv-x-200px p-2 r-2 w-150px tr-transform-750-step(4,end)">step()</div>
 </div>
 
 ```html
 <div class="hover:mv-x-200px tr-transform-750-cubic(0.25,1,0.5,1)">cubic()</div>
-<div class="hover:mv-x-200px tr-transform-750-step(4, end)">step()</div>
+<div class="hover:mv-x-200px tr-transform-750-step(4,end)">step()</div>
 ```
