@@ -114,6 +114,14 @@ npx sutairu-play
 
 
 
+## Documentation
+
+The documentation lives in [`docs/`](docs/), one Markdown page per rule family or component, and ships in the npm package (`node_modules/@merlin-chatou/sutairu/docs`). [sutairu.dev](https://sutairu.dev) builds its pages from the installed package, so the site always documents the version it uses.
+
+When you add or change a rule, update its page in the same change. `npm test` compiles every class used in the docs' examples and fails on any that gives no CSS. Links between pages are relative paths to `.md` files, but the website cannot show them yet, so avoid them for now.
+
+
+
 ## Contributing & Icons
 
 To add new icons to the library, follow [these instructions](https://github.com/MerlinChatou/sutairu/blob/main/src/icons/README.md).
