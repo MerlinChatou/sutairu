@@ -2,7 +2,7 @@
 
 Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.5.0
 
 - New `order-*` utility for flex and grid items: `order-<n>`, `-order-<n>`, `order-first`, `order-last`, `order-none` and the CSS-wide keywords.
 - Academics theme: secondary buttons use the body text color, with the title color on hover in both color schemes. Disabled secondary buttons in dark mode keep white text so the label stays readable.
