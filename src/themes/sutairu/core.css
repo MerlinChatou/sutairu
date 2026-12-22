@@ -111,7 +111,6 @@
   --su-page: oklch(from var(--su-accent) 20% 0.03 h);
   --su-container: oklch(from var(--su-accent) 23% 0.03 h);
   --su-subtle: oklch(from var(--su-accent) 30% 0.02 h);
-  --su-kbd-text: var(--su-black);
 
   --su-link-color-hover: color-mix(var(--su-blue), #fff 20%);
   --su-link-color-active: color-mix(var(--su-blue), #fff 30%);

@@ -2,6 +2,13 @@
 
 Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.6.1
+
+### Fixes
+
+- `<kbd>` keeps its dark text in light mode. `--su-kbd-text` was only defined in the dark color scheme, so in light mode a key inherited its parent's color and was unreadable inside tooltips.
+- Keys get their theme shadow again: themes defined `--su-box-shadow` instead of the `--su-kbd-shadow` that `<kbd>` reads, and the offsets were in the wrong positions (offset-x as the y offset, offset-y as the blur).
+
 ## 1.6.0
 
 - Textareas no longer inherit `line-height: 1`: they use the new `--su-input-textarea-lh` variable, which defaults to the theme's `--su-lh-base` and can be set per theme.

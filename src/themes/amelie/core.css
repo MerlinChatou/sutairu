@@ -112,7 +112,6 @@
   --su-container: oklch(from var(--su-purple) 28% 0.05 h);
   --su-subtle: oklch(from var(--su-purple) 30% 0.05 h);
 
-  --su-kbd-text: var(--su-black);
 
   --su-link-color-hover: color-mix(var(--su-blue), #fff 20%);
   --su-link-color-active: color-mix(var(--su-blue), #fff 30%);
