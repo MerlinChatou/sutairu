@@ -21,13 +21,21 @@ sampleClasses.forEach((className) => {
 });
 
 // Classes that must give no CSS: a bare number for vertical-align, an unknown
-// keyword, and a doubled negative sign.
-const refusedClasses = ["va-1", "va-foo", "--va-1em"];
+// keyword, and a doubled negative sign; for hyphens, a missing or unknown
+// keyword and a trailing suffix.
+const refusedClasses = [
+  ["va-1", /vertical-align/],
+  ["va-foo", /vertical-align/],
+  ["--va-1em", /vertical-align/],
+  ["hy-", /hyphens/],
+  ["hy-foo", /hyphens/],
+  ["hy-auto-1", /hyphens/],
+];
 
-refusedClasses.forEach((className) => {
+refusedClasses.forEach(([className, property]) => {
   test(`compiler refuses: ${className}`, async (t) => {
     const css = await compileCSS([className]);
-    t.assert.doesNotMatch(css, /vertical-align/);
+    t.assert.doesNotMatch(css, property);
     t.assert.equal(css, await compileCSS([]));
   });
 });
