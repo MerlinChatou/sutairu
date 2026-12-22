@@ -1,6 +1,7 @@
 /*
  * Swiss uses the shared input defaults from src/base/theme-defaults.css.
- * Override --su-input-* variables here to customise inputs for this theme:
+ * Override --su-input-* variables here to customise inputs for this theme
+ * (e.g. --su-input-textarea-lh for the space between textarea lines):
  *
  * [data-theme="swiss"] { ... }
  * [data-theme="swiss"][data-color-scheme="dark"] { ... }

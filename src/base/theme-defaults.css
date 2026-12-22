@@ -37,6 +37,7 @@
     --su-input-border-width: 1px;
     --su-input-border-radius: 0.375rem;
     --su-input-placeholder-color: oklch(from var(--su-body) l c h / 45%);
+    --su-input-textarea-lh: var(--su-lh-base);
 
     /* Focus-visible */
     --su-input-border-focus-visible: var(--su-input-border-color);
