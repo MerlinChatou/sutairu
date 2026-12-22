@@ -123,6 +123,7 @@ import * as text_color from "./typography/text-color.js";
 import * as text_decoration from "./typography/text-decoration.js";
 import * as text_transform from "./typography/text-transform.js";
 import * as text_wrap from "./typography/text-wrap.js";
+import * as vertical_align from "./typography/vertical-align.js";
 import * as white_space from "./typography/white-space.js";
 import * as word_break from "./typography/word-break.js";
 
@@ -138,7 +139,7 @@ src/
     ├── layout/              # display, position, flex, grid, sizing, alignment, z-index
     ├── spacing/             # margin, padding, gap
     ├── transform/           # rotate, scale, translate
-    └── typography/          # font-size, color, weight, text-alignment, decoration
+    └── typography/          # font-size, color, weight, text-alignment, decoration, vertical-align
 */
 
 const utilities = [
@@ -241,6 +242,7 @@ const utilities = [
   text_decoration,
   text_transform,
   text_wrap,
+  vertical_align,
   white_space,
   word_break,
 ];

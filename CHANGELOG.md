@@ -10,6 +10,7 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 - New `*:` variant to style the direct children of an element (`*:mb-4`), with zero specificity so a class on the child wins.
 - New `prose` component (`prose`, `prose-sm`, `prose-lg`, `prose-xl`) to style generated HTML such as Markdown output. Add `not-prose` to opt a block out.
 - New utilities: flex shorthand (`flex-1`, `flex-auto`, `flex-initial`, `flex-none`), auto-fit and auto-fill grids (`grid-fit-16rem`, `grid-fill-240`), `list-*` for list style and position, and `ow-*` for `overflow-wrap`.
+- New `va-*` utility for `vertical-align`: the keywords (`va-middle`, `va-text-top`, `va-super`, …), `va-0`, and lengths such as `va-0.2em` or `-va-0.1em` to nudge an inline element up or down.
 
 ## 1.5.0
 
