@@ -2,7 +2,7 @@
 
 Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.6.0
 
 - Textareas no longer inherit `line-height: 1`: they use the new `--su-input-textarea-lh` variable, which defaults to the theme's `--su-lh-base` and can be set per theme.
 - Academics theme: softer text on danger buttons (cream in light mode, the body color in dark mode), the body color on dark buttons in dark mode, and dark text on warning buttons, whose white text had too little contrast.
