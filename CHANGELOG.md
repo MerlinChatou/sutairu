@@ -2,6 +2,12 @@
 
 Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.7.0
+
+### Added
+
+- `hy-none`, `hy-manual` and `hy-auto` set `hyphens`. With `hy-auto` the browser splits long words using the dictionary of the element's `lang`, which keeps `text-justify` even on narrow screens.
+
 ## 1.6.1
 
 ### Fixes

@@ -638,6 +638,13 @@ export const sampleClasses = [
   "wb-keep",
   "wb-word",
 
+  // /typography/hyphens.js
+  "hy-none",
+  "hy-manual",
+  "hy-auto",
+  "!hy-auto",
+  "md:hy-none",
+
   // /typography/overflow-wrap.js
   "ow-normal",
   "ow-break",

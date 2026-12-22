@@ -126,6 +126,7 @@ import * as text_wrap from "./typography/text-wrap.js";
 import * as vertical_align from "./typography/vertical-align.js";
 import * as white_space from "./typography/white-space.js";
 import * as word_break from "./typography/word-break.js";
+import * as hyphens from "./typography/hyphens.js";
 
 /*
 src/
@@ -139,7 +140,7 @@ src/
     ├── layout/              # display, position, flex, grid, sizing, alignment, z-index
     ├── spacing/             # margin, padding, gap
     ├── transform/           # rotate, scale, translate
-    └── typography/          # font-size, color, weight, text-alignment, decoration, vertical-align
+    └── typography/          # font-size, color, weight, text-alignment, decoration, vertical-align, hyphens
 */
 
 const utilities = [
@@ -245,6 +246,7 @@ const utilities = [
   vertical_align,
   white_space,
   word_break,
+  hyphens,
 ];
 
 // Components
