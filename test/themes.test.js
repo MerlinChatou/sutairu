@@ -4,7 +4,8 @@
 // - it has all the CSS files the processor loads,
 // - its selectors only target its own [data-theme="<name>"],
 // - every --su-* variable the framework reads without a fallback is defined,
-//   either by the theme itself or by the shared base CSS (theme-defaults.css).
+//   either by the theme itself or by the shared base CSS (theme-defaults.css),
+// - every variable it sets in a dark-scheme block also has a light value.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -27,7 +28,6 @@ const DEFAULT_THEME = "sutairu";
 const KNOWN_UNDEFINED = new Set([
   "--su-btn-link-outline-focus-visible", // src/rules/components/btn-link.js
   "--su-btn-shadow", // src/rules/components/button-base.js
-  "--su-kbd-shadow", // src/base/base.css (themes define --su-box-shadow)
 ]);
 
 const walk = (dir) =>
@@ -103,6 +103,26 @@ for (const theme of themes) {
       .sort()
       .map((v) => `${v} (used in ${[...required.get(v)].join(", ")})`);
     assert.deepEqual(missing, [], "define these in the theme or in src/base/theme-defaults.css");
+  });
+
+  test(`theme ${theme}: every dark-scheme variable also has a light value`, () => {
+    // A variable set only in a [data-color-scheme="dark"] block is undefined in light mode
+    const dark = new Map(); // variable -> file
+    const light = new Set();
+    for (const { file, css } of sources) {
+      for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+        const isDark = m[1].includes('[data-color-scheme="dark"]');
+        for (const d of m[2].matchAll(new RegExp(`(${VAR_NAME})\\s*:`, "g"))) {
+          if (isDark) dark.set(d[1], file);
+          else light.add(d[1]);
+        }
+      }
+    }
+    const darkOnly = [...dark.keys()]
+      .filter((v) => !light.has(v) && !declaredByFramework.has(v))
+      .sort()
+      .map((v) => `${v} (in ${dark.get(v)})`);
+    assert.deepEqual(darkOnly, [], "define these in the theme's light/base block too, or in src/base/theme-defaults.css");
   });
 }
 

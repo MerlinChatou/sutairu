@@ -109,7 +109,6 @@
   --su-page: oklch(from var(--su-black) 16% c h);
   --su-container: oklch(from var(--su-black) 22% c h);
   --su-subtle: oklch(from var(--su-black) 26% c h);
-  --su-kbd-text: var(--su-black);
 
   /* Code block background and border colors */
   --su-link-color-hover: color-mix(var(--su-blue), #fff 20%);
