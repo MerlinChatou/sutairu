@@ -45,6 +45,10 @@
   select {
     font: inherit;
   }
+  /* Multi-line fields would otherwise inherit line-height: 1 from body */
+  textarea {
+    line-height: var(--su-input-textarea-lh);
+  }
   h1,
   h2,
   h3,
@@ -295,6 +299,17 @@
 @layer base {
   :root,
   [data-theme] {
+    /* ::::::::::::::::::::::::::::: PROSE ::::::::::::::::::::::::::::: */
+    /* Spacing is in em so prose-sm / prose-lg scale it with --su-prose-fs */
+    --su-prose-fs: 1rem;
+    --su-prose-lh: var(--su-lh-base);
+    --su-prose-gap: 1em;
+    --su-prose-hr-gap: 2em;
+    --su-prose-list-indent: 1.5em;
+    --su-prose-list-gap: 0.25em;
+    --su-prose-img-radius: 0;
+    --su-prose-caption-color: oklch(from var(--su-body) l c h / 75%);
+
     /* ::::::::::::::::::::::::::::: INPUT ::::::::::::::::::::::::::::: */
 
     /* Base */
@@ -304,6 +319,7 @@
     --su-input-border-width: 1px;
     --su-input-border-radius: 0.375rem;
     --su-input-placeholder-color: oklch(from var(--su-body) l c h / 45%);
+    --su-input-textarea-lh: var(--su-lh-base);
 
     /* Focus-visible */
     --su-input-border-focus-visible: var(--su-input-border-color);
@@ -345,6 +361,19 @@
     --su-tip-border-style: solid;
     --su-tip-shadow: none;
     --su-tip-opacity: 1;
+
+    /* ::::::::::::::::::::::::: OUTLINE BUTTON :::::::::::::::::::::::: */
+    /* Text and border colour of btn-<color>-outline: the solid button colour,
+       darkened when needed (lightness capped at 52%) to keep a 4.5:1 contrast
+       on the container background. */
+    --su-btn-primary-outlined: oklch(from var(--su-btn-primary-bg) min(l, 0.52) c h);
+    --su-btn-secondary-outlined: var(--su-btn-secondary-text);
+    --su-btn-success-outlined: oklch(from var(--su-btn-success-bg) min(l, 0.52) c h);
+    --su-btn-danger-outlined: oklch(from var(--su-btn-danger-bg) min(l, 0.52) c h);
+    --su-btn-warning-outlined: oklch(from var(--su-btn-warning-bg) min(l, 0.52) c h);
+    --su-btn-info-outlined: oklch(from var(--su-btn-info-bg) min(l, 0.52) c h);
+    --su-btn-neutral-outlined: oklch(from var(--su-btn-neutral-bg) min(l, 0.52) c h);
+    --su-btn-dark-outlined: var(--su-btn-dark-bg);
   }
 
   :root[data-color-scheme="dark"],
@@ -359,6 +388,16 @@
     /* :::::::::::::::::::::::::::: TOOLTIP :::::::::::::::::::::::::::: */
     --su-tip-bg-color: oklch(from var(--su-accent) 100% 0 h);
     --su-tip-text-color: oklch(from var(--su-accent) 48% 0.01 h);
+
+    /* ::::::::::::::::::::::::: OUTLINE BUTTON :::::::::::::::::::::::: */
+    /* Lightened instead (lightness at least 72%); dark uses its white text */
+    --su-btn-primary-outlined: oklch(from var(--su-btn-primary-bg) max(l, 0.72) c h);
+    --su-btn-success-outlined: oklch(from var(--su-btn-success-bg) max(l, 0.72) c h);
+    --su-btn-danger-outlined: oklch(from var(--su-btn-danger-bg) max(l, 0.72) c h);
+    --su-btn-warning-outlined: oklch(from var(--su-btn-warning-bg) max(l, 0.72) c h);
+    --su-btn-info-outlined: oklch(from var(--su-btn-info-bg) max(l, 0.72) c h);
+    --su-btn-neutral-outlined: oklch(from var(--su-btn-neutral-bg) max(l, 0.72) c h);
+    --su-btn-dark-outlined: var(--su-btn-dark-text);
   }
 }
 
@@ -475,7 +514,6 @@
   --su-page: oklch(from var(--su-accent) 20% 0.03 h);
   --su-container: oklch(from var(--su-accent) 23% 0.03 h);
   --su-subtle: oklch(from var(--su-accent) 30% 0.02 h);
-  --su-kbd-text: var(--su-black);
 
   --su-link-color-hover: color-mix(var(--su-blue), #fff 20%);
   --su-link-color-active: color-mix(var(--su-blue), #fff 30%);
@@ -813,7 +851,8 @@
 
 /*
  * Sutairu uses the shared input defaults from src/base/theme-defaults.css.
- * Override --su-input-* variables here to customise inputs for this theme:
+ * Override --su-input-* variables here to customise inputs for this theme
+ * (e.g. --su-input-textarea-lh for the space between textarea lines):
  *
  * [data-theme="sutairu"],
  * :root:not([data-theme]) { ... }
@@ -967,18 +1006,141 @@
 [data-theme="sutairu"],
 :root:not([data-theme]) {
 
+  --su-kbd-text: var(--su-black);
   --su-kbd-bg: oklch(from var(--su-accent) 90% 0.1 h);
   --su-kbd-border: var(--su-border);
   --su-kbd-shadow-offset-x: 2px;
   --su-kbd-shadow-offset-y: 2px;
   --su-kbd-shadow-blur: 0px;
   --su-kbd-shadow-color: oklch(from var(--su-accent) 70% 0.1 h);
-  --su-box-shadow: 0 var(--su-kbd-shadow-offset-x, 0) var(--su-kbd-shadow-offset-y, 0) var(--su-kbd-shadow-blur) var(--su-kbd-shadow-color);
+  --su-kbd-shadow: var(--su-kbd-shadow-offset-x) var(--su-kbd-shadow-offset-y) var(--su-kbd-shadow-blur) var(--su-kbd-shadow-color);
 }
 
 
 @layer components {
- .hljs {
+ .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  vertical-align: baseline;
+}
+
+.icon::before {
+  content: "";
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+.input {
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+  border-color: var(--su-input-border-color);
+  border-radius: var(--su-input-border-radius);
+  border-width: var(--su-input-border-width);
+  border-style: solid;
+  background-color: var(--su-input-bg);
+  color: var(--su-input-text);
+  outline: 0;
+}
+
+.input::placeholder {
+  color: var(--su-input-placeholder-color);
+}
+
+.input:focus-visible {
+  border-color: var(--su-input-border-focus-visible);
+  outline-color: var(--su-input-ol-focus-visible);
+  outline-width: var(--su-input-ol-width-focus-visible);
+  outline-offset: 1px;
+  outline-style: solid;
+  z-index: 1;
+}
+
+.input:is(:disabled, [aria-disabled="true"]) {
+  background-color: var(--su-input-bg-disabled);
+  color: var(--su-input-text-disabled);
+  cursor: not-allowed;
+}
+
+.input:is(:disabled, [aria-disabled="true"])::placeholder {
+  color: var(--su-input-text-disabled);
+}
+
+select.\.input {
+  padding: 0.375rem 0.5rem;
+  padding-right: 1.5rem;
+  background-image: var(--su-input-select-image);
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1rem;
+  appearance: none;
+  transition: background-color 0.15s ease-in-out;
+}
+
+select.input:hover {
+  background-color: var(--su-input-select-bg-hover);
+  cursor: pointer;
+}
+
+.input[type="file"].input {
+  padding: 0;
+}
+
+.input[type="file"]:not(:disabled, [aria-disabled="true"]):hover {
+  cursor: pointer;
+}
+
+.input[type="file"]::file-selector-button {
+  border: 0;
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: inherit;
+  margin-right: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  background-color: var(--su-input-file-bg);
+  color: var(--su-input-file-text);
+  transition: background-color 0.15s ease-in-out;
+}
+
+.input[type="file"]::file-selector-button:hover {
+  background-color: var(--su-input-file-bg-hover);
+  cursor: pointer;
+}
+
+.input[type="file"]:is(:disabled, [aria-disabled="true"])::file-selector-button {
+  background-color: var(--su-input-bg-disabled);
+  color: var(--su-input-text-disabled);
+  cursor: not-allowed;
+}
+
+.input.valid {
+  border-color: var(--su-input-border-valid);
+}
+
+.input.valid:focus-visible {
+  border-color: var(--su-input-border-valid-focus-visible);
+  outline-color: var(--su-input-ol-valid-focus-visible);
+}
+
+.input.invalid {
+  border-color: var(--su-red);
+}
+
+.input.invalid:focus-visible {
+  border-color: var(--su-input-border-invalid-focus-visible);
+  outline-color: var(--su-input-ol-invalid-focus-visible);
+}
+
+.hljs {
   color: var(--hljs-text);
   border: var(--hljs-b-width) solid var(--hljs-b-color);
   background-color: var(--hljs-bg);
@@ -1207,6 +1369,18 @@
   line-height: 1.5;
 }
 
+.m-3 {
+  margin: 0.75rem;
+}
+
+.\!bg-blue-123\/83 {
+  background-color: oklch(from color-mix(in oklch, var(--su-blue), #fff 75.4%) l c h / 0.83) !important;
+}
+
+.m-5 {
+  margin: 1.25rem;
+}
+
 .top-2px {
   top: 2px;
 }
@@ -1237,6 +1411,11 @@
 
 .\!pt-8 {
   padding-top: 2rem !important;
+}
+
+.highlight {
+  background-color: var(--su-highlight);
+  color: marktext;
 }
 
 }
