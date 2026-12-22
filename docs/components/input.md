@@ -46,6 +46,22 @@ These classes provide base resets and design-token variables mapped to component
 
 
 
+## Textarea Line Spacing
+
+Every `textarea` uses the `--su-input-textarea-lh` line height, which defaults to the theme's body line height (`--su-lh-base`, 1.5). Set it per theme, or on a single field, to change the space between lines:
+
+```css
+[data-theme="academics"] {
+  --su-input-textarea-lh: 1.7;
+}
+```
+
+```html
+<textarea class="input" rows="5" style="--su-input-textarea-lh: 2"></textarea>
+```
+
+An `lh-*` utility on the field (`lh-lg`) also overrides it.
+
 ## Form Selectors
 
 Adding the standard native `<select>` element alongside the utility applies an automated custom background mask layout:

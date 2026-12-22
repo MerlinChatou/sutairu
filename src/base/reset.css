@@ -43,6 +43,10 @@
   select {
     font: inherit;
   }
+  /* Multi-line fields would otherwise inherit line-height: 1 from body */
+  textarea {
+    line-height: var(--su-input-textarea-lh);
+  }
   h1,
   h2,
   h3,
