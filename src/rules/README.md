@@ -13,7 +13,7 @@ Modular CSS-in-JS utility and component definitions, aggregated and exported via
 * **`layout/`** – Display, visibility, positioning, sizing, z-index, overflow, Flexbox (including the `flex-1`/`flex-auto`/`flex-none` shorthand), Grid (including auto-fitting `grid-fit-<size>`/`grid-fill-<size>` columns), and alignment primitives.
 * **`spacing/`** – Margin, padding, and gap scales alongside explicit unit helpers.
 * **`transform/`** – 2D/3D rotation, scaling, and translation utilities.
-* **`typography/`** – Font families, static/fluid sizing, weights, headings, line height, spacing, color, text wrapping/alignment, word breaking (`wb-*`), overflow wrapping (`ow-*`), and list markers (`list-*`).
+* **`typography/`** – Font families, static/fluid sizing, weights, headings, line height, spacing, color, text wrapping/alignment, vertical alignment (`va-*`), word breaking (`wb-*`), overflow wrapping (`ow-*`), and list markers (`list-*`).
 
 ## Root Files
 

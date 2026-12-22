@@ -6,6 +6,10 @@ exports[`compiler: !-m-4 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!-m-4 {\\n  margin: -1rem !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !-va-2px 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!-va-2px {\\n  vertical-align: -2px !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !ac-center 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ac-center {\\n  align-content: center !important;\\n}\\n\\n}"
 `;
@@ -346,6 +350,10 @@ exports[`compiler: !tt-lower 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!tt-lower {\\n  text-transform: lowercase !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !va-middle 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!va-middle {\\n  vertical-align: middle !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !w-screen-h 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!w-screen-h {\\n  width: 100vh !important;\\n}\\n\\n}"
 `;
@@ -384,6 +392,10 @@ exports[`compiler: -order-1 1`] = `
 
 exports[`compiler: -rot-180/3deg 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-rot-180\\\\/3deg {\\n  --su-rot: -60deg;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1)));\\n}\\n\\n}"
+`;
+
+exports[`compiler: -va-0.1em 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-va-0\\\\.1em {\\n  vertical-align: -0.1em;\\n}\\n\\n}"
 `;
 
 exports[`compiler: ac-start 1`] = `
@@ -982,6 +994,10 @@ exports[`compiler: hover:m-auto 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:m-auto:hover {\\n    margin: auto;\\n  }\\n\\n}"
 `;
 
+exports[`compiler: hover:va-super 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:va-super:hover {\\n    vertical-align: super;\\n  }\\n\\n}"
+`;
+
 exports[`compiler: hue-rotate-1/4turn 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.hue-rotate-1\\\\/4turn {\\n  --su-hue-rotate: hue-rotate(0.25turn);\\n}\\n\\n}"
 `;
@@ -1208,6 +1224,10 @@ exports[`compiler: md:ow-break 1`] = `
 
 exports[`compiler: md:prose-lg 1`] = `
 "@layer components {\\n @media (width >= 48rem) {\\n  .md\\\\:prose-lg {\\n    --su-prose-fs: 1.125rem;\\n  }\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
+`;
+
+exports[`compiler: md:va-top 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:va-top {\\n    vertical-align: top;\\n  }\\n}\\n\\n}"
 `;
 
 exports[`compiler: min-w-3 1`] = `
@@ -1680,6 +1700,50 @@ exports[`compiler: v-hidden 1`] = `
 
 exports[`compiler: v-visible 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.v-visible {\\n  visibility: visible;\\n}\\n\\n}"
+`;
+
+exports[`compiler: va-0 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.va-0 {\\n  vertical-align: 0;\\n}\\n\\n}"
+`;
+
+exports[`compiler: va-0.2em 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.va-0\\\\.2em {\\n  vertical-align: 0.2em;\\n}\\n\\n}"
+`;
+
+exports[`compiler: va-2px 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.va-2px {\\n  vertical-align: 2px;\\n}\\n\\n}"
+`;
+
+exports[`compiler: va-baseline 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.va-baseline {\\n  vertical-align: baseline;\\n}\\n\\n}"
+`;
+
+exports[`compiler: va-bottom 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.va-bottom {\\n  vertical-align: bottom;\\n}\\n\\n}"
+`;
+
+exports[`compiler: va-middle 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.va-middle {\\n  vertical-align: middle;\\n}\\n\\n}"
+`;
+
+exports[`compiler: va-sub 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.va-sub {\\n  vertical-align: sub;\\n}\\n\\n}"
+`;
+
+exports[`compiler: va-super 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.va-super {\\n  vertical-align: super;\\n}\\n\\n}"
+`;
+
+exports[`compiler: va-text-bottom 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.va-text-bottom {\\n  vertical-align: text-bottom;\\n}\\n\\n}"
+`;
+
+exports[`compiler: va-text-top 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.va-text-top {\\n  vertical-align: text-top;\\n}\\n\\n}"
+`;
+
+exports[`compiler: va-top 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.va-top {\\n  vertical-align: top;\\n}\\n\\n}"
 `;
 
 exports[`compiler: visible 1`] = `

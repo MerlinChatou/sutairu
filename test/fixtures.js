@@ -610,6 +610,24 @@ export const sampleClasses = [
   "text-wrap",
   "!text-pretty",
 
+  // /typography/vertical-align.js
+  "va-baseline",
+  "va-top",
+  "va-middle",
+  "va-bottom",
+  "va-text-top",
+  "va-text-bottom",
+  "va-sub",
+  "va-super",
+  "va-0",
+  "va-0.2em",
+  "va-2px",
+  "-va-0.1em",
+  "!va-middle",
+  "!-va-2px",
+  "md:va-top",
+  "hover:va-super",
+
   // /typography/white-space.js
   "ws-normal",
   "!ws-pre",
