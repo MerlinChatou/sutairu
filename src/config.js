@@ -31,6 +31,7 @@ export async function getResolvedConfig() {
     .option('-e, --ext <exts>', 'extensions', userConfig.ext || 'html,js,jsx,ts,tsx,vue,svelte,astro,php,md,mdx')
     .option('-t, --themes <names>', 'themes to include (comma separated)', userConfig.themes || 'sutairu')    
     .option('-s, --safelist <classes>', 'manually include classes (comma separated)', '') 
+    .option('--no-tree-shake', 'keep every theme variable, even the ones no class or file reads')
     .option('-v, --verbose', 'show detailed logs', userConfig.verbose || false)  
     .option('--no-verbose', 'disable detailed logs')
     .option('-l, --label <name>', 'logger prefix', userConfig.label ?? 'SUTAIRU');
@@ -46,6 +47,7 @@ export async function getResolvedConfig() {
   config.once = options.once;
   config.extensions = options.ext.split(',').map(e => e.trim());
   config.themes = options.themes.split(',').map(t => t.trim());
+  config.treeShake = options.treeShake && userConfig.treeShake !== false;
   config.verbose = options.verbose;
   config.label = options.label;
     

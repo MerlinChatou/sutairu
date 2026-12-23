@@ -2,32 +2,25 @@ import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-// 1. Get the absolute path of the current file (css-loader.js)
-const __filename = fileURLToPath(import.meta.url);
-// 2. Get the directory (utils)
-const __dirname = path.dirname(__filename);
-// 3. Move up to the "src" root
-const SRC_ROOT = path.resolve(__dirname, '..');
+// Static CSS paths are relative to the library's "src" folder, not the user's cwd
+const SRC_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-let cachedStyles = null;
+// One entry per file: in watch mode a later build can ask for files
+// (a loader, the tooltip) that the first build did not need.
+const cache = new Map();
+
+/** Reads one static CSS file, e.g. "base/reset.css" or "themes/sutairu/core.css". */
+export async function readStatic(relPath) {
+  if (!cache.has(relPath)) {
+    const absolutePath = path.resolve(SRC_ROOT, relPath.replace('./', ''));
+    cache.set(relPath, await fs.readFile(absolutePath, 'utf-8').catch((error) => {
+      console.error(`[SUTAIRU] Error loading static CSS: ${error.message}`);
+      return '';
+    }));
+  }
+  return cache.get(relPath);
+}
 
 export async function getStaticStyles(relativePaths) {
-  if (cachedStyles !== null) return cachedStyles;
-
-  try {
-    const contents = await Promise.all(
-      relativePaths.map(relPath => {
-        // relPath is something like "./base/reset.css" or "themes/default.css"
-        // We join it with the library's SRC_ROOT, not the user's CWD
-        const absolutePath = path.resolve(SRC_ROOT, relPath.replace('./', ''));
-        return fs.readFile(absolutePath, 'utf-8');
-      })
-    );
-
-    cachedStyles = contents.join('\n');
-    return cachedStyles;
-  } catch (error) {
-    console.error(`[SUTAIRU] Error loading static CSS: ${error.message}`);
-    return '';
-  }
+  return (await Promise.all(relativePaths.map(readStatic))).join('\n');
 }
