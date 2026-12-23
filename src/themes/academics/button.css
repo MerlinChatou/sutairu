@@ -21,7 +21,7 @@
 
   --su-btn-primary-bg-focus-visible: var(--su-btn-primary-bg-hover);
   --su-btn-primary-text-focus-visible: var(--su-btn-primary-text);
-  --su-btn-primary-border-focus-visible: var(--su-btn-secondary-bg-hover);
+  --su-btn-primary-border-focus-visible: var(--su-btn-primary-bg-focus-visible);
   --su-btn-primary-outline-focus-visible: 4px solid oklch(from var(--su-accent) l c h / 30%);
 
   --su-btn-primary-bg-active: color-mix(var(--su-btn-primary-bg), #000 20%);
@@ -91,7 +91,7 @@
 
   --su-btn-success-bg-focus-visible: var(--su-btn-success-bg-hover);
   --su-btn-success-text-focus-visible: var(--su-btn-success-text);
-  --su-btn-success-border-focus-visible: var(--su-btn-secondary-bg-hover);
+  --su-btn-success-border-focus-visible: var(--su-btn-success-bg-focus-visible);
   --su-btn-success-outline-focus-visible: 4px solid oklch(from var(--su-green) l c h / 30%);
 
   --su-btn-success-bg-active: color-mix(var(--su-btn-success-bg), #000 20%);
@@ -126,7 +126,7 @@
 
   --su-btn-danger-bg-focus-visible: var(--su-btn-danger-bg-hover);
   --su-btn-danger-text-focus-visible: var(--su-btn-danger-text);
-  --su-btn-danger-border-focus-visible: var(--su-btn-secondary-bg-hover);
+  --su-btn-danger-border-focus-visible: var(--su-btn-danger-bg-focus-visible);
   --su-btn-danger-outline-focus-visible: 4px solid oklch(from var(--su-btn-danger-bg) l c h / 30%);
 
   --su-btn-danger-bg-active: color-mix(var(--su-btn-danger-bg), #000 10%);
@@ -161,7 +161,7 @@
 
   --su-btn-warning-bg-focus-visible: var(--su-btn-warning-bg-hover);
   --su-btn-warning-text-focus-visible: var(--su-btn-warning-text);
-  --su-btn-warning-border-focus-visible: var(--su-btn-secondary-bg-hover);
+  --su-btn-warning-border-focus-visible: var(--su-btn-warning-bg-focus-visible);
   --su-btn-warning-outline-focus-visible: 4px solid oklch(from var(--su-btn-warning-bg) l c h / 30%);
 
   --su-btn-warning-bg-active: color-mix(var(--su-btn-warning-bg), #000 10%);
@@ -196,7 +196,7 @@
 
   --su-btn-info-bg-focus-visible: var(--su-btn-info-bg-hover);
   --su-btn-info-text-focus-visible: var(--su-btn-info-text);
-  --su-btn-info-border-focus-visible: var(--su-btn-secondary-bg-hover);
+  --su-btn-info-border-focus-visible: var(--su-btn-info-bg-focus-visible);
   --su-btn-info-outline-focus-visible: 4px solid oklch(from var(--su-btn-info-bg) l c h / 30%);
 
   --su-btn-info-bg-active: color-mix(var(--su-btn-info-bg), #000 12%);
@@ -231,7 +231,7 @@
 
   --su-btn-neutral-bg-focus-visible: var(--su-btn-neutral-bg-hover);
   --su-btn-neutral-text-focus-visible: var(--su-btn-neutral-text);
-  --su-btn-neutral-border-focus-visible: var(--su-btn-secondary-bg-hover);
+  --su-btn-neutral-border-focus-visible: var(--su-btn-neutral-bg-focus-visible);
   --su-btn-neutral-outline-focus-visible: 4px solid oklch(from var(--su-btn-neutral-bg) l c h / 35%);
 
   --su-btn-neutral-bg-active: color-mix(var(--su-btn-neutral-bg), #000 16%);
@@ -266,7 +266,7 @@
 
   --su-btn-dark-bg-focus-visible: var(--su-btn-dark-bg-hover);
   --su-btn-dark-text-focus-visible: var(--su-btn-dark-text);
-  --su-btn-dark-border-focus-visible: var(--su-btn-secondary-bg-hover);
+  --su-btn-dark-border-focus-visible: var(--su-btn-dark-bg-focus-visible);
   --su-btn-dark-outline-focus-visible: 4px solid oklch(from var(--su-btn-dark-bg) l c h / 35%);
 
   --su-btn-dark-bg-active: color-mix(var(--su-btn-dark-bg), #fff 20%);
