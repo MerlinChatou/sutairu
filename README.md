@@ -34,6 +34,7 @@ export default {
   verbose: false,
   label: 'SUTAIRU',
   once: false,
+  treeShake: true,
   safelist: ['bg-red-500', 'flex', 'hidden'],
 };
 ```
@@ -64,6 +65,7 @@ Any options passed via the command line will automatically override your `sutair
 | `--verbose` | `-v` | Show detailed logs and build performance metrics | `false` |
 | `--label` | `-l` | Custom prefix for the console logger | `SUTAIRU` |
 | `--once` | | Scan the folders, build the CSS once and exit instead of watching | `false` |
+| `--no-tree-shake` | | Keep every theme variable, even those no class or file reads (`treeShake: false` in the config file) | tree-shaking on |
 | `--version` | `-V` | Print the installed Sutairu version and exit | |
 
 ### Examples
@@ -131,6 +133,19 @@ A token is kept when it:
 Punctuation picked up from the surrounding code is stripped (`p:` → `p`, `.d-flex` → `d-flex`, `clsx(` → `clsx`).
 
 A common word that happens to be a class (`card`, `modal`, `tip`) adds its rule to the output even if it only appears in a comment or a sentence. This costs a few bytes and never breaks the page. Class names built at runtime (`` `bg-${color}-500` ``) cannot be detected: add them to the [safelist](#safelist-dynamic-classes).
+
+
+## Theme Variables Are Tree-Shaken
+
+Each theme defines hundreds of CSS variables (every button colour in every state, code highlighting colours, prose spacing...). Sutairu ships only the ones your page can read: the variables used by the generated classes, and the variables they depend on. A page that uses no button gets no `--su-btn-*` variable, and each extra theme in `--themes` costs only the variables in use.
+
+These are always kept:
+
+- every variable in a theme's `core.css` (palette, semantic colours, fonts, headings, links), so your own CSS can always read `--su-accent`, `--su-body`, `--su-blue`...;
+- any `--name` token found in the scanned files (`style="--su-accent: red"`, `var(--su-btn-primary-bg)` in a `<style>` block or a `.svelte` file, `setProperty('--su-card-bg', …)` in JavaScript);
+- any safelist entry starting with `--`.
+
+If a stylesheet that Sutairu does not scan (a `.css` file not listed in `--ext`) reads a component variable such as `--su-btn-primary-bg`, add it to the safelist (`-s "--su-btn-primary-bg"`), add `css` to `--ext`, or turn tree-shaking off with `--no-tree-shake`.
 
 
 ## Playgrounds

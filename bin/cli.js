@@ -6,7 +6,7 @@ import path from "node:path";
 import { getResolvedConfig, version } from "../src/config.js";
 import { writeThemesJson } from "../src/utils/writeThemesJson.js";
 import { logger } from "../src/utils/logger.js";
-import { scanFile, fileClassMap, generateCSS } from "../src/processor.js";
+import { scanFile, generateCSS, resetFileClassMap, forgetFile } from "../src/processor.js";
 import { processSafelist } from "../src/safelist.js";
 import { report } from "../src/utils/report.js";
 
@@ -63,7 +63,7 @@ async function startWatcher() {
   // If a watcher already exists, shut it down properly
   if (watcher) {
     await watcher.close();
-    fileClassMap.clear();
+    resetFileClassMap();
   }
 
   // Configure Watcher (Watching directories directly for better reliability)
@@ -115,7 +115,7 @@ async function startWatcher() {
       const updateStart = performance.now();
       if (isTargetFile(filePath)) {
         logger.verbose(`[DELETED] Monitoring: ${filePath}`);
-        fileClassMap.delete(filePath);
+        forgetFile(filePath);
         triggerCompilation(updateStart, "file deleted");
       }
     })

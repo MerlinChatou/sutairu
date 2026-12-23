@@ -4,6 +4,14 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 
 ## 1.7.0
 
+### Changed
+
+- Theme variables are tree-shaken. The bundle keeps only the variables the generated classes read (and those they depend on), every variable of each theme's `core.css`, the `--tokens` found in the scanned files and the safelist entries starting with `--`. An empty page goes from 29.3 KB to 7.3 KB minified with one theme, and from 113.6 KB to 19.1 KB with all five. `--no-tree-shake` (or `treeShake: false`) keeps every variable.
+
+### Fixes
+
+- In watch mode, a loader or tooltip class added after the first build now brings in its CSS. The static CSS was cached by the first build, so files it did not need were never loaded.
+
 ### Added
 
 - `hy-none`, `hy-manual` and `hy-auto` set `hyphens`. With `hy-auto` the browser splits long words using the dictionary of the element's `lang`, which keeps `text-justify` even on narrow screens.

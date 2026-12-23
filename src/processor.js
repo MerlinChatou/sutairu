@@ -1,6 +1,7 @@
 // ./src/processor.js
 import { logger } from "./utils/logger.js";
-import { getStaticStyles } from "./utils/css-loader.js";
+import { readStatic } from "./utils/css-loader.js";
+import { shakeVariables, collectVarTokens } from "./utils/tree-shake.js";
 import { hoistImports } from "./utils/css-hoist.js";
 import { extractClasses } from "./patterns.js";
 import fs from "fs-extra";
@@ -8,9 +9,18 @@ import { transform } from "lightningcss";
 import { compileCSS } from "./compiler.js";
 
 export const fileClassMap = new Map();
+// file -> Set of --tokens it mentions (keeps the theme variables the user reads)
+export const fileVarMap = new Map();
 
 export function resetFileClassMap() {
   fileClassMap.clear();
+  fileVarMap.clear();
+}
+
+/** Forgets a file that was deleted or is no longer watched. */
+export function forgetFile(filePath) {
+  fileClassMap.delete(filePath);
+  fileVarMap.delete(filePath);
 }
 
 
@@ -24,6 +34,7 @@ export function scanFile(filePath) {
     const classes = extractClasses(content);
     logger.verbose(`${classes.size} candidate classes in ${filePath}`);
     fileClassMap.set(filePath, classes);
+    fileVarMap.set(filePath, collectVarTokens(content));
   } catch (err) {
     console.error(`Error: ${filePath}`, err.message);
   }
@@ -111,8 +122,27 @@ export async function generateCSS(config, safeList) {
     staticFiles.push(...Array.from(loaderFilesToLoad));
   }
 
-  // 6. Load static CSS (reset.css and required themes) and prepare final CSS
-  const staticCss = await getStaticStyles(staticFiles);
+  // 6. Load static CSS. With treeShake (the default), the theme variables that
+  // nothing reads are removed from the component-level theme files and from
+  // theme-defaults.css. core.css (palette, semantic colours, typography) is
+  // always shipped whole: it is the public API users read from their own CSS.
+  const contents = await Promise.all(staticFiles.map(readStatic));
+  if (config.treeShake !== false) {
+    const isPrunable = (file) =>
+      file === "base/theme-defaults.css" || (file.startsWith("themes/") && !file.endsWith("/core.css"));
+    const roots = new Set(safeList.filter((item) => item.startsWith("--")));
+    for (const tokens of fileVarMap.values()) tokens.forEach((t) => roots.add(t));
+
+    const prunable = staticFiles.map((file, i) => isPrunable(file) && i).filter((i) => i !== false);
+    const { css, removed } = shakeVariables({
+      keep: [onDemandCSS, ...contents.filter((_, i) => !prunable.includes(i))],
+      prune: prunable.map((i) => ({ file: staticFiles[i], css: contents[i] })),
+      roots,
+    });
+    prunable.forEach((fileIndex, k) => (contents[fileIndex] = css[k]));
+    logger.verbose(`Tree-shaking removed ${removed} unused theme variable definition(s).`);
+  }
+  const staticCss = contents.join("\n");
   let finalCSS = `${staticCss}\n\n${onDemandCSS}`;
 
   // 7. Move all @import at the very top of the CSS
@@ -139,7 +169,6 @@ export async function generateCSS(config, safeList) {
     files: fileClassMap.size,
     cssSize: fs.statSync(outputPath).size,
     minCssSize: fs.statSync(minOutputPath).size,
-    cssSize: fs.statSync(outputPath).size,
   };
   return stats;
 }
