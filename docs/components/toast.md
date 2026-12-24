@@ -191,6 +191,19 @@ Add `pos-static` to keep a toaster in the flow of the page:
 
 ## JavaScript
 
+### Getting Started
+
+Both classes come from the package:
+
+```javascript
+import { Toast, Toaster } from "@merlin-chatou/sutairu";
+```
+
+* **`Toast`** is enough for toasts already written in the page: call `Toast.init()`.
+* **`Toaster`** builds toasts from a template. Creating one calls `Toast.init()` for you, so import `Toast` only to use its methods directly (`Toast.getOrCreate()`, for example).
+
+> ⚠️ **Important:** call `Toast.init()` or `new Toaster()` once the DOM is ready, at the bottom of the `<body>` or in a `DOMContentLoaded` listener.
+
 ### Toasts already in the page
 
 `Toast.init()` makes every `.btn-close` and `[data-dismiss]` close its toast, and starts the timer of the toasts that have a `data-duration` (in milliseconds).
@@ -204,8 +217,6 @@ Toast.init();
 ```html
 <div class="toast" data-type="success" data-duration="4000">…</div>
 ```
-
-> ⚠️ **Important:** call `Toast.init()` once the DOM is ready, at the bottom of the `<body>` or in a `DOMContentLoaded` listener.
 
 ### Toasts made on demand
 
