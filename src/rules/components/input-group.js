@@ -60,9 +60,10 @@ export const rules = {
 
       {
         selector: "input-group",
-        suffix: " > *:not(:first-child):not(:last-child)",
-        declarations: [          
-          { "border-right-width": "var(--su-input-border-width)" },
+        /* One separator per gap: only the left border, so two neighbours never add up to a double line.
+           Same specificity as the border reset above, and comes after it. */
+        suffix: " > :not(:first-child)",
+        declarations: [
           { "border-left-width": "var(--su-input-border-width)" },
         ],
       },
