@@ -63,6 +63,7 @@
     "npm": "11.20.0"
   },
   "devDependencies": {
+    "happy-dom": "^21.0.4",
     "svg-path-bbox": "^2.1.0",
     "svgo": "^4.1.0",
     "svgpath": "^2.6.0"
