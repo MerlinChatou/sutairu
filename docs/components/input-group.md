@@ -42,6 +42,27 @@ These components establish a Flexbox context and manage structural styling rules
 ```
 
 
+## Button Groups
+
+A group can hold only buttons, or links styled as buttons (`<a class="btn">`). Every `.btn` child loses its own border and corners, so the group draws one outline around them.
+
+<div class="card p-4 flex-y gap-4 max-w-sm">
+  <nav class="input-group r-pill w-fit">
+    <a href="#" aria-label="GitHub" class="btn btn-secondary"><i class="icon i-github"></i></a>
+    <a href="#" aria-label="npm" class="btn btn-secondary"><i class="icon i-npm"></i></a>
+    <a href="#" class="btn btn-primary"><i class="icon i-lightning-solid"></i> Install</a>
+  </nav>
+</div>
+
+```html
+<nav class="input-group r-pill w-fit">
+  <a href="#" aria-label="GitHub" class="btn btn-secondary"><i class="icon i-github"></i></a>
+  <a href="#" aria-label="npm" class="btn btn-secondary"><i class="icon i-npm"></i></a>
+  <a href="#" class="btn btn-primary"><i class="icon i-lightning-solid"></i> Install</a>
+</nav>
+```
+
+
 
 
 

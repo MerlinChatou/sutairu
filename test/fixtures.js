@@ -139,7 +139,8 @@ export const sampleClasses = [
   "icon",
   "i-twitter",
 
-  // /components/group.js
+  // /components/input-group.js
+  "input-group",
 
   // /components/masonry.js
   "masonry",
