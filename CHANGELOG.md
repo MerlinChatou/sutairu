@@ -2,12 +2,6 @@
 
 Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
-
-### Added
-
-- Toasts and toaster. `toast` is a notification with an icon, a `title`, a `content` text and a `btn-close`, laid out in the order of the markup. `data-type` (`primary`, `success`, `danger`, `warning`, `info`, `neutral`) sets the colour of its icon and progress bar. `toaster` stacks toasts and is placed with utilities; `toaster-top` reverses it for the top of the screen, and `toaster-stack` collapses it into strips until hover or focus, with a CSS-only animation. Each theme has a `toast.css` with the `--su-toast-*` variables. The new `Toast` and `Toaster` JS classes close, time and announce toasts, and build them from a `<template>` written in the page, so only the classes you use are generated.
-
 ## 1.7.0
 
 ### Changed
@@ -24,6 +18,7 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 ### Added
 
 - `hy-none`, `hy-manual` and `hy-auto` set `hyphens`. With `hy-auto` the browser splits long words using the dictionary of the element's `lang`, which keeps `text-justify` even on narrow screens.
+- Toasts and toaster. `toast` is a notification with an icon, a `title`, a `content` text and a `btn-close`, laid out in the order of the markup. `data-type` (`primary`, `success`, `danger`, `warning`, `info`, `neutral`) sets the colour of its icon and progress bar. `toaster` stacks toasts and is placed with utilities; `toaster-top` reverses it for the top of the screen, and `toaster-stack` collapses it into strips until hover or focus, with a CSS-only animation. Each theme has a `toast.css` with the `--su-toast-*` variables. The new `Toast` and `Toaster` JS classes close, time and announce toasts, and build them from a `<template>` written in the page, so only the classes you use are generated.
 
 ## 1.6.1
 
