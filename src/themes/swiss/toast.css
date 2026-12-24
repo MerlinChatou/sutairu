@@ -5,7 +5,7 @@
   --su-toast-text: var(--su-body);
   --su-toast-border-color: var(--su-border);
   --su-toast-border-width: 1px;
-  --su-toast-radius: 0.75rem;
+  --su-toast-radius: 0.25rem;
   --su-toast-shadow: 0 0.25rem 1rem oklch(0% 0 0 / 8%);
 
   /* Layout */
