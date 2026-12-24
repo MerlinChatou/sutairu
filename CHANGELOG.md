@@ -10,6 +10,7 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 
 ### Fixes
 
+- `input-group` takes links styled as buttons (`<a class="btn">`): they lose their own border and corners like a `<button>` does. Buttons in a group get the same vertical padding as an input, so a group made only of buttons no longer shrinks to the height of its text.
 - A focused button (keyboard focus) keeps a border of its own colour. In every theme, `btn-primary`, `btn-success`, `btn-danger`, `btn-warning`, `btn-info`, `btn-neutral` and `btn-dark` took the border of the secondary button's hover state instead.
 - In watch mode, a loader or tooltip class added after the first build now brings in its CSS. The static CSS was cached by the first build, so files it did not need were never loaded.
 

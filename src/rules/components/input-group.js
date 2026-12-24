@@ -23,15 +23,17 @@ export const rules = {
       {
         selector: "input-group",
         suffix: " > :is(span, .btn)",
-        declarations: [          
-          { "padding": "0 0.5rem" },
+        declarations: [
+          /* Same vertical padding as .input, so a group of buttons only keeps the height of an input */
+          { "padding": "0.25rem 0.5rem" },
           { "white-space": "nowrap" },
           { "align-content": "center" },          
         ],
       },
       {
         selector: "input-group",
-        suffix: " > :is(span, .input, button)",
+        /* .btn also covers links styled as buttons (<a class="btn">) */
+        suffix: " > :is(span, .input, button, .btn)",
         declarations: [          
           { "border-width": "0" },
           { "border-radius": "0" },
