@@ -8,6 +8,7 @@
  * - toaster        column stack, newest toast (last child) nearest the bottom edge
  * - toaster-top    for a toaster at the top: newest toast nearest the top edge
  * - toaster-stack  collapsed: toasts overlap and the 2 previous ones peek out
+ *                  (--su-toaster-peek behind the newest, --su-toaster-peek-2 behind that one)
  *                  behind the newest one; expands on hover and keyboard focus
  */
 
@@ -63,13 +64,14 @@ export const rules = {
         declarations: [
           { "grid-area": "1 / 1" },
           { "align-self": "end" },
-          { "transform-origin": "bottom center" },
+          // Scale from the edge that peeks out, so shrinking does not eat the peek
+          { "transform-origin": "top center" },
         ],
       },
       {
         selector: "toaster-stack",
         suffix: ".toaster-top:not(:hover, :focus-within) > .toast",
-        declarations: [{ "align-self": "start" }, { "transform-origin": "top center" }],
+        declarations: [{ "align-self": "start" }, { "transform-origin": "bottom center" }],
       },
       {
         // Previous toasts take the height of the newest one (measured by Toaster.js,
@@ -96,7 +98,7 @@ export const rules = {
         selector: "toaster-stack",
         suffix: ":not(:hover, :focus-within) > .toast:nth-last-child(3)",
         declarations: [
-          { translate: "0 calc(var(--su-toaster-dir) * var(--su-toaster-peek) * -2)" },
+          { translate: "0 calc(var(--su-toaster-dir) * (var(--su-toaster-peek) + var(--su-toaster-peek-2)) * -1)" },
           { scale: "0.9" },
         ],
       },

@@ -155,7 +155,7 @@ The toaster stacks toasts. It is fixed but has no position of its own: place it 
 
 * **`toaster`**: a column of toasts, the newest one at the bottom.
 * **`toaster-top`**: for a toaster at the top of the screen. The newest toast is at the top, and toasts slide in from above.
-* **`toaster-stack`**: collapses the toasts. The two previous ones peek out behind the newest one, and the stack opens on hover or keyboard focus.
+* **`toaster-stack`**: collapses the toasts. The two previous ones peek out behind the newest one, and the stack opens on hover or keyboard focus. `--su-toaster-peek` sets how much of the second toast shows, and `--su-toaster-peek-2` how much of the third one shows behind it.
 
 Add `pos-static` to keep a toaster in the flow of the page:
 
