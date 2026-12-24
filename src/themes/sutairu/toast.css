@@ -40,7 +40,8 @@
   /* Toaster */
   --su-toaster-width: 24rem;
   --su-toaster-gap: 0.5rem;
-  --su-toaster-peek: 0.5rem;
+  --su-toaster-peek: 0.75rem; /* edge of the 2nd toast, behind the newest */
+  --su-toaster-peek-2: 0.4rem; /* edge of the 3rd toast, behind the 2nd */
 }
 
 [data-theme="sutairu"][data-color-scheme="dark"],
