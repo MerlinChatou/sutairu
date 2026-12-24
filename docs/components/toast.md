@@ -11,6 +11,20 @@ Toasts work in three ways, all with the same classes:
 | `Toaster` | one `<template>` and `toaster.show()` | toasts made on demand, timers paused on hover, screen reader announcements |
 
 
+## Getting Started
+
+Both classes come from the package:
+
+```javascript
+import { Toast, Toaster } from "@merlin-chatou/sutairu";
+```
+
+* **`Toast`** is enough for toasts already written in the page: call `Toast.init()`.
+* **`Toaster`** builds toasts from a template. Creating one calls `Toast.init()` for you, so import `Toast` only to use its methods directly (`Toast.getOrCreate()`, for example).
+
+> ⚠️ **Important:** call `Toast.init()` or `new Toaster()` once the DOM is ready, at the bottom of the `<body>` or in a `DOMContentLoaded` listener.
+
+
 ## Structure
 
 <div class="toast" data-type="success">
@@ -190,19 +204,6 @@ Add `pos-static` to keep a toaster in the flow of the page:
 
 
 ## JavaScript
-
-### Getting Started
-
-Both classes come from the package:
-
-```javascript
-import { Toast, Toaster } from "@merlin-chatou/sutairu";
-```
-
-* **`Toast`** is enough for toasts already written in the page: call `Toast.init()`.
-* **`Toaster`** builds toasts from a template. Creating one calls `Toast.init()` for you, so import `Toast` only to use its methods directly (`Toast.getOrCreate()`, for example).
-
-> ⚠️ **Important:** call `Toast.init()` or `new Toaster()` once the DOM is ready, at the bottom of the `<body>` or in a `DOMContentLoaded` listener.
 
 ### Toasts already in the page
 
