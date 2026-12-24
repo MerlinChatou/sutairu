@@ -77,6 +77,7 @@ Each variant is one file that exports a factory returning `{ wrapper, selector }
 
 - `test/compiler.test.js` creates one snapshot test per class listed in `test/fixtures.js`, grouped by rule file.
 - When you add or change a rule, add example classes to `fixtures.js`, including the `!` form and a variant or two. Then run `npm run test:update` and review the snapshot diff.
+- `test/toast.test.js` and `test/toaster.test.js` run `lib/Toast.js` and `lib/Toaster.js` in a happy-dom page (dev dependency). `test/dom.js` puts its DOM globals on `globalThis`, timers stay Node's own (mock them with `t.mock.timers`). Compare DOM nodes with its `same()` helper: when `assert.equal` fails on a happy-dom node, printing it never ends and the run hangs.
 
 ## Documentation (`docs/`)
 
