@@ -18,7 +18,7 @@ const BASE_DIR = path.join(ROOT, "src/base");
 const RULES_DIR = path.join(ROOT, "src/rules");
 
 // Must match the list in src/processor.js#generateCSS
-const THEME_FILES = ["core.css", "button.css", "input.css", "modal.css", "card.css", "code.css", "tooltip.css", "typography.css"];
+const THEME_FILES = ["core.css", "button.css", "input.css", "modal.css", "card.css", "code.css", "tooltip.css", "toast.css", "typography.css"];
 
 // The default theme also applies to a page with no data-theme at all
 const DEFAULT_THEME = "sutairu";
