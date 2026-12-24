@@ -77,6 +77,7 @@ export async function generateCSS(config, safeList) {
     ...config.themes.map((t) => `themes/${t}/card.css`),
     ...config.themes.map((t) => `themes/${t}/code.css`),
     ...config.themes.map((t) => `themes/${t}/tooltip.css`),
+    ...config.themes.map((t) => `themes/${t}/toast.css`),
     ...config.themes.map((t) => `themes/${t}/typography.css`),
   ];
   

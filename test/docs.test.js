@@ -22,6 +22,7 @@ const DOCS_DIR = path.join(ROOT, "docs");
 const HOOKS = new Set([
   "header", "body", "footer", // card, modal
   "tip-body", // tooltip
+  "title", "content", // toast
   "centered", "no-animation", "no-blur", // modal modifiers
   "valid", "invalid", // input, input-group
   "group", // group-hover:, group-selected:

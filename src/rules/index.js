@@ -36,6 +36,8 @@ import * as loader_skeleton from "./components/loader-skeleton.js";
 import * as masonry from "./components/masonry.js";
 import * as modal from "./components/modal.js";
 import * as prose from "./components/prose.js";
+import * as toast from "./components/toast.js";
+import * as toaster from "./components/toaster.js";
 import * as tooltip from "./components/tooltip.js";
 
 // Effects
@@ -272,6 +274,8 @@ const components = [
   masonry,
   modal,
   prose,
+  toast,
+  toaster,
   tooltip,
 ];
 

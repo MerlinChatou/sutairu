@@ -2,6 +2,12 @@
 
 Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- Toasts and toaster. `toast` is a notification with an icon, a `title`, a `content` text and a `btn-close`, laid out in the order of the markup. `data-type` (`primary`, `success`, `danger`, `warning`, `info`, `neutral`) sets the colour of its icon and progress bar. `toaster` stacks toasts and is placed with utilities; `toaster-top` reverses it for the top of the screen, and `toaster-stack` collapses it until hover or focus. Each theme has a `toast.css` with the `--su-toast-*` variables. The new `Toast` and `Toaster` JS classes close, time and announce toasts, and build them from a `<template>` written in the page, so only the classes you use are generated.
+
 ## 1.7.0
 
 ### Changed

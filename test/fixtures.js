@@ -157,6 +157,14 @@ export const sampleClasses = [
   "modal",
   "modal-content",
 
+  // /components/toast.js
+  "toast",
+
+  // /components/toaster.js
+  "toaster",
+  "toaster-top",
+  "toaster-stack",
+
   // :::::::::::::: EFFECTS ::::::::::::::
 
   // /effects/blur.js
