@@ -38,8 +38,8 @@ const baseRules = {};
 Object.entries(prefixMap).forEach(([prefix, property]) => {
   Object.entries(semanticValues).forEach(([key, value]) => {
     const utilityKey = `${prefix}-${key}`;
-    // Contextual override: w-screen usually means 100vw
-    const finalValue = prefix.startsWith("w") && key === "screen" ? "100vw" : value;
+    // `screen` follows the axis: 100vh for heights, 100vw for widths
+    const finalValue = key === "screen" && property.endsWith("height") ? "100vh" : value;
 
     baseRules[utilityKey] = {
       rules: [{

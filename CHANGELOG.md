@@ -7,6 +7,7 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 ### Fixes
 
 - `toaster.show(element)` moves a toast already written elsewhere in the page into the toaster. It used to leave it where it was, outside the stack.
+- `h-screen`, `min-h-screen` and `max-h-screen` give `100vh`, as documented. They used to give `100vw`, the width of the viewport.
 
 ## 1.7.0
 
