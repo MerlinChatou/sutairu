@@ -14,6 +14,7 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 - Ordinary words found in scanned files, such as `top-level`, `left-side` or `z-index`, no longer add invalid rules (`top: NaN%`, `z-index: index`) to the output.
 - Table headers (`<th>`) take the theme's title colour. The rule read a variable that does not exist, so they kept the colour of the surrounding text.
 - `b-auto` is removed: `auto` is not a border style, so browsers ignored it. `ol-auto` stays, since `auto` is valid for outlines.
+- `pe-visible-painted`, `pe-visible-fill` and `pe-visible-stroke` replace `pe-visiblePainted`, `pe-visibleFill` and `pe-visibleStroke`. The scanner skips words with capitals, so the old names only worked through the safelist: rename them there if you used one.
 
 ## 1.7.0
 

@@ -310,6 +310,10 @@ exports[`compiler: !pe-all 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!pe-all {\\n  pointer-events: all !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !pe-visible-fill 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!pe-visible-fill {\\n  pointer-events: visibleFill !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !pos-rel 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!pos-rel {\\n  position: relative !important;\\n}\\n\\n}"
 `;
@@ -1074,6 +1078,10 @@ exports[`compiler: hover:m-auto 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:m-auto:hover {\\n    margin: auto;\\n  }\\n\\n}"
 `;
 
+exports[`compiler: hover:pe-visible-stroke 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:pe-visible-stroke:hover {\\n    pointer-events: visibleStroke;\\n  }\\n\\n}"
+`;
+
 exports[`compiler: hover:va-super 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:va-super:hover {\\n    vertical-align: super;\\n  }\\n\\n}"
 `;
@@ -1540,6 +1548,14 @@ exports[`compiler: pattern-width-20px 1`] = `
 
 exports[`compiler: pe-none 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.pe-none {\\n  pointer-events: none;\\n}\\n\\n}"
+`;
+
+exports[`compiler: pe-visible 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.pe-visible {\\n  pointer-events: visible;\\n}\\n\\n}"
+`;
+
+exports[`compiler: pe-visible-painted 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.pe-visible-painted {\\n  pointer-events: visiblePainted;\\n}\\n\\n}"
 `;
 
 exports[`compiler: pos-static 1`] = `
