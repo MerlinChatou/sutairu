@@ -1,14 +1,27 @@
-const values = ['auto', 'none', 'all', 'visiblePainted', 'visibleFill', 'visibleStroke', 'visible', 'painted', 'fill', 'stroke'];
+// Class names are lowercase even where the CSS value is not: the scanner drops
+// every token with an uppercase letter.
+const pointerEventsMap = {
+  'auto': 'auto',
+  'none': 'none',
+  'all': 'all',
+  'visible-painted': 'visiblePainted',
+  'visible-fill': 'visibleFill',
+  'visible-stroke': 'visibleStroke',
+  'visible': 'visible',
+  'painted': 'painted',
+  'fill': 'fill',
+  'stroke': 'stroke',
+};
 
 export const patterns = [
   {
     /**
-     * Matches: pe-none, !pe-auto, pe-all
+     * Matches: pe-none, !pe-auto, pe-visible-fill
      * Using 'pe-' shorthand for Pointer Events
      */
-    test: new RegExp(`^(!?)pe-(${values.join('|')})$`),
+    test: new RegExp(`^(!?)pe-(${Object.keys(pointerEventsMap).join('|')})$`),
     parse: (match) => {
-      const [util, important, value] = match;
+      const [util, important, key] = match;
 
       return {
         isImportant: important === "!",
@@ -16,7 +29,7 @@ export const patterns = [
           {
             selector: util,
             declarations: [
-              { "pointer-events": value }
+              { "pointer-events": pointerEventsMap[key] }
             ]
           }
         ]

@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { extractClasses } from "../src/patterns.js";
 import { compileCSS } from "../src/compiler.js";
+import { sampleClasses } from "./fixtures.js";
 
 /** Assert that every expected class is extracted from the source. */
 function assertExtracts(source, expected) {
@@ -20,6 +21,11 @@ function assertCompiles(source, expected) {
     assert.ok(css.includes(`.${escaped}`), `expected a rule for "${cls}"`);
   }
 }
+
+// A class the scanner drops can only be used through the safelist.
+test("extract: every fixture class is detected", () => {
+  assertExtracts(`<div class="${sampleClasses.join(" ")}"></div>`, sampleClasses);
+});
 
 // --- Markup forms ----------------------------------------------------------
 

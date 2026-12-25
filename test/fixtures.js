@@ -264,6 +264,10 @@ export const sampleClasses = [
   // /interactivity/pointer-events.js
   "pe-none",
   "!pe-all",
+  "pe-visible",
+  "pe-visible-painted",
+  "!pe-visible-fill",
+  "hover:pe-visible-stroke",
 
   // /interactivity/resize.js
   "resize-none",
