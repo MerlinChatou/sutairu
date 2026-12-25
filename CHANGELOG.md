@@ -2,7 +2,7 @@
 
 Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.8.0
 
 ### Added
 
