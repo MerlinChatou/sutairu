@@ -4,6 +4,12 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 
 ## Unreleased
 
+### Added
+
+- `ji-*` sets `justify-items` and `pc-*` sets `place-content`, completing the alignment classes (`ai-`, `as-`, `ac-`, `jc-`, `js-`, `pi-`). `jc-stretch` is new too.
+- Coordinates and translations accept fractions, like `w-1/2` does: `top-1/2` is `50%` of the container and `mv-x-1/2` is `50%` of the element.
+- `fb-full` sets `flex-basis: 100%`.
+
 ### Fixes
 
 - `toaster.show(element)` moves a toast already written elsewhere in the page into the toaster. It used to leave it where it was, outside the stack.

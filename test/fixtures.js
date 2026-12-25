@@ -314,6 +314,10 @@ export const sampleClasses = [
   "right-full",
   "-left-full",
   "bottom-auto",
+  "top-1/2",
+  "!-left-1/3",
+  "inset-x-1/4",
+  "top-1/2rem",
   "inset-x-20%",
   "!inset-y-20vw",
 
@@ -326,6 +330,8 @@ export const sampleClasses = [
 
   // /layout/flex-basis-static.js
   "fb-auto",
+  "fb-full",
+  "!fb-full",
   "fb-max",
   "fb-fit",
   "!fb-content",
@@ -397,6 +403,23 @@ export const sampleClasses = [
   "focus-visible:jc-center",
   "jc-evenly",
   "jc-between",
+  "jc-stretch",
+
+  // /layout/justify-items.js
+  "ji-center",
+  "!ji-start",
+  "ji-self-end",
+  "md:ji-stretch",
+
+  // /layout/place-content.js
+  "pc-center",
+  "!pc-between",
+  "pc-flex-start",
+  "hover:pc-stretch",
+
+  // /layout/place-items.js
+  "pi-center",
+  "!pi-start",
 
   // /layout/justify-self.js
   "js-auto",
@@ -557,6 +580,10 @@ export const sampleClasses = [
   "mv-x-middle",
   "-mv-middle",
   "!-mv-y-middle",
+  "mv-1/2",
+  "-mv-x-1/2",
+  "!mv-y-1/3",
+  "mv-x-1/2rem",
 
   // :::::::::::::: TYPOGRAPHY ::::::::::::::
 

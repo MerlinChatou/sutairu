@@ -213,3 +213,70 @@ Control how many tracks a grid item should span across columns or rows.
   <div>Item 5</div>
 </div>
 ```
+
+
+## Grid Alignment
+
+Two things can be aligned in a grid: the **items** inside their cells, and the **whole set of tracks** inside the container, when it leaves free space.
+
+| Class | CSS property | Aligns |
+| --- | --- | --- |
+| `ji-*` | `justify-items` | All items, horizontally in their cell |
+| `ai-*` | `align-items` | All items, vertically in their cell |
+| `pi-*` | `place-items` | All items, both ways |
+| `js-*` | `justify-self` | One item, horizontally in its cell |
+| `as-*` | `align-self` | One item, vertically in its cell |
+| `jc-*` | `justify-content` | The columns in the container |
+| `ac-*` | `align-content` | The rows in the container |
+| `pc-*` | `place-content` | The columns and the rows |
+
+### Values
+
+| Values | Classes |
+| --- | --- |
+| `start`, `end`, `center`, `stretch`, `flex-start`, `flex-end` | All of them |
+| `between`, `around`, `evenly` | `jc-*`, `ac-*`, `pc-*` (`ac-*` has no `flex-start` or `flex-end`) |
+| `self-start`, `self-end`, `baseline` | `ji-*`, `ai-*`, `pi-*`, `as-*` |
+| `auto` | `js-*`, `as-*` |
+
+`ji-*`, `pi-*` and `js-*` have no horizontal effect in a flex container: use `jc-*` there.
+
+### Examples
+
+`ji-center` centers each item in its column, and `js-end` moves one of them to the right:
+
+<div class="card p-3 ff-mono">
+  <div class="grid-y grid-cols-3 ji-center gap-2 text-white text-center hatching-gray/20 r-2">
+    <div class="p-2 bg-accent r-2">1</div>
+    <div class="p-2 bg-accent r-2">2</div>
+    <div class="p-2 bg-accent r-2 js-end">3</div>
+  </div>
+</div>
+
+```html
+<div class="grid-y grid-cols-3 ji-center gap-2">
+  <div>1</div>
+  <div>2</div>
+  <div class="js-end">3</div>
+</div>
+```
+
+`pc-center` centers the whole grid in its container:
+
+<div class="card p-3 ff-mono">
+  <div class="grid-y grid-cols-[4rem_4rem] pc-center gap-2 h-160px text-white text-center hatching-gray/20 r-2">
+    <div class="p-2 bg-accent r-2">1</div>
+    <div class="p-2 bg-accent r-2">2</div>
+    <div class="p-2 bg-accent r-2">3</div>
+    <div class="p-2 bg-accent r-2">4</div>
+  </div>
+</div>
+
+```html
+<div class="grid-y grid-cols-[4rem_4rem] pc-center gap-2 h-160px">
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+</div>
+```

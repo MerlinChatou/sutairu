@@ -8,6 +8,7 @@ Use the `mv-{axis}-{value}{unit}` utility to translate an element along a specif
 
 - **Axes:** Use `x` for horizontal movement and `y` for vertical movement. Leave the axis out (e.g., `mv-20`) to apply to both `x` and `y`.
 - **Default Unit:** If no unit is explicitly provided, the framework defaults to `px`. Supported units include `px`, `rem`, `%`, and `em`.
+- **Fractions:** A fraction is a share of the element's own size: `mv-x-1/2` moves it by half its width.
 - **Middle Alignment Shorthand:** Use the keyword `middle` to instantly offset an element by `-50%`. This is ideal for perfect absolute centering.
 
 | Utility       | Generated CSS Variables                | Combined Output CSS                                 |
@@ -15,6 +16,7 @@ Use the `mv-{axis}-{value}{unit}` utility to translate an element along a specif
 | `mv-x-20`     | `--su-tr-x: 20px;`                     | `transform: translateX(20px) ...;`                  |
 | `mv-y-2rem`   | `--su-tr-y: 2rem;`                     | `transform: translateY(2rem) ...;`                  |
 | `mv-2px`      | `--su-tr-x: 2px;<br>--su-tr-y: 2px;`   | `transform: translateX(2px) translateY(2px) ...;`   |
+| `mv-x-1/2`    | `--su-tr-x: 50%;`                      | `transform: translateX(50%) ...;`                   |
 | `mv-middle`   | `--su-tr-x: -50%;<br>--su-tr-y: -50%;` | `transform: translateX(-50%) translateY(-50%) ...;` |
 | `mv-x-middle` | `--su-tr-x: -50%;`                     | `transform: translateX(-50%) ...;`                  |
 

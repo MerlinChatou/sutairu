@@ -11,6 +11,7 @@ const justifyContentMap = {
   between: "space-between",
   around: "space-around",
   evenly: "space-evenly",
+  stretch: "stretch",
 };
 
 export const patterns = [
