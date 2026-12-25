@@ -136,7 +136,7 @@ Quickly set multiple coordinate edges at once using logical layout axes wrappers
 
 Prefix properties with a minus sign (`-`) to shift elements outward beyond boundary fields. Prepend the exclamation mark (`!`) at the absolute beginning for utility override rules.
 
-* `-top-4` => `top: -1rem;`
+* `-top-4` => `top: -4%;`
 * `-left-full` => `left: -100%;`
 * `!-bottom-middle` => `bottom: calc(50% * -1) !important;`
 
