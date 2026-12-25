@@ -426,6 +426,16 @@ export const sampleClasses = [
   "w-full",
   "w-screen",
   "!w-screen-h",
+  "!w-4",
+  "!w-1/2",
+  "!h-[3px]",
+  "md:!w-4",
+  "h-screen",
+  "!h-screen",
+  "min-h-screen",
+  "md:max-h-screen",
+  "max-w-screen",
+  "h-screen-w",
   "is-last:h-12",
 
   // /layout/size-unit.js

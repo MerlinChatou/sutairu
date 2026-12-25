@@ -31,11 +31,7 @@ export const patterns = [
         isImportant,
         rules: [
           {
-            /**
-             * Selector is passed without the leading '!' 
-             * to match your engine's expectation for registry keys.
-             */
-            selector: util.replace(/^!/, ""),
+            selector: util,
             declarations: [
               {
                 "text-align": finalValue,

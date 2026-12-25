@@ -77,7 +77,7 @@ export const patterns = [
         isImportant,
         rules: [
           {
-            selector: util.replace(/^!/, ""),
+            selector: util,
             declarations: [
               properties.reduce((acc, prop) => {
                 acc[prop] = finalValue;
