@@ -54,7 +54,7 @@ See the [modal](docs/components/modal.md) and [toast](docs/components/toast.md) 
 
 ### You ship only what you use
 
-Unused classes are never generated, and unused theme variables are removed too. A page without a button carries no button colours. The base, with the reset and one theme, is about 7.7 KB minified (2.3 KB gzipped).
+Unused classes are never generated, and unused theme variables are removed too. A page without a button carries no button colours. The base, with the reset and one theme, is about 7.7 KB minified (2.3 KB gzipped). Extra themes stay cheap: the CSS for all the HTML examples on this page is about 4.1 KB gzipped with one theme, and 5.6 KB with all five.
 
 ## Getting Started
 

@@ -2,6 +2,12 @@
 
 Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- The npm page has a clearer description, more keywords and a link to [sutairu.dev](https://sutairu.dev). The README gives the size of the CSS with all five themes.
+
 ## 1.8.1
 
 ### Fixes
