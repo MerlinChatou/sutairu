@@ -1,13 +1,19 @@
 {
   "name": "@merlin-chatou/sutairu",
   "version": "1.8.1",
-  "description": "CSS framework that creates a minifyed css file on demand with utilities and components",
+  "description": "On-demand CSS framework with utilities, components, icons and themes you switch with one attribute",
   "keywords": [
-    "CSS",
+    "css",
+    "css-framework",
     "framework",
-    "JIT",
+    "utility-css",
+    "utilities",
+    "jit",
+    "on-demand",
     "components",
-    "utilities"
+    "icons",
+    "themes",
+    "dark-mode"
   ],
   "files": [
     "bin",
@@ -20,7 +26,7 @@
     "docs",
     "CHANGELOG.md"
   ],
-  "homepage": "https://github.com/MerlinChatou/sutairu#readme",
+  "homepage": "https://sutairu.dev",
   "bugs": {
     "url": "https://github.com/MerlinChatou/sutairu/issues"
   },
