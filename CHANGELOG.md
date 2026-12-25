@@ -9,7 +9,11 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 - `toaster.show(element)` moves a toast already written elsewhere in the page into the toaster. It used to leave it where it was, outside the stack.
 - `h-screen`, `min-h-screen` and `max-h-screen` give `100vh`, as documented. They used to give `100vw`, the width of the viewport.
 - The `!` form works for number and bracket sizes (`!w-4`, `!w-1/2`, `!h-[3px]`), corner radius (`!r-2`), `!jc-*`, `!as-*` and text alignment (`!text-center`). The rule was written for the class without its `!`, so the important class did nothing and every plain `w-4` in the page became important.
+- `border`, `outline` and the `*-transparent` colours (`bg-`, `text-`, `b-`, `bt-`…, `ol-`) accept the `!` form, which gave no CSS.
+- `-mv-middle`, `-mv-x-middle` and `-mv-y-middle` move by `50%`, as documented. The minus sign was ignored, so they moved by `-50%`.
+- Ordinary words found in scanned files, such as `top-level`, `left-side` or `z-index`, no longer add invalid rules (`top: NaN%`, `z-index: index`) to the output.
 - Table headers (`<th>`) take the theme's title colour. The rule read a variable that does not exist, so they kept the colour of the surrounding text.
+- `b-auto` is removed: `auto` is not a border style, so browsers ignored it. `ol-auto` stays, since `auto` is valid for outlines.
 
 ## 1.7.0
 

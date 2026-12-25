@@ -21,7 +21,7 @@ export const patterns = [
       const isMiddle = match[6] === "middle";
 
       // Determine the final CSS value
-      const value = isMiddle ? "-50%" : `${isNeg ? "-" : ""}${num}${unit}`;
+      const value = isMiddle ? (isNeg ? "50%" : "-50%") : `${isNeg ? "-" : ""}${num}${unit}`;
 
       // Determine which variables to update
       const declarations = {};

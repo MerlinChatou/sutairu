@@ -1,5 +1,5 @@
 const styles = [
-  'auto', 'none', 'dotted', 'dashed', 'solid', 
+  'none', 'dotted', 'dashed', 'solid', 
   'double', 'groove', 'ridge', 'inset', 'outset'
 ];
 

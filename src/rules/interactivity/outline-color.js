@@ -1,7 +1,7 @@
-import { colorsList, convertToOklch } from "../utils.js";
+import { colorsList, convertToOklch, generateRegistry } from "../utils.js";
 
 
-export const rules = {
+export const rules = generateRegistry({
   "ol-transparent": {
     rules: [
       {
@@ -12,7 +12,7 @@ export const rules = {
       },
     ]
   }
-}
+});
 
 export const patterns = [
   {

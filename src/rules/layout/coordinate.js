@@ -10,6 +10,10 @@ const coordAliases = {
   auto: "auto",
 };
 
+// Only these words are values. Scanned files are full of tokens such as
+// `top-level` or `left-side`, which must give no CSS.
+const coordKeywords = Object.keys(coordAliases).join("|");
+
 const getCoordValue = (value, unit, isNegative) => {
   if (coordAliases[value]) {
     const aliasVal = coordAliases[value];
@@ -26,7 +30,7 @@ const getCoordValue = (value, unit, isNegative) => {
 export const patterns = [
   {
     // Matches: !top-middle, -left-4, inset-0, !inset-middle
-    test: new RegExp(`^(!?)(-?)(top|right|bottom|left|inset)-([a-z]+|\\d*\\.?\\d+)(${spacingUnitPattern})?$`),
+    test: new RegExp(`^(!?)(-?)(top|right|bottom|left|inset)-(${coordKeywords}|\\d*\\.?\\d+)(${spacingUnitPattern})?$`),
     parse: (match) => {
       const [util, isImp, isNeg, prop, rawValue, unit] = [match[0], match[1] === "!", match[2] === "-", match[3], match[4], match[5]];
       
@@ -48,7 +52,7 @@ export const patterns = [
   },
   {
     // Matches: inset-y-4 (top/bottom shorthand)
-    test: new RegExp(`^(!?)(-?)inset-(y|x)-([a-z]+|\\d*\\.?\\d+)(${spacingUnitPattern})?$`),
+    test: new RegExp(`^(!?)(-?)inset-(y|x)-(${coordKeywords}|\\d*\\.?\\d+)(${spacingUnitPattern})?$`),
     parse: (match) => {
       const [util, isImp, isNeg, axis, rawValue, unit] = [match[0], match[1] === "!", match[2] === "-", match[3], match[4], match[5]];
       const val = getCoordValue(rawValue, unit, isNeg);

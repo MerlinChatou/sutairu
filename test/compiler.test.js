@@ -34,7 +34,8 @@ sampleClasses
 
 // Classes that must give no CSS: a bare number for vertical-align, an unknown
 // keyword, and a doubled negative sign; for hyphens, a missing or unknown
-// keyword and a trailing suffix.
+// keyword and a trailing suffix; ordinary words found in scanned files that
+// look like a coordinate or a z-index; a style that borders do not have.
 const refusedClasses = [
   ["va-1", /vertical-align/],
   ["va-foo", /vertical-align/],
@@ -42,6 +43,13 @@ const refusedClasses = [
   ["hy-", /hyphens/],
   ["hy-foo", /hyphens/],
   ["hy-auto-1", /hyphens/],
+  ["top-level", /top:/],
+  ["left-side", /left:/],
+  ["inset-inline", /inset/],
+  ["inset-x-foo", /inset/],
+  ["z-index", /z-index/],
+  ["z-foo", /z-index/],
+  ["b-auto", /border-style/],
 ];
 
 refusedClasses.forEach(([className, property]) => {

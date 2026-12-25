@@ -1,9 +1,9 @@
-import { resolveNumericValue } from "../utils.js";
+import { generateRegistry, resolveNumericValue } from "../utils.js";
 
 
 
 
-export const rules = {
+export const rules = generateRegistry({
   "outline": {
     rules: [
       {
@@ -15,7 +15,7 @@ export const rules = {
       },
     ]
   }
-}
+});
 
 
 export const patterns = [
