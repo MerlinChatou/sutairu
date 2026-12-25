@@ -53,8 +53,8 @@
   },
   "dependencies": {
     "byte-size": "^9.0.2",
-    "chokidar": "^6.0.0",
-    "commander": "^15.0.0",
+    "chokidar": "^6.0.1",
+    "commander": "^15.1.0",
     "fs-extra": "^11.4.1",
     "lightningcss": "^1.33.0"
   },
@@ -66,6 +66,6 @@
     "happy-dom": "^21.0.4",
     "svg-path-bbox": "^2.1.0",
     "svgo": "^4.1.0",
-    "svgpath": "^2.6.0"
+    "svgpath": "^2.7.3"
   }
 }
