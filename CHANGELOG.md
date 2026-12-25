@@ -2,6 +2,12 @@
 
 Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixes
+
+- Table cells use the theme's base line height (`--su-lh-base`) instead of `1`, so the lines of a wrapped cell no longer touch and inline `<code>` boxes no longer overlap. Rows with a single line get slightly taller too (8px at the default font size). `lh-*` on the table still changes it, and tables inside `prose` keep following `--su-prose-lh`.
+
 ## 1.8.0
 
 ### Added

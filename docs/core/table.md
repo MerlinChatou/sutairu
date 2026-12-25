@@ -44,6 +44,18 @@ Sutairu provides minimal default styling for tables. Styles are designed to rema
 </table>
 ```
 
+## Line height
+
+Cells use the theme's base line height (`--su-lh-base`, `1.5` in every theme), so text and inline code stay readable when a cell wraps. An `lh-*` class on the `<table>` changes it for every cell:
+
+```html
+<table class="lh-1.25">
+  ...
+</table>
+```
+
+Inside `.prose`, tables follow the line height of the prose block (`--su-prose-lh`).
+
 ## Striped tables
 
 Sutairu leverages state modifiers to create striped tables (also known as "zebra stripes"). Instead of a specific table-only utility, you can use the `odd:` or `even:` modifiers on the `<tbody>` or individual `<tr>` tags. 
