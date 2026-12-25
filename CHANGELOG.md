@@ -9,6 +9,11 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 - `ji-*` sets `justify-items` and `pc-*` sets `place-content`, completing the alignment classes (`ai-`, `as-`, `ac-`, `jc-`, `js-`, `pi-`). `jc-stretch` is new too.
 - Coordinates and translations accept fractions, like `w-1/2` does: `top-1/2` is `50%` of the container and `mv-x-1/2` is `50%` of the element.
 - `fb-full` sets `flex-basis: 100%`.
+- New documentation page, `core/numbers`: what a number without a unit means for each class.
+
+### Changed
+
+- `z-raised` is `1` instead of `0`, so a raised element sits above its `z-base` neighbours whatever their order in the page.
 
 ### Fixes
 

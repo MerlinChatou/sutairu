@@ -494,6 +494,7 @@ export const sampleClasses = [
 
   // /layout/z-index.js
   "z-base",
+  "z-raised",
   "z-sticky",
   "z-10",
   "-z-10",
