@@ -13,7 +13,6 @@ The system dynamically processes combinations using the `b-` prefix followed by 
 | `b-dotted` | `border-style: dotted;` | A series of round dots. |
 | `b-double` | `border-style: double;` | Two parallel solid lines with space between them. |
 | `b-none` | `border-style: none;` | Removes all borders entirely. |
-| `b-auto` | `border-style: auto;` | Uses the user agent's default rendering behavior. |
 | `b-groove` | `border-style: groove;` | A 3D groove carved into the canvas (depends on color). |
 | `b-ridge` | `border-style: ridge;` | A 3D ridge rising out of the canvas (depends on color). |
 | `b-inset` | `border-style: inset;` | Makes the element appear embedded inside the page layout. |
@@ -25,7 +24,6 @@ See below for a structural preview of how each border style renders on an elemen
 
 
 <div class="card w-fit min-w-25ch flex-y p-3 gap-2">
-<div class="w-full p-2 r-2 bg-subtle text-center b-2 b-accent b-auto">b-auto</div>
 <div class="w-full p-2 r-2 bg-subtle text-center b-2 b-accent b-none">b-none</div>
 <div class="w-full p-2 r-2 bg-subtle text-center b-2 b-accent b-dotted">b-dotted</div>
 <div class="w-full p-2 r-2 bg-subtle text-center b-2 b-accent b-dashed">b-dashed</div>
@@ -38,7 +36,6 @@ See below for a structural preview of how each border style renders on an elemen
 </div>
 
 ```html
-<div class="b-2 b-accent b-auto">b-auto</div>
 <div class="b-2 b-accent b-none">b-none</div>
 <div class="b-2 b-accent b-dotted">b-dotted</div>
 <div class="b-2 b-accent b-dashed">b-dashed</div>

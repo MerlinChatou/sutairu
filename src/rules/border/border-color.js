@@ -1,4 +1,4 @@
-import { colorsList, convertToOklch } from "../utils.js";
+import { colorsList, convertToOklch, generateRegistry } from "../utils.js";
 
 
 
@@ -19,7 +19,7 @@ const borderColorProps = {
 
 
 // Generate the rules object dynamically from the mapping
-export const rules = Object.fromEntries(
+export const rules = generateRegistry(Object.fromEntries(
   Object.entries(borderColorProps).map(([prefix, cssProperty]) => [
     `${prefix}-transparent`,
     {
@@ -33,7 +33,7 @@ export const rules = Object.fromEntries(
       ],
     },
   ])
-);
+));
 
 
 export const patterns = [

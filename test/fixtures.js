@@ -8,6 +8,7 @@ export const sampleClasses = [
   "bg-gray/50",
   "bg-black-800/80",
   "bg-transparent",
+  "!bg-transparent",
   "!bg-red-500",
   "sm:bg-blue-200/50",
   "dark:landscape:bg-purple-800/80",
@@ -73,6 +74,7 @@ export const sampleClasses = [
   "!b-blue-133/12",
   "b-transparent",
   "bs-transparent",
+  "!b-transparent",
   "dark:landscape:b-cyan-1000/1",
   "bb-red-200/50",
   "bx-blue",
@@ -95,6 +97,8 @@ export const sampleClasses = [
   "!b-groove",
 
   // /border/border-width.js
+  "border",
+  "!border",
   "b-1",
   "!b-3/2",
   "b-0.5",
@@ -237,6 +241,7 @@ export const sampleClasses = [
 
   // /interactivity/outline-color.js
   "ol-red",
+  "!ol-transparent",
   "!ol-blue/50",
   "ol-green-200",
   "ol-cyan-600/80",
@@ -247,6 +252,8 @@ export const sampleClasses = [
   "focus:ol-dashed",
 
   // /interactivity/outline-width.js
+  "outline",
+  "!outline",
   "ol-5",
   "!ol-12",
 
@@ -300,6 +307,9 @@ export const sampleClasses = [
   "top-middle",
   "!-left-20rem",
   "inset-middle",
+  "right-full",
+  "-left-full",
+  "bottom-auto",
   "inset-x-20%",
   "!inset-y-20vw",
 
@@ -458,6 +468,10 @@ export const sampleClasses = [
   // /layout/z-index.js
   "z-base",
   "z-sticky",
+  "z-10",
+  "-z-10",
+  "z-auto",
+  "!z-modal",
   "even:!z-100",
 
   // :::::::::::::: SPACING ::::::::::::::
@@ -537,6 +551,8 @@ export const sampleClasses = [
   "mv-2px",
   "mv-middle",
   "mv-x-middle",
+  "-mv-middle",
+  "!-mv-y-middle",
 
   // :::::::::::::: TYPOGRAPHY ::::::::::::::
 
@@ -602,6 +618,7 @@ export const sampleClasses = [
   // /typography/text-color.js
   "text-red",
   "text-transparent",
+  "!text-transparent",
   "text-orange-800",
   "text-yellow/50",
   "text-title/50",

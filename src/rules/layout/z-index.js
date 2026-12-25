@@ -12,6 +12,9 @@ const zScale = {
   'auto': 'var(--su-z-auto)',
 };
 
+// Only these words are values: `z-index` in a scanned file must give no CSS.
+const keywords = [...Object.keys(zScale), "inherit", "initial", "unset", "revert"].join("|");
+
 export const patterns = [
   {
     /**
@@ -20,7 +23,7 @@ export const patterns = [
      * Group 2: Optional "-"
      * Group 3: key (word or digit)
      */
-    test: /^(!?)(-)?z-([a-z0-9-]+)$/,
+    test: new RegExp(`^(!?)(-)?z-(\\d+|${keywords})$`),
     parse: (match) => {
       const util = match[0];
       const isImportant = match[1] === "!";

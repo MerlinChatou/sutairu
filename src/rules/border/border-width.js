@@ -1,8 +1,8 @@
-import { resolveNumericValue } from "../utils.js";
+import { generateRegistry, resolveNumericValue } from "../utils.js";
 
 
 
-export const rules = {
+export const rules = generateRegistry({
   "border": {
     rules: [
       {
@@ -13,7 +13,7 @@ export const rules = {
       },
     ]
   }
-}
+});
 
 /**
  * Utility for border-width.

@@ -6,6 +6,10 @@ exports[`compiler: !-m-4 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!-m-4 {\\n  margin: -1rem !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !-mv-y-middle 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!-mv-y-middle {\\n  --su-tr-y: 50% !important;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1))) !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !-va-2px 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!-va-2px {\\n  vertical-align: -2px !important;\\n}\\n\\n}"
 `;
@@ -50,6 +54,10 @@ exports[`compiler: !b-groove 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!b-groove {\\n  border-style: groove !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !b-transparent 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!b-transparent {\\n  border-color: transparent !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !badge-dot 1`] = `
 "@layer components {\\n .\\\\!badge-dot {\\n  display: inline-block !important;\\n  width: 0.5rem !important;\\n  height: 0.5rem !important;\\n  border-radius: 50% !important;\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
 `;
@@ -62,8 +70,16 @@ exports[`compiler: !bg-red-500 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!bg-red-500 {\\n  background-color: var(--su-red) !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !bg-transparent 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!bg-transparent {\\n  background-color: transparent !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !blur-3/2rem 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!blur-3\\\\/2rem {\\n  --su-blur: blur(1.5rem) !important;\\n}\\n\\n}"
+`;
+
+exports[`compiler: !border 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!border {\\n  border-width: 1px !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !brightness-0.6 1`] = `
@@ -254,12 +270,20 @@ exports[`compiler: !ol-groove 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ol-groove {\\n  outline-style: groove !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !ol-transparent 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ol-transparent {\\n  outline-color: transparent !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !opacity-1/2 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!opacity-1\\\\/2 {\\n  opacity: 0.5 !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !order-2 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!order-2 {\\n  order: 2 !important;\\n}\\n\\n}"
+`;
+
+exports[`compiler: !outline 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!outline {\\n  outline-width: 1px !important;\\n  outline-style: solid !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !ov-x-clip 1`] = `
@@ -358,6 +382,10 @@ exports[`compiler: !text-pretty 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!text-pretty {\\n  text-wrap: pretty !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !text-transparent 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!text-transparent {\\n  color: transparent !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !tt-lower 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!tt-lower {\\n  text-transform: lowercase !important;\\n}\\n\\n}"
 `;
@@ -382,6 +410,10 @@ exports[`compiler: !ws-pre 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ws-pre {\\n  white-space: pre !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !z-modal 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!z-modal {\\n  z-index: var(--su-z-modal) !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: *:!mb-4 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  :where(.\\\\*\\\\:\\\\!mb-4) > * {\\n    margin-bottom: 1rem !important;\\n  }\\n\\n}"
 `;
@@ -398,8 +430,16 @@ exports[`compiler: *:mb-4 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  :where(.\\\\*\\\\:mb-4) > * {\\n    margin-bottom: 1rem;\\n  }\\n\\n}"
 `;
 
+exports[`compiler: -left-full 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-left-full {\\n  left: calc(100% * -1);\\n}\\n\\n}"
+`;
+
 exports[`compiler: -ls-xl 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-ls-xl {\\n  letter-spacing: -0.25em;\\n}\\n\\n}"
+`;
+
+exports[`compiler: -mv-middle 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-mv-middle {\\n  --su-tr-x: 50%;\\n  --su-tr-y: 50%;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1)));\\n}\\n\\n}"
 `;
 
 exports[`compiler: -mv-x-10% 1`] = `
@@ -416,6 +456,10 @@ exports[`compiler: -rot-180/3deg 1`] = `
 
 exports[`compiler: -va-0.1em 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-va-0\\\\.1em {\\n  vertical-align: -0.1em;\\n}\\n\\n}"
+`;
+
+exports[`compiler: -z-10 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-z-10 {\\n  z-index: calc(10 * -1);\\n}\\n\\n}"
 `;
 
 exports[`compiler: ac-start 1`] = `
@@ -564,6 +608,14 @@ exports[`compiler: blur-50 1`] = `
 
 exports[`compiler: bold 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.bold {\\n  font-weight: 700;\\n}\\n\\n}"
+`;
+
+exports[`compiler: border 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.border {\\n  border-width: 1px;\\n}\\n\\n}"
+`;
+
+exports[`compiler: bottom-auto 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.bottom-auto {\\n  bottom: auto;\\n}\\n\\n}"
 `;
 
 exports[`compiler: brightness-2/3 1`] = `
@@ -1402,6 +1454,10 @@ exports[`compiler: order-none 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.order-none {\\n  order: 0;\\n}\\n\\n}"
 `;
 
+exports[`compiler: outline 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.outline {\\n  outline-width: 1px;\\n  outline-style: solid;\\n}\\n\\n}"
+`;
+
 exports[`compiler: ov-hidden 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.ov-hidden {\\n  overflow: hidden;\\n}\\n\\n}"
 `;
@@ -1544,6 +1600,10 @@ exports[`compiler: rb-12rem 1`] = `
 
 exports[`compiler: resize-none 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.resize-none {\\n  resize: none;\\n}\\n\\n}"
+`;
+
+exports[`compiler: right-full 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.right-full {\\n  right: 100%;\\n}\\n\\n}"
 `;
 
 exports[`compiler: rot-1/4turn 1`] = `
@@ -1884,6 +1944,14 @@ exports[`compiler: xl:!shrink-2 1`] = `
 
 exports[`compiler: xxl:hover:gap-3 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 96rem) {\\n    .xxl\\\\:hover\\\\:gap-3:hover {\\n      gap: 0.75rem;\\n    }\\n}\\n\\n}"
+`;
+
+exports[`compiler: z-10 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.z-10 {\\n  z-index: 10;\\n}\\n\\n}"
+`;
+
+exports[`compiler: z-auto 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.z-auto {\\n  z-index: var(--su-z-auto);\\n}\\n\\n}"
 `;
 
 exports[`compiler: z-base 1`] = `
