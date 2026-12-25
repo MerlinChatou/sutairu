@@ -53,6 +53,50 @@ If the `data-theme` attribute is missing or contains an unregistered theme name,
 
 Because Sutairu themes are composed entirely of CSS Variables, switching themes is nearly instantaneous. There are no expensive JavaScript re-renders or layout shifts; the browser simply updates the variable values globally.
 
+## Fonts
+
+By default, the generated CSS imports the fonts of each registered theme from Google Fonts. The browser of every visitor then contacts Google's servers, which receive the visitor's IP address.
+
+### Turn Google Fonts off
+
+Pass `--no-fonts`, or set `fonts` to `false`:
+
+```js
+// sutairu.config.js
+
+export default {
+  // ...
+  fonts: false,
+  // ...
+};
+```
+
+The themes keep their font names. If a font is not available, the browser uses the next one in the list, or its default font.
+
+### Host the fonts yourself
+
+Put the font files on your own site and declare them in your own CSS. The `font-family` must be exactly the name the theme uses:
+
+```css
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+```
+
+| Theme | Text | Titles | Code | Handwritten |
+| :--- | :--- | :--- | :--- | :--- |
+| `sutairu` | Inter | Inter | browser default | Indie Flower |
+| `swiss` | Inter | Inter | Google Sans Code | Indie Flower |
+| `adjuvio` | Inter | Inter | Google Sans Code | Indie Flower |
+| `amelie` | Agrave Pro | Agrave Pro | Google Sans Code | Playwrite FR Moderne |
+| `academics` | PT Sans | EB Garamond | Spline Sans Mono | Playpen Sans |
+
+Browsers download only the fonts a page uses, so you can declare those of every theme. Add an italic `@font-face` too if your page has italic text.
+
 ## Custom Themes
 
 If the built-in themes don't fit your project, you can create a fully custom theme by defining your own CSS variable map.
