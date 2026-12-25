@@ -83,7 +83,8 @@ export const rules = {
       inner("blockquote > :last-child", { "margin-bottom": "0" }),
 
       // 7. Tables
-      inner("table", { "width": "100%" }),
+      // base.css sets a line height on tables: follow the prose one instead
+      inner("table", { "width": "100%", "line-height": "inherit" }),
       inner("th", { "text-align": "start", "font-weight": "600" }),
 
       // 8. No outer margin on the first and last blocks (after the rules above)

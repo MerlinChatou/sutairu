@@ -82,6 +82,8 @@
     border-collapse: collapse;
     overflow-x: auto;
     background-color: inherit;
+    /* Cells would otherwise inherit line-height: 1 from body */
+    line-height: var(--su-lh-base);
   }
 
   table * {
