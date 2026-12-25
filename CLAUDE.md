@@ -55,6 +55,10 @@ Each module exports `rules` (a static map keyed by class name), `patterns` (`[{ 
 - `src/rules/utils.js` holds the shared unit regex fragments, `colorsList` (the allowed color names), and `convertToOklch`. That function maps `color-shade/opacity` to `var(--su-<color>)`, `oklch(from …)` or `color-mix(…)`.
 - Component rules only reference CSS variables (e.g. `--su-btn-primary-bg`). Themes supply the values.
 
+### Naming
+
+Sutairu is not a Tailwind clone, and its class names are the reference. Do not rename a class, change its value or add an alias to match Tailwind (`d-flex`, `pos-rel`, `top-4` = `4%` and `first:` styling the children are all deliberate). If the two differ, Tailwind is welcome to align with Sutairu, as the gallon is with the litre. Judge a class only against Sutairu's own rules and docs: a bug or an inconsistency between Sutairu classes is worth raising.
+
 ## Variants (`src/variants/`)
 
 Each variant is one file that exports a factory returning `{ wrapper, selector }`, and it must be registered in `src/variants/index.js`. If a class uses an unknown variant, the walker logs a warning.
