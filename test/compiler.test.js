@@ -20,6 +20,18 @@ sampleClasses.forEach((className) => {
   });
 });
 
+// An important class must keep its "!" in the selector: without it, `!w-4`
+// matches nothing and makes every plain `w-4` important instead.
+sampleClasses
+  .filter((className) => className.slice(className.lastIndexOf(":") + 1).startsWith("!"))
+  .forEach((className) => {
+    test(`compiler keeps the "!" of: ${className}`, async (t) => {
+      const css = await compileCSS([className]);
+      t.assert.ok(css.includes("\\!"), css);
+      t.assert.match(css, /!important/);
+    });
+  });
+
 // Classes that must give no CSS: a bare number for vertical-align, an unknown
 // keyword, and a doubled negative sign; for hyphens, a missing or unknown
 // keyword and a trailing suffix.

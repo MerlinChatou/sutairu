@@ -31,7 +31,7 @@ exports[`compiler: !ar-2/3 1`] = `
 `;
 
 exports[`compiler: !as-center 1`] = `
-"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.as-center {\\n  align-self: center !important;\\n}\\n\\n}"
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!as-center {\\n  align-self: center !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !b-1.5rem 1`] = `
@@ -158,6 +158,10 @@ exports[`compiler: !grow-1 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!grow-1 {\\n  flex-grow: 1 !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !h-[3px] 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!h-\\\\[3px\\\\] {\\n  height: 3px !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !h-screen 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!h-screen {\\n  height: 100vh !important;\\n}\\n\\n}"
 `;
@@ -187,7 +191,7 @@ exports[`compiler: !invert-1/2 1`] = `
 `;
 
 exports[`compiler: !jc-flex-start 1`] = `
-"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.jc-flex-start {\\n  justify-content: flex-start !important;\\n}\\n\\n}"
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!jc-flex-start {\\n  justify-content: flex-start !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !lh-xs 1`] = `
@@ -291,7 +295,7 @@ exports[`compiler: !py-2.5 1`] = `
 `;
 
 exports[`compiler: !r-2.5 1`] = `
-"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.r-2\\\\.5 {\\n  border-radius: 0.625rem !important;\\n}\\n\\n}"
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!r-2\\\\.5 {\\n  border-radius: 0.625rem !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !resize-vertical 1`] = `
@@ -347,7 +351,7 @@ exports[`compiler: !text-container-300/10 1`] = `
 `;
 
 exports[`compiler: !text-end 1`] = `
-"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.text-end {\\n  text-align: end !important;\\n}\\n\\n}"
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!text-end {\\n  text-align: end !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !text-pretty 1`] = `
@@ -360,6 +364,14 @@ exports[`compiler: !tt-lower 1`] = `
 
 exports[`compiler: !va-middle 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!va-middle {\\n  vertical-align: middle !important;\\n}\\n\\n}"
+`;
+
+exports[`compiler: !w-1/2 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!w-1\\\\/2 {\\n  width: 50% !important;\\n}\\n\\n}"
+`;
+
+exports[`compiler: !w-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!w-4 {\\n  width: 1rem !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !w-screen-h 1`] = `
@@ -1216,6 +1228,10 @@ exports[`compiler: md:!fs-5xl 1`] = `
 
 exports[`compiler: md:!pos-sticky 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:\\\\!pos-sticky {\\n    position: sticky !important;\\n  }\\n}\\n\\n}"
+`;
+
+exports[`compiler: md:!w-4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:\\\\!w-4 {\\n    width: 1rem !important;\\n  }\\n}\\n\\n}"
 `;
 
 exports[`compiler: md:*:mb-4 1`] = `

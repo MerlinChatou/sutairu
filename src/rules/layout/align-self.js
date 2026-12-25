@@ -34,8 +34,7 @@ export const patterns = [
         isImportant,
         rules: [
           {
-            // Strip the '!' if present for the selector name
-            selector: util.replace(/^!/, ""),
+            selector: util,
             declarations: [
               {
                 "align-self": finalValue,

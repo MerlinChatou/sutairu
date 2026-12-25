@@ -87,7 +87,7 @@ export const patterns = [
       return {
         isImportant,
         rules: [{
-          selector: util.replace(/^!/, ""),
+          selector: util,
           declarations: [{ [property]: finalValue }]
         }]
       };
@@ -109,7 +109,7 @@ export const patterns = [
       return {
         isImportant,
         rules: [{
-          selector: util.replace(/^!/, ""),
+          selector: util,
           declarations: [{ [property]: arbitraryValue }]
         }]
       };

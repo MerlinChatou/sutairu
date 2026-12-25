@@ -32,11 +32,7 @@ export const patterns = [
         isImportant,
         rules: [
           {
-            /**
-             * Selector is passed without the leading '!'
-             * Your downstream generator handles escaping and the dot.
-             */
-            selector: util.replace(/^!/, ""),
+            selector: util,
             declarations: [
               {
                 "justify-content": finalValue,
