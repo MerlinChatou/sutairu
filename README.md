@@ -122,7 +122,7 @@ A few details need more recent browsers, and the page still works without them:
 - `text-pretty` has no effect in Firefox, nor in Safari before version 26;
 - themes use `font-size-adjust` to even out the size of their fonts. Chrome supports it from version 127.
 
-The themes load their fonts from Google Fonts.
+By default, the themes load their fonts from Google Fonts. See [Fonts](#fonts) to turn this off or host them yourself.
 
 ## Documentation
 
@@ -150,6 +150,7 @@ export default {
   themesJson: "./generated/sutairu-themes.json",
   safelist: ["bg-red-500", "d-flex", "d-none"],
   treeShake: true,
+  fonts: true,
   once: false,
   verbose: false,
   label: "SUTAIRU",
@@ -175,6 +176,7 @@ Command line options take priority over the configuration file. The two safelist
 | `--themes-json` | `-j` | `themesJson` | Write the list of included themes to this JSON file | none |
 | `--safelist` | `-s` | `safelist` | Classes to always include, separated by commas (an array in the config file) | none |
 | `--no-tree-shake` | | `treeShake: false` | Keep every theme variable, even those nothing reads | tree-shaking on |
+| `--no-fonts` | | `fonts: false` | Do not load the theme fonts from Google Fonts | fonts loaded |
 | `--once` | | `once` | Build once and exit instead of watching | `false` |
 | `--verbose` | `-v` | `verbose` | Show detailed logs (`--no-verbose` turns them off) | `false` |
 | `--label` | `-l` | `label` | Prefix of the log lines | `SUTAIRU` |
@@ -236,6 +238,12 @@ These are always kept:
 - any safelist entry starting with `--`.
 
 If a stylesheet that Sutairu does not scan (a `.css` file not listed in `--ext`) reads a component variable such as `--su-btn-primary-bg`, add it to the safelist (`-s "--su-btn-primary-bg"`), add `css` to `--ext`, or turn tree-shaking off with `--no-tree-shake`.
+
+## Fonts
+
+By default, the CSS imports the fonts of each included theme from Google Fonts. The browser of every visitor then contacts Google's servers, which receive the visitor's IP address, and text waits for one more stylesheet before it settles.
+
+To avoid this, set `fonts: false` in `sutairu.config.js`, or pass `--no-fonts`. The generated CSS then loads nothing from another server. The themes keep their font names, so you can host the files yourself with `@font-face`; without them, the browser uses the next font in the list. The [themes page](docs/core/themes.md) lists the fonts of each theme and gives an example.
 
 ## Contributing
 

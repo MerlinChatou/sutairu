@@ -2,7 +2,7 @@
 import { logger } from "./utils/logger.js";
 import { readStatic } from "./utils/css-loader.js";
 import { shakeVariables, collectVarTokens } from "./utils/tree-shake.js";
-import { hoistImports } from "./utils/css-hoist.js";
+import { hoistImports, removeImports } from "./utils/css-hoist.js";
 import { extractClasses } from "./patterns.js";
 import fs from "fs-extra";
 import { transform } from "lightningcss";
@@ -128,6 +128,13 @@ export async function generateCSS(config, safeList) {
   // theme-defaults.css. core.css (palette, semantic colours, typography) is
   // always shipped whole: it is the public API users read from their own CSS.
   const contents = await Promise.all(staticFiles.map(readStatic));
+
+  // The only @import rules in the static files are the themes' web fonts. With
+  // fonts: false they are left out, so the page sends no request to Google Fonts.
+  if (config.fonts === false) {
+    contents.forEach((css, i) => (contents[i] = removeImports(css)));
+  }
+
   if (config.treeShake !== false) {
     const isPrunable = (file) =>
       file === "base/theme-defaults.css" || (file.startsWith("themes/") && !file.endsWith("/core.css"));

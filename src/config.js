@@ -32,6 +32,7 @@ export async function getResolvedConfig() {
     .option('-t, --themes <names>', 'themes to include (comma separated)', userConfig.themes || 'sutairu')    
     .option('-s, --safelist <classes>', 'manually include classes (comma separated)', '') 
     .option('--no-tree-shake', 'keep every theme variable, even the ones no class or file reads')
+    .option('--no-fonts', 'do not load the theme fonts from Google Fonts')
     .option('-v, --verbose', 'show detailed logs', userConfig.verbose || false)  
     .option('--no-verbose', 'disable detailed logs')
     .option('-l, --label <name>', 'logger prefix', userConfig.label ?? 'SUTAIRU');
@@ -48,6 +49,7 @@ export async function getResolvedConfig() {
   config.extensions = options.ext.split(',').map(e => e.trim());
   config.themes = options.themes.split(',').map(t => t.trim());
   config.treeShake = options.treeShake && userConfig.treeShake !== false;
+  config.fonts = options.fonts && userConfig.fonts !== false;
   config.verbose = options.verbose;
   config.label = options.label;
     

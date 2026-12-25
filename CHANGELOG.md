@@ -4,6 +4,10 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 
 ## Unreleased
 
+### Added
+
+- `fonts: false` (or `--no-fonts`) leaves the Google Fonts imports out of the CSS, so visitors' browsers no longer contact Google. The themes keep their font names, ready for fonts you host yourself: see the new Fonts section of `core/themes`. Google Fonts stays on by default.
+
 ### Changed
 
 - The npm page has a clearer description, more keywords and a link to [sutairu.dev](https://sutairu.dev). The README gives the size of the CSS with all five themes.
