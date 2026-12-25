@@ -2,7 +2,7 @@
   :root {
     --su-z-behind: -1;
     --su-z-base: 0;
-    --su-z-raised: 0;
+    --su-z-raised: 1;
     --su-z-dropdown: 100;
     --su-z-sticky: 200;
     --su-z-overlay: 300;

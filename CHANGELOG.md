@@ -10,6 +10,10 @@ Notable changes to `@merlin-chatou/sutairu`. Versions follow [Semantic Versionin
 - Coordinates and translations accept fractions, like `w-1/2` does: `top-1/2` is `50%` of the container and `mv-x-1/2` is `50%` of the element.
 - `fb-full` sets `flex-basis: 100%`.
 
+### Changed
+
+- `z-raised` is `1` instead of `0`, so a raised element sits above its `z-base` neighbours whatever their order in the page.
+
 ### Fixes
 
 - `toaster.show(element)` moves a toast already written elsewhere in the page into the toaster. It used to leave it where it was, outside the stack.

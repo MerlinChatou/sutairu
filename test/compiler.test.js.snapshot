@@ -2058,6 +2058,10 @@ exports[`compiler: z-base 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.z-base {\\n  z-index: var(--su-z-base);\\n}\\n\\n}"
 `;
 
+exports[`compiler: z-raised 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.z-raised {\\n  z-index: var(--su-z-raised);\\n}\\n\\n}"
+`;
+
 exports[`compiler: z-sticky 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.z-sticky {\\n  z-index: var(--su-z-sticky);\\n}\\n\\n}"
 `;
