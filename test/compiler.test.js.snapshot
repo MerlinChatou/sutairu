@@ -1,3 +1,7 @@
+exports[`compiler: !-left-1/3 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!-left-1\\\\/3 {\\n  left: -33.333% !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !-left-20rem 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!-left-20rem {\\n  left: -20rem !important;\\n}\\n\\n}"
 `;
@@ -114,6 +118,10 @@ exports[`compiler: !fb-content 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!fb-content {\\n  flex-basis: content !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !fb-full 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!fb-full {\\n  flex-basis: 100% !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !ff-handwritten 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ff-handwritten {\\n  font-family: var(--su-ff-handwritten) !important;\\n  font-size-adjust: var(--su-fs-adjust-handwritten) !important;\\n}\\n\\n}"
 `;
@@ -210,6 +218,10 @@ exports[`compiler: !jc-flex-start 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!jc-flex-start {\\n  justify-content: flex-start !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !ji-start 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!ji-start {\\n  justify-items: start !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !lh-xs 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!lh-xs {\\n  line-height: 1.25 !important;\\n}\\n\\n}"
 `;
@@ -248,6 +260,10 @@ exports[`compiler: !min-w-12vw 1`] = `
 
 exports[`compiler: !mv-x-50% 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!mv-x-50\\\\% {\\n  --su-tr-x: 50% !important;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1))) !important;\\n}\\n\\n}"
+`;
+
+exports[`compiler: !mv-y-1/3 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!mv-y-1\\\\/3 {\\n  --su-tr-y: 33.333% !important;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1))) !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !object-none 1`] = `
@@ -306,12 +322,20 @@ exports[`compiler: !pa-1/4 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!pa-1\\\\/4 {\\n  --su-pattern-angle: 0.25turn !important;\\n}\\n\\n}"
 `;
 
+exports[`compiler: !pc-between 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!pc-between {\\n  place-content: space-between !important;\\n}\\n\\n}"
+`;
+
 exports[`compiler: !pe-all 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!pe-all {\\n  pointer-events: all !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !pe-visible-fill 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!pe-visible-fill {\\n  pointer-events: visibleFill !important;\\n}\\n\\n}"
+`;
+
+exports[`compiler: !pi-start 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\!pi-start {\\n  place-items: start !important;\\n}\\n\\n}"
 `;
 
 exports[`compiler: !pos-rel 1`] = `
@@ -444,6 +468,10 @@ exports[`compiler: -ls-xl 1`] = `
 
 exports[`compiler: -mv-middle 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-mv-middle {\\n  --su-tr-x: 50%;\\n  --su-tr-y: 50%;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1)));\\n}\\n\\n}"
+`;
+
+exports[`compiler: -mv-x-1/2 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.\\\\-mv-x-1\\\\/2 {\\n  --su-tr-x: -50%;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1)));\\n}\\n\\n}"
 `;
 
 exports[`compiler: -mv-x-10% 1`] = `
@@ -822,6 +850,10 @@ exports[`compiler: fb-fit 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.fb-fit {\\n  flex-basis: fit-content;\\n}\\n\\n}"
 `;
 
+exports[`compiler: fb-full 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.fb-full {\\n  flex-basis: 100%;\\n}\\n\\n}"
+`;
+
 exports[`compiler: fb-max 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.fb-max {\\n  flex-basis: max-content;\\n}\\n\\n}"
 `;
@@ -1078,6 +1110,10 @@ exports[`compiler: hover:m-auto 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:m-auto:hover {\\n    margin: auto;\\n  }\\n\\n}"
 `;
 
+exports[`compiler: hover:pc-stretch 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:pc-stretch:hover {\\n    place-content: stretch;\\n  }\\n\\n}"
+`;
+
 exports[`compiler: hover:pe-visible-stroke 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n  .hover\\\\:pe-visible-stroke:hover {\\n    pointer-events: visibleStroke;\\n  }\\n\\n}"
 `;
@@ -1130,6 +1166,10 @@ exports[`compiler: inset-middle 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.inset-middle {\\n  inset: 50%;\\n  --su-tr-x: -50%;\\n  --su-tr-y: -50%;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1)));\\n}\\n\\n}"
 `;
 
+exports[`compiler: inset-x-1/4 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.inset-x-1\\\\/4 {\\n  inset-inline: 25%;\\n}\\n\\n}"
+`;
+
 exports[`compiler: inset-x-20% 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.inset-x-20\\\\% {\\n  inset-inline: 20%;\\n}\\n\\n}"
 `;
@@ -1168,6 +1208,18 @@ exports[`compiler: jc-evenly 1`] = `
 
 exports[`compiler: jc-start 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.jc-start {\\n  justify-content: start;\\n}\\n\\n}"
+`;
+
+exports[`compiler: jc-stretch 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.jc-stretch {\\n  justify-content: stretch;\\n}\\n\\n}"
+`;
+
+exports[`compiler: ji-center 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.ji-center {\\n  justify-items: center;\\n}\\n\\n}"
+`;
+
+exports[`compiler: ji-self-end 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.ji-self-end {\\n  justify-items: self-end;\\n}\\n\\n}"
 `;
 
 exports[`compiler: js-auto 1`] = `
@@ -1318,6 +1370,10 @@ exports[`compiler: md:hy-none 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:hy-none {\\n    hyphens: none;\\n  }\\n}\\n\\n}"
 `;
 
+exports[`compiler: md:ji-stretch 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:ji-stretch {\\n    justify-items: stretch;\\n  }\\n}\\n\\n}"
+`;
+
 exports[`compiler: md:lh-12px 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n@media (width >= 48rem) {\\n  .md\\\\:lh-12px {\\n    line-height: 12px;\\n  }\\n}\\n\\n}"
 `;
@@ -1366,12 +1422,20 @@ exports[`compiler: modal-content 1`] = `
 "@layer components {\\n .modal-content {\\n  position: relative;\\n  max-height: 100%;\\n  border: 1px solid var(--b-base-ld, var(--su-modal-border-color));\\n  border-radius: var(--su-modal-border-radius);\\n  background-clip: padding-box;\\n  display: flex;\\n  flex-direction: column;\\n  overflow: hidden;\\n}\\n\\n.modal-content > .header {\\n  background-color: var(--su-modal-header-bg-color);\\n  border-bottom: 1px solid var(--su-modal-border-color);\\n  padding: 0.75rem;\\n  display: flex;\\n  justify-content: space-between;\\n  align-items: center;\\n}\\n\\n.modal-content > .body {\\n  background-color: var(--bg-base-ld, var(--su-modal-body-bg-color));\\n  border-bottom: 1px solid var(--b-base-ld, var(--su-modal-border-color));\\n  padding: 1rem;\\n  overflow-y: auto;\\n}\\n\\n.modal-content > .footer {\\n  background-color: var(--su-modal-footer-bg-color);\\n  padding: 1rem;\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
 `;
 
+exports[`compiler: mv-1/2 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.mv-1\\\\/2 {\\n  --su-tr-x: 50%;\\n  --su-tr-y: 50%;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1)));\\n}\\n\\n}"
+`;
+
 exports[`compiler: mv-2px 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.mv-2px {\\n  --su-tr-x: 2px;\\n  --su-tr-y: 2px;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1)));\\n}\\n\\n}"
 `;
 
 exports[`compiler: mv-middle 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.mv-middle {\\n  --su-tr-x: -50%;\\n  --su-tr-y: -50%;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1)));\\n}\\n\\n}"
+`;
+
+exports[`compiler: mv-x-1/2rem 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.mv-x-1\\\\/2rem {\\n  --su-tr-x: 0.5rem;\\n  transform: translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1)));\\n}\\n\\n}"
 `;
 
 exports[`compiler: mv-x-10 1`] = `
@@ -1546,6 +1610,14 @@ exports[`compiler: pattern-width-20px 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.pattern-width-20px {\\n  --su-pattern-w: 20px;\\n}\\n\\n}"
 `;
 
+exports[`compiler: pc-center 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.pc-center {\\n  place-content: center;\\n}\\n\\n}"
+`;
+
+exports[`compiler: pc-flex-start 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.pc-flex-start {\\n  place-content: flex-start;\\n}\\n\\n}"
+`;
+
 exports[`compiler: pe-none 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.pe-none {\\n  pointer-events: none;\\n}\\n\\n}"
 `;
@@ -1556,6 +1628,10 @@ exports[`compiler: pe-visible 1`] = `
 
 exports[`compiler: pe-visible-painted 1`] = `
 "@layer components {\\n \\n}\\n\\n@layer utilities {\\n.pe-visible-painted {\\n  pointer-events: visiblePainted;\\n}\\n\\n}"
+`;
+
+exports[`compiler: pi-center 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.pi-center {\\n  place-items: center;\\n}\\n\\n}"
 `;
 
 exports[`compiler: pos-static 1`] = `
@@ -1792,6 +1868,14 @@ exports[`compiler: toaster-stack 1`] = `
 
 exports[`compiler: toaster-top 1`] = `
 "@layer components {\\n .toaster-top {\\n  --su-toaster-dir: -1;\\n  flex-direction: column-reverse;\\n}\\n\\n\\n}\\n\\n@layer utilities {\\n}"
+`;
+
+exports[`compiler: top-1/2 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.top-1\\\\/2 {\\n  top: 50%;\\n}\\n\\n}"
+`;
+
+exports[`compiler: top-1/2rem 1`] = `
+"@layer components {\\n \\n}\\n\\n@layer utilities {\\n.top-1\\\\/2rem {\\n  top: 0.5rem;\\n}\\n\\n}"
 `;
 
 exports[`compiler: top-50% 1`] = `

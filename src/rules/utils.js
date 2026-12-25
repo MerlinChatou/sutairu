@@ -114,3 +114,12 @@ export function resolveNumericValue(value, precision = 3) {
   const factor = Math.pow(10, precision);
   return Math.round(result * factor) / factor;
 }
+
+/**
+ * Turns a fraction into a percentage: "1/2" -> "50%", "1/3" -> "33.333%".
+ * @param {string} fraction
+ * @returns {string}
+ */
+export function fractionToPercent(fraction) {
+  return `${Number((resolveNumericValue(fraction, 6) * 100).toFixed(3))}%`;
+}

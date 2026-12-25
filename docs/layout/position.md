@@ -37,6 +37,7 @@ Position elements vertically or horizontally via `top`, `right`, `bottom`, `left
 ### Sizing Scale & Inference
 
 * **Unitless Numbers:** Now directly mapped and interpreted as percentage units (e.g., `100` => `100%`).
+* **Fractions:** A fraction is a share of the container (e.g., `top-1/2` => `50%`, `left-1/3` => `33.333%`).
 * **Explicit Units:** Pass standard units seamlessly (e.g., `top-20px`, `left-2rem`).
 * **Aliases:** Supports semantic helper targets like `full` (`100%`), `middle` (`50%`), and `auto` (`auto`).
 
@@ -45,6 +46,7 @@ Position elements vertically or horizontally via `top`, `right`, `bottom`, `left
 | `top-0` | `top: 0;` |
 | `left-100` | `left: 100%;` |
 | `right-4` | `right: 4%;` |
+| `top-1/2` | `top: 50%;` |
 | `bottom-2rem` | `bottom: 2rem;` |
 | `inset-auto` | `inset: auto;` |
 

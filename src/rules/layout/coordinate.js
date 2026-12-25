@@ -1,4 +1,4 @@
-import { spacingUnitPattern } from "../utils.js";
+import { fractionToPercent, resolveNumericValue, spacingUnitPattern } from "../utils.js";
 
 const getTransformEngine = () => ({
   "transform": `translateX(var(--su-tr-x, 0)) translateY(var(--su-tr-y, 0)) rotate(var(--su-rot, 0)) scaleX(calc(var(--su-sc-x, 1) * var(--su-sc, 1))) scaleY(calc(var(--su-sc-y, 1) * var(--su-sc, 1)))`
@@ -20,6 +20,11 @@ const getCoordValue = (value, unit, isNegative) => {
     return isNegative ? `calc(${aliasVal} * -1)` : aliasVal;
   }
   if (value === "0") return "0";
+  if (value.includes("/")) {
+    // A fraction is a share of the container; with a unit it is a plain number
+    const size = unit ? `${resolveNumericValue(value)}${unit}` : fractionToPercent(value);
+    return `${isNegative ? "-" : ""}${size}`;
+  }
   if (!unit) {
     const num = parseFloat(value);
     return `${num * (isNegative ? -1 : 1)}%`;
@@ -30,7 +35,7 @@ const getCoordValue = (value, unit, isNegative) => {
 export const patterns = [
   {
     // Matches: !top-middle, -left-4, inset-0, !inset-middle
-    test: new RegExp(`^(!?)(-?)(top|right|bottom|left|inset)-(${coordKeywords}|\\d*\\.?\\d+)(${spacingUnitPattern})?$`),
+    test: new RegExp(`^(!?)(-?)(top|right|bottom|left|inset)-(${coordKeywords}|\\d+\\/\\d+|\\d*\\.?\\d+)(${spacingUnitPattern})?$`),
     parse: (match) => {
       const [util, isImp, isNeg, prop, rawValue, unit] = [match[0], match[1] === "!", match[2] === "-", match[3], match[4], match[5]];
       
@@ -52,7 +57,7 @@ export const patterns = [
   },
   {
     // Matches: inset-y-4 (top/bottom shorthand)
-    test: new RegExp(`^(!?)(-?)inset-(y|x)-(${coordKeywords}|\\d*\\.?\\d+)(${spacingUnitPattern})?$`),
+    test: new RegExp(`^(!?)(-?)inset-(y|x)-(${coordKeywords}|\\d+\\/\\d+|\\d*\\.?\\d+)(${spacingUnitPattern})?$`),
     parse: (match) => {
       const [util, isImp, isNeg, axis, rawValue, unit] = [match[0], match[1] === "!", match[2] === "-", match[3], match[4], match[5]];
       const val = getCoordValue(rawValue, unit, isNeg);

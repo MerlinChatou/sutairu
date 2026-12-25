@@ -202,6 +202,9 @@ Justify content (`jc-*`) controls alignment along the **main axis**.
 | `jc-between` | `justify-content: space-between` |
 | `jc-around`  | `justify-content: space-around`  |
 | `jc-evenly`  | `justify-content: space-evenly`  |
+| `jc-stretch` | `justify-content: stretch`       |
+
+`jc-stretch` widens the `auto` columns of a grid. In a flex container it behaves like `jc-start`: use `grow-1` on the items instead.
 
 #### Example
 
@@ -384,6 +387,7 @@ Flex basis utilities control the initial main size of a flex item before any ava
 | Class        | CSS                        | Description                                                            |
 | ------------ | -------------------------- | ---------------------------------------------------------------------- |
 | `fb-auto`    | `flex-basis: auto;`        | Uses the item's width/height or content size as the base size.         |
+| `fb-full`    | `flex-basis: 100%;`        | Takes the full main size of the container.                             |
 | `fb-max`     | `flex-basis: max-content;` | Expands to the maximum intrinsic size of the content.                  |
 | `fb-min`     | `flex-basis: min-content;` | Shrinks to the minimum intrinsic size without overflow.                |
 | `fb-fit`     | `flex-basis: fit-content;` | Sizes the item within available space while respecting content limits. |
